@@ -1,0 +1,468 @@
+# Trump, Epstein and the Pageants — narration script
+
+## For NotebookLM (paste into "Customize" before generating the Audio Overview)
+
+Make this a plain-spoken walk through a timeline, in the order given. Use short sentences and
+everyday words. Explain any legal word the first time it comes up. Keep it gripping, but do not
+add any fact, guess or opinion that is not in this script. Always say who says something: "she
+says", "he denies it", "the log shows". Never present an accusation as proven. At the start of
+each step, say its date out loud, exactly as written after the step number (for example "April
+1993"), so the audio can be matched to the map. Do not skip, merge or reorder steps. Content
+warning at the start: sexual abuse, including of children.
+
+---
+
+## Before we start
+
+This is a story about two men, a lot of young women, and what's on the record.
+
+Donald Trump and Jeffrey Epstein were friends for about fifteen years. In those same years,
+Trump judged model contests and then bought the biggest beauty pageants in America, including one
+for teenage girls. Epstein, we now know, was abusing girls the whole time. He was convicted of a
+sex crime with a minor in 2008, and he died in jail in 2019, waiting for trial on sex-trafficking
+charges.
+
+So here's the question this map asks: where were they, when, and with whom? We'll go step by step,
+from 1991 to today. We'll hear what Trump said, in his own words, on tape. We'll hear from women
+who accuse him. We'll hear what courts decided, and what they didn't.
+
+One rule for the whole ride. An accusation is not proof. Trump denies every accusation you'll hear,
+and he has never been charged with any crime connected to Epstein. One jury did find him liable for
+sexual abuse; we'll get to that. Everything else: you'll hear who said it, and you can decide.
+
+Ready? Let's go.
+
+---
+
+## Step 1 — 1991 and 1992 — Look of the Year
+
+[STEP 1 | lookyear | 1991 and 1992]
+
+We start at the Plaza Hotel in New York. Trump owns it. Here, he's a judge at a contest called Look
+of the Year, run by his friend John Casablancas, head of Elite, the famous model agency. The girls
+competing are young. Every contestant The Guardian newspaper later spoke to was between 14 and 19.
+The 1992 winner was 15. Years later, The Guardian reported that Casablancas and men around him
+used the contest to chase vulnerable young models. It made no such claim against Trump. Remember
+the name Casablancas. A lawsuit says that in 1990 he sent a 15-year-old to a "casting" where Epstein
+assaulted her.
+
+## Step 2 — November 1992 — The party NBC filmed
+
+[STEP 2 | nbc1992 | November 1992]
+
+Now Mar-a-Lago, Trump's club in Palm Beach, Florida. An NBC camera crew is filming a party.
+Cheerleaders are dancing. And standing right beside Trump is Jeffrey Epstein. Trump points at women
+and leans in. Then, as reported from NBC's tape, Trump says: "Look at her, back there. She's hot."
+Epstein bends over laughing. NBC found this tape in its archive in 2019, after Epstein was
+arrested.
+
+## Step 3 — 1992 — "Dating her in 10 years"
+
+[STEP 3 | et1992 | 1992]
+
+Same year. Trump Tower, at Christmas. Entertainment Tonight is filming. Trump, 46, asks a young girl
+if she's going up the escalator. She says yes. CBS News later reported she was 10. Trump turns to the
+camera and says: "I am going to be dating her in 10 years. Can you believe it?"
+
+## Step 4 — January 1993 — Just Trump and Epstein
+
+[STEP 4 | onlytwo | January 1993]
+
+Back to Mar-a-Lago. A businessman named George Houraney runs calendar-girl contests. He says Trump
+asked him to put one on at Mar-a-Lago. Houraney says 28 contestants were due at the first VIP party. He says he
+asked Trump who else was coming. The answer, he says: just Trump and Epstein. Houraney told The New
+York Times he warned Trump: "Look, Donald, I know Jeff really well, I can't have him going after
+younger girls." He says Trump didn't care. No one else has confirmed the guest list. How old the 28
+were, nobody has reported. But it's the only party on record where the guest list was those two men.
+
+## Step 5 — January 1993 — Jill Harth
+
+[STEP 5 | calendar | January 1993]
+
+Same event. Jill Harth is Houraney's business partner. She says that at Mar-a-Lago, Trump pushed
+her against a wall in his daughter Ivanka's bedroom and groped her. She sued in 1997, then dropped
+the claim when a separate business lawsuit was settled. Trump denies it.
+
+## Step 6 — Early 1993 — Stacey Williams
+
+[STEP 6 | williams | Early 1993]
+
+Stacey Williams is a model who dated Epstein. She says that one day Epstein walked her to Trump's
+office, and Trump pulled her in and groped her while Epstein watched. She says Epstein was furious
+with her afterward. She went public in 2024. Trump's campaign denied it.
+
+## Step 7 — April 1993 — Teterboro to Palm Beach, and back
+
+[STEP 7 | fly93a | April 23 and 26, 1993]
+
+Now the planes. Epstein's pilot kept a logbook. It's real, it was shown at trial, and you can see
+the page on the map. On April 23, 1993, it lists Trump on Epstein's jet, from New Jersey to Palm
+Beach, and back three days later. That's the first two of eight flights the log lists him on.
+Trump wrote in 2024 that he "was never on Epstein's Plane." Watch the gold counter on the map. It
+counts the flights.
+
+## Step 8 — October 1993 — Two more, with Maxwell
+
+[STEP 8 | fly93b | October 11 and 17, 1993]
+
+Two more flights in October. This time the log lists a third name: Ghislaine Maxwell, Epstein's
+partner. In 2021 a jury convicted her of helping Epstein recruit and abuse girls. That's four
+flights now.
+
+## Step 9 — November 1993 — American Dream, 1993
+
+[STEP 9 | american | November 1993]
+
+Atlantic City, and the Plaza in New York. Trump hosts a pageant called American Dream. A report by
+House Democrats says it was open to girls and women aged 16 to 22. So 16- and 17-year-olds could
+enter. How many did, nobody has published. Here's the big claim: Houraney told the Reuters news
+agency that Epstein was a regular judge at these pageants, and often sat right beside Trump. But
+careful: in 2019 Houraney said he'd had to ban Epstein from his events. Both can't be the whole
+story. Trump says he only rented them a facility.
+
+## Step 10 — November 1993 — Beatrice Keul
+
+[STEP 10 | keul | November 1993]
+
+Beatrice Keul was 24, a former Miss Switzerland contestant, at this pageant. She says Trump promised
+to help her get into university and get a visa, then raped her in a suite at the Plaza. That's her
+account in the House Democrats' 2026 report. The White House says: "None of these allegations are
+true." No court has heard it.
+
+## Step 11 — May 1994 — With Marla and Tiffany
+
+[STEP 11 | fly94 | May 15, 1994]
+
+Flight number five. The log lists Trump on Epstein's plane with his wife Marla Maples, their baby
+daughter Tiffany, and Epstein.
+
+## Step 12 — 1994 — The "Katie Johnson" suit
+
+[STEP 12 | johnson | 1994]
+
+In 2016, a woman using the name Katie Johnson sued Trump and Epstein. She said they raped her at
+Epstein's house in 1994, when she was 13. Her case was dropped just before she was due to show her
+face at a press conference. Her lawyer said she'd been threatened. Nobody knows who she is, and no
+court ever heard the evidence. Trump denied it.
+
+## Step 13 — December 1994 — "Jane", at 14
+
+[STEP 13 | jane | December 1994]
+
+At Maxwell's trial, a woman called "Jane" testified that Epstein and Maxwell started abusing her at
+14. Under questioning, she agreed Epstein took her to Mar-a-Lago and introduced her to Trump when
+she was 14. She did not accuse Trump of anything. Hold on to her. She comes back.
+
+## Step 14 — August 1995 — With his son Eric
+
+[STEP 14 | fly95 | August 13, 1995]
+
+Flight six. Trump, Epstein, Maxwell, and Trump's son Eric, age 11.
+
+## Step 15 — 1995 or 1996 — E. Jean Carroll: found liable
+
+[STEP 15 | carroll | 1995 or 1996]
+
+This one went to court, and it's different. Writer E. Jean Carroll says Trump sexually assaulted
+her in a dressing room at a department store across from the Plaza. In 2023 a jury agreed he was
+"liable" — that means responsible, in a civil case, not a criminal one — for sexual abuse and for
+lying about her. He was ordered to pay $5 million. That verdict is final. Trump still denies it.
+
+## Step 16 — 1996 — American Dream, the Bahamas
+
+[STEP 16 | bahamas96 | 1996]
+
+Reuters says Houraney placed Epstein on the judging panel, next to Trump, at an American Dream
+pageant in the Bahamas. But The Boston Globe says the two men's partnership had already fallen apart.
+So whether Trump or Epstein were even there isn't settled. How many contestants were children? No
+one has said.
+
+## Step 17 — October 1996 — He buys the pageants
+
+[STEP 17 | buys | October 1996]
+
+Big moment. Trump buys Miss Universe, Miss USA — and Miss Teen USA, for girls 14 to 19. He'll own
+them for 19 years. Watch the map now: every pink dot is one of his 56 pageants, popping up as it
+happens.
+
+## Step 18 — January 1997 — The last logged flight
+
+[STEP 18 | fly97 | January 5, 1997]
+
+Flight eight, the last in the log. Trump, Epstein and Maxwell, Palm Beach to Newark. Four weeks later,
+Trump runs his first Miss USA.
+
+## Step 19 — February 1997 — His first Miss USA
+
+[STEP 19 | missusa97 | February 5, 1997]
+
+Shreveport, Louisiana. Miss Utah, Temple Taggart, says Trump kissed her on the lips, right after her
+dad introduced them. Trump says: "I never kissed her." All the contestants here are adults: zero
+children.
+
+## Step 20 — August 1997 — Miss Teen USA, South Padre Island
+
+[STEP 20 | teen97 | August 20, 1997]
+
+Now the teen pageant. Every girl here is 14 to 19. Trump's daughter Ivanka, 15, helps host. Four
+contestants later told BuzzFeed News that Trump walked into their dressing room while they were
+changing. Some of them were 15. One, Mariah Billado, said: "I remember putting on my dress really
+quick because I was like, 'Oh my god, there's a man in here.'" She says she told Ivanka, who answered:
+"Yeah, he does that." Others said they didn't remember it. Trump's side called such claims without
+merit.
+
+## Step 21 — August 1998 — Miss Teen USA, Shreveport
+
+[STEP 21 | jane98 | August 17, 1998]
+
+Remember Jane, abused by Epstein from age 14? She says she competed right here, in Trump's Miss Teen
+USA. She has not accused Trump. But think about where she was standing.
+
+## Step 22 — February 2000 — Miss USA, Branson
+
+[STEP 22 | sullivan | February 4, 2000]
+
+Branson, Missouri. Bridget Sullivan, Miss New Hampshire, told BuzzFeed: "The time that he walked
+through the dressing rooms was really shocking. We were all naked." These contestants were adults.
+
+## Step 23 — 2000 — Recruited at the spa
+
+[STEP 23 | spa | 2000]
+
+Back at Mar-a-Lago. Virginia Roberts is 16. She works at the club's spa. She later said Maxwell
+recruited her right there and took her to Epstein, and that he abused her and passed her to other
+men. Years later Trump said Epstein "stole" her from the spa. She did not accuse Trump. Virginia
+Giuffre died in 2025.
+
+## Step 24 — March 2001 — Miss USA, Gary
+
+[STEP 24 | dixon | March 2, 2001]
+
+Gary, Indiana. Tasha Dixon, Miss Arizona, 18, says Trump walked into the dressing room while they were
+half-dressed: "He just came strolling right in." Another contestant said he never did. Trump's campaign
+said the claims had no merit.
+
+## Step 25 — October 2002 — "Many of them are on the younger side"
+
+[STEP 25 | nymag | October 28, 2002]
+
+New York magazine asks Trump about Epstein. His answer: "I've known Jeff for fifteen years. Terrific
+guy. He's a lot of fun to be with. It is even said that he likes beautiful women as much as I do, and
+many of them are on the younger side." Let that sit for a second.
+
+## Step 26 — January 2003 — The birthday letter
+
+[STEP 26 | birthday | January 2003]
+
+Epstein turns 50. Maxwell collects letters from his friends into a book. One page carries Trump's name
+and signature, inside a hand-drawn outline of a woman's body. It ends: "Happy Birthday — and may every
+day be another wonderful secret." Congress released the page in 2025. Trump says he didn't write it.
+He sued a newspaper over it, and lost. The court did not decide who wrote it.
+
+## Step 27 — April 2004 — Billy Bush and Nancy O'Dell host Miss USA
+
+[STEP 27 | odell04 | April 12, 2004]
+
+Los Angeles. Two TV hosts, Billy Bush and Nancy O'Dell, present Trump's Miss USA. Keep both names in
+mind. On a tape a year later, Trump tells Bush about O'Dell: "I moved on her, and I failed."
+
+## Step 28 — 2004 — Ivanka, on Stern
+
+[STEP 28 | stern2004 | 2004]
+
+On Howard Stern's radio show, Trump says his daughter Ivanka is beautiful. Stern asks: "Can I say this?
+A piece of ass." Trump: "Yeah." On another show, asked about her breasts, he says she's "always been
+very voluptuous."
+
+## Step 29 — November 2004 — Trump outbids Epstein
+
+[STEP 29 | maison | November 15, 2004]
+
+A Palm Beach mansion goes up for sale. Trump and Epstein both want it. Trump wins, for $41 million.
+Around this time, the friendship ends. Trump has given other reasons for the split.
+
+## Step 30 — 2005 — Backstage at his pageants
+
+[STEP 30 | stern2005 | 2005]
+
+Back on Stern. Trump, in his own words: "I'll go backstage before a show and everyone's getting dressed
+and ready and everything else... And so I sort of get away with things like that." He says that as the
+owner, he's "inspecting it." Fact-checkers say he was talking about the adult pageants.
+
+## Step 31 — September 2005 — The Access Hollywood tape
+
+[STEP 31 | access | September 2005]
+
+A bus on a TV lot. A microphone is on. Trump tells Billy Bush: "When you're a star, they let you do it.
+You can do anything. Grab 'em by the pussy." The married woman he says he "moved on" is Nancy O'Dell,
+that year's Miss USA host. The tape came out in 2016. Trump called it "locker room talk."
+
+## Step 32 — March 2006 — Samantha Holvey
+
+[STEP 32 | holvey | March 2006]
+
+Samantha Holvey, Miss North Carolina, 20, says Trump looked each contestant up and down "like we were
+just meat." Another contestant says they were told he'd come to say hello. The White House denies it.
+
+## Step 33 — March 2006 — On The View, beside her
+
+[STEP 33 | view | March 6, 2006]
+
+On TV, with Ivanka, 24, sitting right next to him, Trump says: "If Ivanka weren't my daughter, perhaps
+I'd be dating her." His side later said he was joking.
+
+## Step 34 — February 2013 — "Sex", on Wendy Williams
+
+[STEP 34 | wendy | February 27, 2013]
+
+Wendy Williams asks Ivanka what she and her dad have most in common. She says real estate or golf.
+Trump says: "Well, I was going to say sex, but I can't relate that to her." Williams called it creepy.
+
+## Step 35 — September 2015 — He sells the pageants
+
+[STEP 35 | sold | September 14, 2015]
+
+Trump is running for president. NBC drops the pageants. He sells them. Now let's count. In 19 years
+he owned 56 pageants. In the five Miss Teen USA years where ages were published, between a third and
+two thirds of the girls were under 18. In one year, 33 out of 51. Across all three of his pageants in
+those years: 128 children out of 847 contestants. About one in seven. And Epstein? He's on record as a
+judge only at the American Dream pageants, by one man's account. That's one or two out of about 60
+contests. For the rest, the record just doesn't say.
+
+## Step 36 — September 2018 — Fahrenheit 11/9
+
+[STEP 36 | moore | September 2018]
+
+Filmmaker Michael Moore puts many of these clips side by side in his documentary. Critics were split:
+some said he went too far. You've heard the clips. You can judge.
+
+## Step 37 — July 2019 — "Not a fan"
+
+[STEP 37 | notafan | July 9, 2019]
+
+Epstein is arrested again, this time on federal sex-trafficking charges. Trump says: "I was not a fan of
+his. That I can tell you." One month later, Epstein is dead in his jail cell.
+
+## Step 38 — July 2020 — "I just wish her well"
+
+[STEP 38 | wishwell | July 21, 2020]
+
+Maxwell is arrested, charged with grooming girls for Epstein. Asked about her, Trump says: "I just wish
+her well, frankly."
+
+## Step 39 — December 2020 — Brunel arrested
+
+[STEP 39 | brunelarrest | December 16, 2020]
+
+Remember the model-agent world? Jean-Luc Brunel, a French model agent backed by Epstein's money, is
+arrested in Paris, suspected of raping minors and of bringing young women to Epstein. He denied it.
+Nothing on record ties Brunel to Trump.
+
+## Step 40 — December 2021 — Maxwell convicted
+
+[STEP 40 | convicted | December 29, 2021]
+
+A jury convicts Maxwell of sex trafficking a minor, for helping Epstein abuse girls from 1994 to 2004.
+Those years cover Trump's logged flights, his first pageants, and the girl recruited at his spa. She
+gets 20 years.
+
+## Step 41 — February 2022 — Brunel dies in a Paris jail
+
+[STEP 41 | brunel | February 19, 2022]
+
+Brunel is found hanged in his cell before any trial. Another man who will never answer in court.
+If this story is weighing on you: in the US, you can call or text 988.
+
+## Step 42 — August 2024 — On Epstein's old jet
+
+[STEP 42 | jet | August 10, 2024]
+
+Trump is campaigning for president. His own plane breaks down, so his team rents a jet. It turns out
+Epstein's companies used to own it. The campaign says it didn't know.
+
+## Step 43 — August 2025 — Maxwell moved to a camp
+
+[STEP 43 | bryan | August 1, 2025]
+
+Trump's Justice Department questions Maxwell for two days. A week later she's moved to a
+minimum-security prison camp in Texas. No reason given. Asked about a pardon, Trump says he hasn't
+thought about it.
+
+## Step 44 — November 2025 — "The dog that hasn't barked"
+
+[STEP 44 | emails | November 12, 2025]
+
+Congress releases Epstein's emails. In one, from 2011, Epstein writes to Maxwell: "that dog that hasn't
+barked is trump." He says a victim spent hours at his house with Trump. What he meant isn't clear. The
+White House calls it a smear.
+
+## Step 45 — November 2025 — Congress orders the files out
+
+[STEP 45 | act | November 19, 2025]
+
+Congress votes almost unanimously to force out the government's Epstein files. Trump had opposed it.
+He signs it anyway.
+
+## Step 46 — December 2025 — "Don's best friend"
+
+[STEP 46 | nyt | December 18, 2025]
+
+The New York Times talks to more than 30 people who worked for Epstein. It says Epstein was Trump's most
+reliable party companion for years, and that they bonded over chasing women. It found no evidence that
+Trump took part in abusing minors. The White House calls it recycled lies.
+
+## Step 47 — December 2025 — A prosecutor's email
+
+[STEP 47 | prosecutor | December 23, 2025]
+
+A newly released email from a federal prosecutor confirms it: at least eight flights on Epstein's jet.
+The same number as the pilot's log. The email accuses no one of a crime.
+
+## Step 48 — December 2025 — Steve Siebold: "the smoking gun"
+
+[STEP 48 | siebold | December 2025]
+
+An author named Steve Siebold posts a video. He says he judged Trump's pageants, and that the "smoking
+gun" is Miss USA and Miss Teen USA. He gives no details. Nothing found here confirms he was a judge.
+
+## Step 49 — March 2026 — The FBI memos
+
+[STEP 49 | memos | March 2026]
+
+The Justice Department posts three FBI memos it had left out. In them, a woman says Epstein introduced
+her to Trump when she was about 13, and that Trump abused her. The memos give no proof. The White House
+calls it baseless. No charge has been brought.
+
+## Step 50 — October 2026 — The Democrats' report
+
+[STEP 50 | judiciary | October 26, 2026]
+
+House Democrats publish a report with the accounts of 11 women. Five say Trump raped or sexually
+assaulted them. It's a report by one party's staff, not a court. The White House says none of it is
+true.
+
+## Step 51 — December 16, 2026 — Carroll at the Supreme Court
+
+[STEP 51 | scotus | December 16, 2026]
+
+The Supreme Court agrees to hear part of the Carroll case: who pays the $83 million for lying about her.
+The $5 million for sexual abuse? Final. Paid.
+
+## Step 52 — December 17, 2026 — Congress overrides a veto
+
+[STEP 52 | override | December 17, 2026]
+
+Trump vetoes a second law to release more Epstein files. Congress overrides him, 415 to 5 in the House
+and 98 to 1 in the Senate. Almost everyone, from both parties, voted against him.
+
+---
+
+## The end
+
+That's the record. Thirty-five years. Eight flights. Fifty-six pageants. Thousands of contestants,
+some of them children. And Trump's own words, on tape.
+
+What you just heard is what's on the record — who said it, and when. Trump denies every accusation. One
+jury found him liable for sexual abuse. The rest, no court has decided.
+
+Now you know where to look. Open the map, press play, and check every source yourself.
