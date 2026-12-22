@@ -171,6 +171,21 @@ a{color:#8fc1ff}
 #langBtn::before{content:'\1F310\00A0'}
 #langBtn:hover{background:#1557b0}
 #card .vlab{font-size:12px;color:#9aa0a6;margin:0 0 8px}
+.ab{margin:8px 0 12px;font-size:12px}
+.ab h4{margin:10px 0 4px;font-size:12px;font-weight:600;color:#e8eaed}
+.ab .row{display:flex;align-items:center;gap:6px;margin:3px 0}
+.ab .yr{flex:none;width:92px;color:#9aa0a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab .bar{flex:1;display:flex;height:12px;border-radius:2px;overflow:hidden;background:#5f6368;min-width:60px}
+.ab .kid{background:#ffb020}
+.ab .unk{background:repeating-linear-gradient(45deg,#5f6368 0 4px,#3c4043 4px 8px)}
+.ab .v{flex:none;width:70px;text-align:right;color:#e8eaed;font-variant-numeric:tabular-nums}
+.ab .key{color:#9aa0a6;margin:4px 0 0}
+.ab .sw{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin:0 3px 0 8px}
+.ab .waf{display:flex;flex-wrap:wrap;gap:2px;margin:3px 0}
+.ab .waf i{display:block;width:11px;height:11px;border-radius:2px;background:#5f6368}
+.ab .waf i.kid{background:#ffb020}.ab .waf i.unk{background:repeating-linear-gradient(45deg,#5f6368 0 3px,#3c4043 3px 6px)}
+.ab .waf i.ep{background:#ff2d55}.ab .waf i.ep2{background:repeating-linear-gradient(45deg,#ff2d55 0 3px,#3c4043 3px 6px)}
+#tip .ab{margin:4px 0 0;width:220px}#tip .ab .yr{display:none}
 /* The blast: a flash at the hangar with its time; the map shakes. */
 .strike{position:absolute;left:0;top:0;pointer-events:none}
 .strike i{position:absolute;left:-90px;top:-90px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffd166 22%,rgba(255,90,0,.75) 48%,rgba(255,59,48,0) 70%);animation:boom 1.6s ease-out forwards}
@@ -1053,7 +1068,43 @@ PAGE.forEach(function(g){
 function pageantTip(g){
   return '<b>' + esc(g.name) + ' ' + esc(g.date.slice(0, 4)) + '</b><br>' + esc(g.date.length === 10 ? DAYF.format(day(g.date)) : L('date given by year only')) + '<br>'
     + esc((g.venue ? g.venue + ', ' : '') + g.city + ', ' + g.country) + (g.placed === 'town' ? '<br><span class="lbl">' + L('Shown at the town: venue not placed') + '</span>' : '')
-    + '<br>' + (g.kids == null ? L('{n} contestants, aged 14 to 19; ages not published', {n:g.n}) : g.kids ? L('{k} of {n} contestants under 18', {k:g.kids, n:g.n}) : L('{n} contestants, all 18 or older', {n:g.n}));
+    + '<br>' + (g.kids == null ? L('{n} contestants, aged 14 to 19; ages not published', {n:g.n}) : g.kids ? L('{k} of {n} contestants under 18', {k:g.kids, n:g.n}) : L('{n} contestants, all 18 or older', {n:g.n}))
+    + '<div class="ab">' + ageRow('', g.kids, g.n) + '</div>';
+}
+// Children and adults among contestants: amber under 18, gray 18 or older, striped where no ages are published.
+function ageRow(label, k, n){
+  var unk = k == null;
+  return '<div class="row"><span class="yr">' + esc(label) + '</span><span class="bar' + (unk ? ' unk' : '') + '" role="img" aria-label="' + esc(unk ? L('{n} contestants, ages not published', {n:n}) : L('{k} of {n} under 18', {k:k, n:n})) + '">'
+    + (unk ? '' : '<span class="kid" style="width:' + (100 * k / n).toFixed(1) + '%"></span>') + '</span><span class="v">' + (unk ? L('{n}, ages ?', {n:n}) : num(k) + ' / ' + num(n)) + '</span></div>';
+}
+function ageKey(unk){
+  return '<p class="key"><span class="sw" style="background:#ffb020;margin-left:0"></span>' + L('under 18') + '<span class="sw" style="background:#5f6368"></span>' + L('18 or older')
+    + (unk ? '<span class="sw" style="background:repeating-linear-gradient(45deg,#5f6368 0 3px,#3c4043 3px 6px)"></span>' + L('ages not published') : '') + '</p>';
+}
+function pageantOf(name, year){ return PAGE.filter(function(g){ return g.name === name && g.date.slice(0, 4) === year; })[0]; }
+var STEP_PG = {missusa97:['Miss USA','1997'], teen97:['Miss Teen USA','1997'], jane98:['Miss Teen USA','1998'], sullivan:['Miss USA','2000'], dixon:['Miss USA','2001'], odell04:['Miss USA','2004'], holvey:['Miss USA','2006']};
+var NO_AGES = {lookyear:'Look of the Year: no list of ages published; the contestants interviewed were 14 to 19.', american:'American Dream 1993: no count or ages of contestants published.', bahamas96:'American Dream 1996: no count or ages of contestants published.'};
+function ageChart(e){
+  if(STEP_PG[e.id]){
+    var g = pageantOf(STEP_PG[e.id][0], STEP_PG[e.id][1]);
+    return g ? '<div class="ab"><h4>' + esc(L('Contestants, {p} {y}', {p:g.name, y:g.date.slice(0, 4)})) + '</h4>' + ageRow(g.date.slice(0, 4), g.kids, g.n)
+      + (g.kids == null ? '<p class="key">' + L('Miss Teen USA contestants are 14 to 19; for this year no list of ages is published.') + '</p>' : g.kids ? '' : '<p class="key">' + L('Miss USA and Miss Universe require contestants to be 18 or older.') + '</p>') + ageKey(g.kids == null) + '</div>' : '';
+  }
+  if(e.id === 'onlytwo'){ return '<div class="ab"><h4>' + L('Contestants at the party, by Houraney\'s account') + '</h4>' + ageRow('', null, 28) + ageKey(true) + '</div>'; }
+  if(NO_AGES[e.id]){ return '<div class="ab"><p class="key">' + esc(L(NO_AGES[e.id])) + '</p></div>'; }
+  if(e.id !== 'sold'){ return ''; }
+  var teen = PAGE.filter(function(g){ return g.name === 'Miss Teen USA' && g.kids != null; }), yrs = teen.map(function(g){ return g.date.slice(0, 4); });
+  var those = PAGE.filter(function(g){ return yrs.indexOf(g.date.slice(0, 4)) >= 0; });
+  var kids = those.reduce(function(a, g){ return a + g.kids; }, 0), all = those.reduce(function(a, g){ return a + g.n; }, 0);
+  var waf = PAGE.map(function(g){ return '<i class="' + (g.name !== 'Miss Teen USA' ? '' : g.kids == null ? 'unk' : 'kid') + '" title="' + esc(g.name + ' ' + g.date.slice(0, 4)) + '"></i>'; }).join('');
+  var ep = ''; for(var i = 0; i < 60; i++){ ep += '<i class="' + (i === 0 ? 'ep' : i === 1 ? 'ep2' : '') + '"></i>'; }
+  return '<div class="ab"><h4>' + L('Miss Teen USA: under 18, in the years ages are published') + '</h4>'
+    + teen.map(function(g){ return ageRow(g.date.slice(0, 4), g.kids, g.n); }).join('')
+    + '<h4>' + L('All three of his pageants, those five years') + '</h4>' + ageRow(L('3 pageants'), kids, all) + ageKey(false)
+    + '<h4>' + L('His {n} pageants: what is known of ages', {n:PAGE.length}) + '</h4><div class="waf">' + waf + '</div>'
+    + '<p class="key"><span class="sw" style="background:#5f6368;margin-left:0"></span>' + L('Miss USA, Miss Universe: all adults') + '<br><span class="sw" style="background:#ffb020;margin-left:0"></span>' + L('Miss Teen USA, ages published') + '<span class="sw" style="background:repeating-linear-gradient(45deg,#5f6368 0 3px,#3c4043 3px 6px)"></span>' + L('ages not published') + '</p>'
+    + '<h4>' + L('Contests Trump judged, hosted or owned with Epstein on record as a judge') + '</h4><div class="waf">' + ep + '</div>'
+    + '<p class="key"><span class="sw" style="background:#ff2d55;margin-left:0"></span>' + L('1993, by Houraney') + '<span class="sw" style="background:repeating-linear-gradient(45deg,#ff2d55 0 3px,#3c4043 3px 6px)"></span>' + L('1996, disputed as Trump\'s') + '<br>' + L('1 or 2 of about 60. For the rest the record does not say.') + '</p></div>';
 }
 function minorsSeen(){ return PAGE.filter(function(g){ return cur >= JAILED.i && g.t <= nowT(); }).reduce(function(a, g){ return a + (g.kids || 0); }, 0); }
 function pageantsHeld(){ return PAGE.filter(function(g){ return cur >= JAILED.i && g.t <= nowT(); }).length; }
@@ -1576,7 +1627,7 @@ function card(){
   var clips = e.media.map(function(m){ return media(m, closing); }).join('');
   $('card').innerHTML = '<div class="d">' + esc(when(e)) + '</div><h2><span class="k" style="background:' + k[1] + '">' + esc(k[0]) + '</span>' + esc(e.title) + '</h2>'
     + (e.quote ? '<blockquote class="qc">&ldquo;' + esc(e.quote[0]) + '&rdquo;<cite>' + esc(e.quote[1]) + '</cite></blockquote>' : '')
-    + (closing ? clips : '') + '<p>' + esc(e.text) + '</p>' + nearFlight(e) + helpLine(e)
+    + (closing ? clips : '') + '<p>' + esc(e.text) + '</p>' + ageChart(e) + nearFlight(e) + helpLine(e)
     + chips(e) + (closing ? '' : clips)
     + (e.transcript ? '<details class="tr"><summary>' + L('Transcript') + '</summary><p class="lbl">' + esc(e.transcript[0]) + '</p>' + e.transcript.slice(1).map(function(x){ return '<p>' + esc(x) + '</p>'; }).join('') + '</details>' : '')
     + (e.flows.length ? '<p class="lbl">' + e.flows.map(function(fl){ return '<span style="color:' + fl.hue + '">' + (fl.f.tier === 'unverified' ? '─' : '━') + '</span> ' + esc(fl.f.label); }).join('<br>') + '</p>' : '')
