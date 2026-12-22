@@ -56,9 +56,14 @@ def places():
     return out
 
 
+def local(path):
+    """A file of the app's own, under media/: it must exist."""
+    return bool(re.fullmatch(r'media/[\w.-]+', path)) and (ROOT / path).is_file()
+
+
 def media(text, where):
     """Videos and pictures under a step's text, joined by ' ;; ':
-    'video|YouTube id|label' (the id may end '?start=seconds'), 'tiktok|video id|label|page' or 'image|url|caption|link'."""
+    'video|YouTube id|label' (the id may end '?start=seconds'), 'page|url|label' (a document in a frame), 'tiktok|video id|label|page' or 'image|url|caption|link'."""
     out = []
     for item in filter(None, (x.strip() for x in text.split(';;'))):
         f = [x.strip() for x in item.split('|')]
@@ -66,7 +71,9 @@ def media(text, where):
             out.append({'video': m[1], 'label': f[2], **({'start': int(m[2])} if m[2] else {})})
         elif f[0] == 'tiktok' and len(f) == 4 and re.fullmatch(r'\d{15,22}', f[1]) and f[3].startswith('https://www.tiktok.com/'):
             out.append({'tiktok': f[1], 'label': f[2], 'link': f[3]})   # shown as a link: TikTok's player is unreliable and sets cookies
-        elif f[0] == 'image' and len(f) == 4 and f[1].startswith('https://') and f[3].startswith('https://'):
+        elif f[0] == 'page' and len(f) == 3 and f[1].startswith('https://'):
+            out.append({'page': f[1], 'label': f[2]})   # a document or article shown in a frame: only sites that allow it
+        elif f[0] == 'image' and len(f) == 4 and (f[1].startswith('https://') or local(f[1])) and (f[3].startswith('https://') or local(f[3])):
             out.append({'image': f[1], 'label': f[2], 'link': f[3]})
         else:
             fail(f'{where}: bad media item {item!r}')
