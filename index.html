@@ -182,7 +182,9 @@ a{color:#8fc1ff}
 .ab .bar{flex:1;display:flex;height:12px;border-radius:2px;overflow:hidden;background:#5f6368;min-width:60px}
 .ab .kid{background:#ffb020}
 .ab .unk{background:repeating-linear-gradient(45deg,#5f6368 0 4px,#3c4043 4px 8px)}
-.ab .v{flex:none;width:70px;text-align:right;color:#e8eaed;font-variant-numeric:tabular-nums}
+.ab .v{flex:none;width:92px;text-align:right;color:#e8eaed;font-variant-numeric:tabular-nums}
+.ab .pc{color:#ffb020;font-weight:700}
+.ab .kl{margin:4px 0;font-size:13px}.ab .kl .pc{font-size:20px;margin-right:4px;vertical-align:-2px}
 .ab .key{color:#9aa0a6;margin:4px 0 0}
 .ab .sw{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin:0 3px 0 8px}
 .ab .waf{display:flex;flex-wrap:wrap;gap:2px;margin:3px 0}
@@ -1076,10 +1078,15 @@ function pageantTip(g){
     + '<div class="ab">' + ageRow('', g.kids, g.n) + '</div>';
 }
 // Children and adults among contestants: amber under 18, gray 18 or older, striped where no ages are published.
-function ageRow(label, k, n){
-  var unk = k == null;
-  return '<div class="row"><span class="yr">' + esc(label) + '</span><span class="bar' + (unk ? ' unk' : '') + '" role="img" aria-label="' + esc(unk ? L('{n} contestants, ages not published', {n:n}) : L('{k} of {n} under 18', {k:k, n:n})) + '">'
-    + (unk ? '' : '<span class="kid" style="width:' + (100 * k / n).toFixed(1) + '%"></span>') + '</span><span class="v">' + (unk ? L('{n}, ages ?', {n:n}) : num(k) + ' / ' + num(n)) + '</span></div>';
+function pct(k, n){ var p = 100 * k / n; return (p > 0 && p < 1 ? '<1' : Math.round(p)) + '%'; }
+function ageRow(label, k, n){   // a bar of contestants: amber the children (under 18), gray the adults
+  var unk = k == null || n == null;
+  return '<div class="row"><span class="yr">' + esc(label) + '</span><span class="bar' + (unk ? ' unk' : '') + '" role="img" aria-label="' + esc(unk ? L('number of children not published') : L('{k} children of {n} contestants, {p}', {k:k, n:n, p:pct(k, n)})) + '">'
+    + (unk ? '' : '<span class="kid" style="width:' + (100 * k / n).toFixed(1) + '%"></span>') + '</span><span class="v"><b class="pc">' + (unk ? '?%' : pct(k, n)) + '</b> ' + (unk ? (n == null ? '' : esc(L('of {n}', {n:n}))) : num(k) + '/' + num(n)) + '</span></div>';
+}
+function kidLine(k, n, what){   // the count in words under a single bar
+  return '<p class="kl">' + (k == null ? '<b class="pc">?%</b> ' + esc(n == null ? L('Children: not on record. Neither the number of contestants nor their ages is published.') : L('Children: not on record. {n} {w}; how many were under 18 is not published.', {n:num(n), w:what}))
+    : '<b class="pc">' + pct(k, n) + '</b> ' + esc(L('{k} children (under 18) among {n} {w}; {a} adults.', {k:num(k), n:num(n), w:what, a:num(n - k)}))) + '</p>';
 }
 function ageKey(unk){
   return '<p class="key"><span class="sw" style="background:#ffb020;margin-left:0"></span>' + L('under 18') + '<span class="sw" style="background:#5f6368"></span>' + L('18 or older')
@@ -1090,32 +1097,27 @@ var STEP_PG = {missusa97:['Miss USA','1997'], teen97:['Miss Teen USA','1997'], j
 // Every step at a pageant, contest or party with contestants gets a "Children at this event" section: a bar where the record gives numbers, and a plain statement where it does not.
 // elig: the ages allowed to enter (a bar of ages, not of people). unk: contestants counted but ages not reported.
 var CHILD = {
-  lookyear:{elig:[14, 24], who:'Elite\'s brochure', note:'Every contestant The Guardian interviewed, from 1991 and 1992, was 14 to 19; the 1992 winner was 15. No full list of contestants or their ages is published.'},
+  lookyear:{unk:['?', 'contestants'], elig:[14, 24], who:'Elite\'s brochure', note:'Every contestant The Guardian interviewed, from 1991 and 1992, was 14 to 19; the 1992 winner was 15. No full list of contestants or their ages is published.'},
   nbc1992:{unk:['15 or 20', 'cheerleaders'], note:'The cheerleaders\' ages are not reported. No source says children were there.'},
   et1992:{note:'CBS News reported the girl Trump speaks about as 10 years old. She is filmed with other children; their ages are not reported.'},
   onlytwo:{unk:['28', 'contestants due'], note:'Houraney gave the number, not their ages. No source says whether any were under 18.'},
   calendar:{unk:['28', 'contestants due'], note:'The same Mar-a-Lago event: Houraney gave the number of contestants, not their ages.'},
-  american:{elig:[16, 22], who:'House Judiciary Democrats\' report', note:'How many contestants there were, and how old, is not published; the report notes some were older than 22. One it names, Terezie from Czechoslovakia, was 18.'},
-  keul:{elig:[16, 22], who:'House Judiciary Democrats\' report', note:'The pageant Keul attended: open to 16- to 22-year-olds, by the report. Keul was 24. How many contestants were under 18 is not published.'},
+  american:{unk:['?', 'contestants'], elig:[16, 22], who:'House Judiciary Democrats\' report', note:'How many contestants there were, and how old, is not published; the report notes some were older than 22. One it names, Terezie from Czechoslovakia, was 18.'},
+  keul:{unk:['?', 'contestants'], elig:[16, 22], who:'House Judiciary Democrats\' report', note:'The pageant Keul attended: open to 16- to 22-year-olds, by the report. Keul was 24. How many contestants were under 18 is not published.'},
   bahamas96:{unk:['?', 'contestants'], note:'No count or ages are published for 1996. The 1993 pageant was open to 16- to 22-year-olds (House Judiciary Democrats\' report); whether that held in 1996 is not reported. The one contestant named, Anna Malova, was about 25.'},
   teen97:{elig:[14, 19], who:'Miss Teen USA rules', note:'Some of the contestants who told BuzzFeed News Trump walked into their dressing room were 15. No list of the 1997 contestants\' ages is published.'},
   jane98:{elig:[14, 19], who:'Miss Teen USA rules', note:'No list of the 1998 contestants\' ages is published.'}
 };
-function eligRow(a, who){
-  var all = a[1] - a[0] + 1, kids = Math.max(0, Math.min(17, a[1]) - a[0] + 1);
-  return '<div class="row"><span class="yr">' + esc(L('ages {a}–{b}', {a:a[0], b:a[1]})) + '</span><span class="bar" role="img" aria-label="' + esc(L('{k} of {n} allowed ages are under 18', {k:kids, n:all})) + '"><span class="kid" style="width:' + (100 * kids / all).toFixed(1) + '%"></span></span><span class="v">' + esc(L('{k} of {n} ages', {k:kids, n:all})) + '</span></div>'
-    + '<p class="key">' + esc(L('Ages allowed to enter ({who}); the bar counts ages, not contestants.', {who:who})) + '</p>';
-}
 function ageChart(e){
   var c = CHILD[e.id] || {}, pg = STEP_PG[e.id] && pageantOf(STEP_PG[e.id][0], STEP_PG[e.id][1]), body = '', unk = false;
   if(pg){
-    body += ageRow(pg.name + ' ' + pg.date.slice(0, 4), pg.kids, pg.n);
+    body += ageRow(pg.name + ' ' + pg.date.slice(0, 4), pg.kids, pg.n) + kidLine(pg.kids, pg.n, L('contestants'));
     if(pg.kids == null){ unk = true; } else if(!pg.kids){ body += '<p class="key">' + L('No children: Miss USA and Miss Universe require contestants to be 18 or older.') + '</p>'; }
   }
-  if(c.unk){ unk = true; body += '<div class="row"><span class="yr">' + esc(L(c.unk[1])) + '</span><span class="bar unk" role="img" aria-label="' + esc(L('ages not reported')) + '"></span><span class="v">' + esc(L('{n}, ages ?', {n:c.unk[0]})) + '</span></div>'; }
-  if(c.elig){ body += eligRow(c.elig, L(c.who)); }
+  if(c.unk){ unk = true; body += ageRow(L(c.unk[1]), null, c.unk[0] === '?' ? null : c.unk[0]) + kidLine(null, c.unk[0] === '?' ? null : c.unk[0], L(c.unk[1])); }
+  if(c.elig){ body += '<p class="key">' + esc(L('Open to ages {a} to {b} ({who}).', {a:c.elig[0], b:c.elig[1], who:L(c.who)})) + '</p>'; }
   if(c.note){ body += '<p class="key">' + esc(L(c.note)) + '</p>'; }
-  if(body){ return '<div class="ab kids"><h3>' + L('Children at this event') + '</h3>' + body + ((pg || c.unk || c.elig) ? ageKey(unk) : '') + '</div>'; }
+  if(body){ return '<div class="ab kids"><h3>' + L('Children at this event') + '</h3>' + body + ((pg || c.unk) ? ageKey(unk) : '') + '</div>'; }
   if(e.id !== 'sold'){ return ''; }
   var teen = PAGE.filter(function(g){ return g.name === 'Miss Teen USA' && g.kids != null; }), yrs = teen.map(function(g){ return g.date.slice(0, 4); });
   var those = PAGE.filter(function(g){ return yrs.indexOf(g.date.slice(0, 4)) >= 0; });
@@ -1124,7 +1126,7 @@ function ageChart(e){
   var ep = ''; for(var i = 0; i < 60; i++){ ep += '<i class="' + (i === 0 ? 'ep' : i === 1 ? 'ep2' : '') + '"></i>'; }
   return '<div class="ab kids"><h3>' + L('Children at these pageants') + '</h3><h4>' + L('Miss Teen USA: under 18, in the years ages are published') + '</h4>'
     + teen.map(function(g){ return ageRow(g.date.slice(0, 4), g.kids, g.n); }).join('')
-    + '<h4>' + L('All three of his pageants, those five years') + '</h4>' + ageRow(L('3 pageants'), kids, all) + ageKey(false)
+    + '<h4>' + L('All three of his pageants, those five years') + '</h4>' + ageRow(L('3 pageants'), kids, all) + kidLine(kids, all, L('contestants in 15 pageants')) + ageKey(false)
     + '<h4>' + L('His {n} pageants: what is known of ages', {n:PAGE.length}) + '</h4><div class="waf">' + waf + '</div>'
     + '<p class="key"><span class="sw" style="background:#5f6368;margin-left:0"></span>' + L('Miss USA, Miss Universe: all adults') + '<br><span class="sw" style="background:#ffb020;margin-left:0"></span>' + L('Miss Teen USA, ages published') + '<span class="sw" style="background:repeating-linear-gradient(45deg,#5f6368 0 3px,#3c4043 3px 6px)"></span>' + L('ages not published') + '</p>'
     + '<h4>' + L('Contests Trump judged, hosted or owned with Epstein on record as a judge') + '</h4><div class="waf">' + ep + '</div>'
