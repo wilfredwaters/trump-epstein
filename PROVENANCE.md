@@ -6,7 +6,7 @@ Where every input came from, how the output was made, and how to check it. Writt
 
 | File | What | Made or retrieved | SHA-256 |
 |---|---|---|---|
-| `data/events.csv` | 52 steps, 1991 – December 17, 2026, written by `tools/events.py`: date as precise as the source gives it, sources (title and link), media (YouTube ids, owners checked by oEmbed), the quote and who said it, and for flight steps a span of log dates. Every link was fetched on Dec 22, 2026 and its page title compared with its label; axios, jurist, nytimes, CBS News and theGrio refuse scripts, and Washington Post links timed out | Dec 22, 2026 | `e25b146193ab896e856d2658dc3d977921059d8b8a59f8e7b178b463fd5bffba` |
+| `data/events.csv` | 52 steps, 1991 – December 17, 2026, written by `tools/events.py`: date as precise as the source gives it, sources (title and link), media (YouTube ids, owners checked by oEmbed), the quote and who said it, and for flight steps a span of log dates. Every link was fetched on Dec 22, 2026 and its page title compared with its label; axios, jurist, nytimes, CBS News and theGrio refuse scripts, and Washington Post links timed out | Dec 22, 2026 | `0432115b937c4da1da2a1609bbb23db0bd0be2e5f1ce241952919483f572c8de` |
 | `data/flows.csv` | 3 lines: places, evidence tier, meaning, label | Dec 22, 2026 | `0fe114250df191d6f91c31c30ef97d726314358b5e14719096cc446ab545b10b` |
 | `data/places.csv` | 38 places: 19 from the Epstein files app, 19 added and geocoded with Nominatim (OpenStreetMap); places the sources do not locate (the Stern studio, the Atlantic City casino) are approximate and the note says so | Dec 22, 2026 | `3624f34b92680bf16473d24c0c451d7da309989289b06eaaec71eca0e6cc3485` |
 | `data/people.csv` | 18 people: role, what is on the record, the answer, and the step with the sources | Dec 22, 2026 | `8ef46b7ccc2ca09a6ba64d7ea5bd4d829b55ecaba7bdd2a7f3b32d64610fa4f8` |
@@ -48,6 +48,7 @@ No freely licensed portrait was found for Thomas Pritzker or Ron Burkle.
 - Fahrenheit 11/9: both official trailers transcribed; neither has the Ivanka sequence, and no clip of it from the film's makers or distributors was found, so no start time is set.
 - Birthday letter image: the unredacted page as @OversightDems posted it on X (Sep 8, 2025), linked from Twitter's image server; the Wikimedia Commons copy blacks out the text.
 - Bush and O'Dell hosting years: read from each Miss USA and Miss Universe edition page's presenters field, 2003–09.
+- American Dream 1993 ages: no contestant count or ages are published. The House Judiciary Democrats' staff report (October 2026, p. 16, note 48) gives the eligible range as 16 to 22, with some contestants older; the chart shows the eligible ages, not contestants.
 - Child and adult bars: drawn from `data/pageants.csv`; striped where no ages are published.
 
 - Trump's eight flights: read on the scanned log pages; they match ABC News's list and a federal prosecutor's email of January 2020.

@@ -1083,13 +1083,14 @@ function ageKey(unk){
 }
 function pageantOf(name, year){ return PAGE.filter(function(g){ return g.name === name && g.date.slice(0, 4) === year; })[0]; }
 var STEP_PG = {missusa97:['Miss USA','1997'], teen97:['Miss Teen USA','1997'], jane98:['Miss Teen USA','1998'], sullivan:['Miss USA','2000'], dixon:['Miss USA','2001'], odell04:['Miss USA','2004'], holvey:['Miss USA','2006']};
-var NO_AGES = {lookyear:'Look of the Year: no list of ages published; the contestants interviewed were 14 to 19.', american:'American Dream 1993: no count or ages of contestants published.', bahamas96:'American Dream 1996: no count or ages of contestants published.'};
+var NO_AGES = {lookyear:'Look of the Year: no list of ages published; the contestants interviewed were 14 to 19.', bahamas96:'American Dream 1996: no count or ages of contestants published.'};
 function ageChart(e){
   if(STEP_PG[e.id]){
     var g = pageantOf(STEP_PG[e.id][0], STEP_PG[e.id][1]);
     return g ? '<div class="ab"><h4>' + esc(L('Contestants, {p} {y}', {p:g.name, y:g.date.slice(0, 4)})) + '</h4>' + ageRow(g.date.slice(0, 4), g.kids, g.n)
       + (g.kids == null ? '<p class="key">' + L('Miss Teen USA contestants are 14 to 19; for this year no list of ages is published.') + '</p>' : g.kids ? '' : '<p class="key">' + L('Miss USA and Miss Universe require contestants to be 18 or older.') + '</p>') + ageKey(g.kids == null) + '</div>' : '';
   }
+  if(e.id === 'american'){ return '<div class="ab"><h4>' + L('Who could enter, by the House Judiciary Democrats\' report') + '</h4><div class="row"><span class="yr">' + L('ages 16 to 22') + '</span><span class="bar" role="img" aria-label="' + L('ages 16 and 17 of 16 to 22') + '"><span class="kid" style="width:28.6%"></span></span><span class="v">' + L('2 of 7 ages') + '</span></div><p class="key">' + L('Two of the seven eligible ages, 16 and 17, are under 18. How many contestants there were, and how old, is not published; some were older than 22.') + '</p>' + ageKey(false) + '</div>'; }
   if(e.id === 'onlytwo'){ return '<div class="ab"><h4>' + L('Contestants at the party, by Houraney\'s account') + '</h4>' + ageRow('', null, 28) + ageKey(true) + '</div>'; }
   if(NO_AGES[e.id]){ return '<div class="ab"><p class="key">' + esc(L(NO_AGES[e.id])) + '</p></div>'; }
   if(e.id !== 'sold'){ return ''; }
