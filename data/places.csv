@@ -1,0 +1,35 @@
+key,name,lat,lon,kind,note
+elbrillo,Palm Beach house,26.69339,-80.03859,property,"358 El Brillo Way, Palm Beach, as mapped in OpenStreetMap (way 934625346). Epstein bought it in 1990; police searched it in 2005. Sold in January 2021, the house was demolished the same year; the lot has since been resold and the address changed."
+townhouse,Manhattan townhouse,40.77157,-73.96645,property,"The Herbert N. Straus House, 9 East 71st Street, as mapped in OpenStreetMap (way 266894268). Sold in March 2021."
+sao,State Attorney,26.71714,-80.05334,court,"Palm Beach County State Attorney's Office, 401 North Dixie Highway, West Palm Beach (OpenStreetMap way 82690506)."
+doj,Justice Department,38.89321,-77.0256,state,"Robert F. Kennedy Department of Justice Building, 950 Pennsylvania Avenue NW (OpenStreetMap relation 1029353)."
+capitol,Congress,38.88981,-77.00902,press,The US Capitol (OpenStreetMap way 66418809).
+teterboro,Teterboro Airport,40.84951,-74.06354,airport,"Teterboro Airport, New Jersey (OpenStreetMap way 267542255), used by private jets serving New York."
+mcc,MCC New York,40.71321,-74.00153,jail,"Metropolitan Correctional Center, 150 Park Row, Manhattan (OpenStreetMap way 278112877). Closed in 2021."
+sdny,"Federal court, Manhattan",40.71367,-74.00262,court,"The Southern District of New York's courthouses at Foley Square, marked at the Thurgood Marshall US Courthouse (OpenStreetMap relation 3696564); the map does not tell its two courthouses apart."
+whitehouse,White House,38.89764,-77.03655,state,1600 Pennsylvania Avenue NW (OpenStreetMap relation 19761182).
+tallahassee,FCI Tallahassee,30.44391,-84.2227,jail,"Federal Correctional Institution Tallahassee, a low-security prison (OpenStreetMap way 185998321)."
+bryan,FPC Bryan,30.67868,-96.36011,jail,"Federal Prison Camp Bryan, Texas, a minimum-security camp for women (OpenStreetMap way 416813869)."
+pbi,Palm Beach airport,26.68569,-80.09289,airport,"Palm Beach International Airport (OpenStreetMap way 209830458), the airport serving the Palm Beach house."
+sante,"La Santé prison, Paris",48.83388,2.33974,jail,The Paris prison (OpenStreetMap way 122574233).
+maralago,"Mar-a-Lago, Trump's club",26.677,-80.03792,trump,"1100 South Ocean Boulevard, Palm Beach (OpenStreetMap relation 16394755). Donald Trump bought it in 1985. 1.1 miles from Epstein's house in a straight line."
+maison,Maison de l'Amitié,26.73221,-80.0368,trump,"515 North County Road, Palm Beach (OpenStreetMap way 676413898). Trump outbid Epstein for it in November 2004 and sold it in 2008. 2.7 miles from Epstein's house in a straight line."
+trumpgolf,Trump International Golf Club,26.66611,-80.09833,trump,"West Palm Beach, opened in 1999 (coordinates: Wikipedia). 4.1 miles from Epstein's house in a straight line."
+trumptower,Trump Tower,40.7625,-73.9738,trump,721 Fifth Avenue (coordinates: Wikipedia). 0.7 miles from Epstein's townhouse in a straight line.
+bzn,"Bozeman airport, Montana",45.7775,-111.1530,airport,Bozeman Yellowstone International Airport (OurAirports).
+dca,Washington National airport,38.8521,-77.0377,airport,"Ronald Reagan Washington National Airport (OurAirports, KDCA)."
+plaza,The Plaza Hotel,40.7645,-73.9744,trump,768 Fifth Avenue (coordinates: Wikipedia). Trump owned it from 1988 to 1995.
+bergdorf,Bergdorf Goodman,40.76332,-73.97336,place,"754 Fifth Avenue, as mapped in OpenStreetMap (node 2893229248), across 57th Street from the Plaza."
+hirsch,"Hirsch Memorial Coliseum, Shreveport",32.47676,-93.7894,pageant,"Shreveport, Louisiana (OpenStreetMap way 134398079). Miss USA 1997 and 1998, Miss Teen USA 1998."
+spi,"South Padre Island, Texas",26.10369,-97.16469,pageant,"The town (OpenStreetMap relation 6587521). Miss Teen USA 1997 and 2001 were held at its convention center, not placed here."
+genesis,"Genesis Convention Center, Gary",41.60326,-87.33819,pageant,"Gary, Indiana (OpenStreetMap, Genesis Center Plaza). Miss USA 2001 and 2002."
+nbcburbank,"NBC lot, Burbank",34.15637,-118.33335,studio,"3000 West Alameda Avenue, Burbank (OpenStreetMap way 1020502085), where Days of Our Lives was taped. Where on the lot the bus stood is not known."
+abc66,"ABC studios, West 66th Street",40.77616,-73.98861,studio,"320 West 66th Street, Manhattan (OpenStreetMap way 269233460), ABC's studios on the Upper West Side, where The View was taped then; the studio is placed from that address."
+stern,Howard Stern's studio (Manhattan),40.758,-73.9855,studio,Stern broadcast from Manhattan; the studio's building in 2004–2005 is not placed. Shown at Times Square.
+chelsea,Chelsea Television Studios,40.74664,-73.99519,studio,"221 West 26th Street, Manhattan (OpenStreetMap way 264651213), where The Wendy Williams Show was taped."
+nyt,The New York Times,40.7562,-73.9904,press,"620 Eighth Avenue, Manhattan (coordinates: Wikipedia)."
+toronto,Toronto,43.6532,-79.3832,place,"The city. The film festival's premiere screening is placed at the city, not its theater."
+cdg,Charles de Gaulle airport,49.00689,2.57108,airport,Paris-Charles-de-Gaulle (OpenStreetMap way 294032205).
+scotus,Supreme Court,38.89059,-77.00444,court,"1 First Street NE, Washington (OpenStreetMap relation 286501)."
+miamicourt,"Federal court, Miami",25.77794,-80.1947,court,"Wilkie D. Ferguson Jr. US Courthouse, 400 North Miami Avenue (OpenStreetMap way 373870718)."
+pearl,"Federal court, 500 Pearl Street",40.71374,-74.0009,court,"Daniel Patrick Moynihan US Courthouse, Manhattan (OpenStreetMap way 278105948), where both Carroll trials were held."
