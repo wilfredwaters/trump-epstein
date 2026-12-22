@@ -140,8 +140,8 @@ ev(id='access', date='2005-09-01', shown='September 2005', kind='said', place='n
  quote="And when you're a star, they let you do it. You can do anything. ... Grab 'em by the pussy. You can do anything.|Trump to Billy Bush, 2005 (The Washington Post)")
 
 ev(id='view', date='2006-03-06', shown='March 6, 2006', kind='said', place='abc66', title='On The View, beside her',
- text="Trump and Ivanka, 24, appear together on ABC's The View to promote The Apprentice. Asked how he would feel if she posed for Playboy, he says she has a very nice figure, then adds this, with her sitting beside him.",
- sources=S("Snopes|https://www.snopes.com/fact-check/trump-attracted-daughter-wife/", "Salon (Mar 23, 2018)|https://www.salon.com/2018/03/23/donald-trumps-creepy-comments-about-daughter-ivanka-a-history"),
+ text="Trump and Ivanka, 24, appear together on ABC's The View to promote The Apprentice. Asked how he would feel if she posed for Playboy, he says she has a very nice figure, then adds this, with her sitting beside him. A Trump representative later told the AP he \"was absolutely joking\", making fun of his tendency to date younger women (as quoted by Snopes).",
+ sources=S("Snopes: confirms The View remark (the page itself checks a different claim)|https://www.snopes.com/fact-check/trump-attracted-daughter-wife/", "Salon (Mar 23, 2018)|https://www.salon.com/2018/03/23/donald-trumps-creepy-comments-about-daughter-ivanka-a-history"),
  media="video|MjVvZhExf70|The View, March 6, 2006: ABC's broadcast, uploaded by a YouTube user, not by ABC.",
  quote="If Ivanka weren't my daughter, perhaps I'd be dating her.|Trump on ABC's The View, March 6, 2006, with Ivanka beside him")
 

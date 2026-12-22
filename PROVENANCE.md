@@ -6,7 +6,7 @@ Where every input came from, how the output was made, and how to check it. Writt
 
 | File | What | Made or retrieved | SHA-256 |
 |---|---|---|---|
-| `data/events.csv` | 44 steps, 1991 – December 17, 2026, written by `tools/events.py`: date as precise as the source gives it, sources (title and link), media (YouTube ids, owners checked by oEmbed), the quote and who said it, and for flight steps a span of log dates. Every link was fetched on Dec 22, 2026; axios, jurist and nytimes refuse scripts (403), and one Washington Post link timed out | Dec 22, 2026 | `877c7130ac76337e28a7022b772ea5afac921f5779d539ad18d998ca1dec0f19` |
+| `data/events.csv` | 44 steps, 1991 – December 17, 2026, written by `tools/events.py`: date as precise as the source gives it, sources (title and link), media (YouTube ids, owners checked by oEmbed), the quote and who said it, and for flight steps a span of log dates. Every link was fetched on Dec 22, 2026; axios, jurist and nytimes refuse scripts (403), and one Washington Post link timed out | Dec 22, 2026 | `8019245c4e3d8ba6037bedfcb69f7d725e095e5b163a9c765ed9d3218de2c53c` |
 | `data/flows.csv` | 3 lines: places, evidence tier, meaning, label | Dec 22, 2026 | `0fe114250df191d6f91c31c30ef97d726314358b5e14719096cc446ab545b10b` |
 | `data/places.csv` | 34 places: 19 from the Epstein files app, 15 added and geocoded with Nominatim (OpenStreetMap); places the sources do not locate (the Stern studio) are approximate and the note says so | Dec 22, 2026 | `d4e80a10576d7deb15877e6828b27b5412f5c75a9ed33d88b410de54886bf2af` |
 | `data/people.csv` | 15 people: role, what is on the record, the answer, and the step with the sources | Dec 22, 2026 | `b7055ddea44d7286a3a5cb3ecdab673bce97e349ebef88c734136e36918adfca` |
