@@ -1621,6 +1621,9 @@ function media(m, auto){
   if(m.tiktok){   // TikTok's embedded player would not play it (tested Dec 22, 2026), and it sets cookies: link out instead
     return '<div class="tt"><a class="ttgo" href="' + esc(m.link) + '" target="_blank" rel="noopener">&#9654; ' + L('Watch on TikTok') + '</a><p class="lbl">' + L('Opens TikTok in a new tab.') + '</p></div><div class="vlab">' + esc(m.label) + '</div>';
   }
+  if(m.watch){   // its uploader does not allow it to play inside other pages
+    return '<div class="tt"><a class="ttgo" href="' + esc(m.watch) + '" target="_blank" rel="noopener">&#9654; ' + L('Watch on YouTube') + '</a><p class="lbl">' + L('Opens YouTube in a new tab: the uploader does not allow it to play here.') + '</p></div><div class="vlab">' + esc(m.label) + '</div>';
+  }
   if(m.page){   // a document or article in a frame, so the reader stays here
     return '<div class="doc"><iframe src="' + esc(m.page) + '" title="' + esc(m.label) + '" loading="lazy" referrerpolicy="no-referrer"></iframe></div><div class="vlab">' + esc(m.label) + '</div>';
   }

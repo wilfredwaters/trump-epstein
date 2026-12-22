@@ -71,6 +71,8 @@ def media(text, where):
             out.append({'video': m[1], 'label': f[2], **({'start': int(m[2])} if m[2] else {})})
         elif f[0] == 'tiktok' and len(f) == 4 and re.fullmatch(r'\d{15,22}', f[1]) and f[3].startswith('https://www.tiktok.com/'):
             out.append({'tiktok': f[1], 'label': f[2], 'link': f[3]})   # shown as a link: TikTok's player is unreliable and sets cookies
+        elif f[0] == 'watch' and len(f) == 3 and f[1].startswith('https://www.youtube.com/watch?v='):
+            out.append({'watch': f[1], 'label': f[2]})   # a video whose uploader blocks embedding: a button that opens it
         elif f[0] == 'page' and len(f) == 3 and f[1].startswith('https://'):
             out.append({'page': f[1], 'label': f[2]})   # a document or article shown in a frame: only sites that allow it
         elif f[0] == 'image' and len(f) == 4 and (f[1].startswith('https://') or local(f[1])) and (f[3].startswith('https://') or local(f[3])):
