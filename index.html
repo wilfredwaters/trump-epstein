@@ -70,7 +70,7 @@ a{color:#8fc1ff}
 #placeList li.new button>span:first-child:before{content:'';display:inline-block;width:6px;height:6px;margin-block:0 1px;margin-inline:0 5px;border-radius:50%;background:var(--red)}
 /* Right panel: the step, the running totals, and details. */
 #right{position:absolute;top:0;right:0;bottom:var(--panelH);width:360px;z-index:5;background:var(--bg);border-left:1px solid var(--line);box-sizing:border-box;display:flex;flex-direction:column}
-#stats{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 10px;padding:10px 16px 8px;border-bottom:1px solid var(--line)}
+#stats{flex:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:4px 10px;padding:10px 16px 8px;border-bottom:1px solid var(--line)}
 #stats div b{display:block;font:700 26px/1 Georgia,'Times New Roman',serif;font-variant-numeric:tabular-nums}
 #stats div span{font-size:11px;color:var(--muted);line-height:1.2;display:block;margin-top:2px}
 #stats div.ch b:after{content:'●';font-size:10px;vertical-align:top;margin-inline-start:3px;color:var(--gold)}
@@ -166,7 +166,7 @@ a{color:#8fc1ff}
 /* Videos and pictures under a step's text. */
 #card .vid{position:relative;width:100%;aspect-ratio:16/9;margin:6px 0 4px;background:#000}
 #card .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-#card .pic{display:block;margin:6px 0 4px}#card .pic img{display:block;max-width:100%;height:auto;margin:0 auto;background:#111}
+#card .pic{display:block;margin:6px 0 4px}#card .pic img{display:block;max-width:100%;max-height:70vh;height:auto;margin:0 auto;background:#111}
 #langBtn{float:right;width:max-content;justify-self:end;margin:0 0 6px 10px;padding:6px 14px 6px 11px;min-height:36px;font:700 15px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#fff;background:#1a73e8;border:2px solid #fff;border-radius:999px;box-shadow:0 0 0 3px rgba(26,115,232,.45),0 2px 8px rgba(0,0,0,.4);cursor:pointer;opacity:1}
 #langBtn::before{content:'\1F310\00A0'}
 #langBtn:hover{background:#1557b0}
@@ -2134,6 +2134,13 @@ $('about').onclick = function(ev){ if(ev.target === this){ this.style.display = 
 
 dock.panel({id:'side', side:'left', width:290, bottom:'0px'});
 dock.panel({id:'right', side:'right', width:350, bottom:'0px'});
+// The right panel takes as much width as the map beside it: half of what the left panel leaves. Kept on resize and when the left panel is hidden; dragging its edge still works until the next resize.
+(function(){
+  function half(){ var sd = $('side'), l = document.body.classList.contains('no-left') || !sd.offsetParent ? 0 : sd.offsetWidth; document.documentElement.style.setProperty('--dock-right', Math.round((window.innerWidth - l) / 2) + 'px'); }
+  half();
+  window.addEventListener('resize', function(ev){ if(ev.isTrusted){ half(); } });
+  new MutationObserver(half).observe(document.body, {attributes:true, attributeFilter:['class']});
+})();
 (function(){
   var g = $('grab'), from = null, moved = false;
   function set(f){ document.documentElement.style.setProperty('--mapH', Math.round(Math.max(MAP_MIN, Math.min(MAP_MAX, f)) * window.innerHeight) + 'px'); window.dispatchEvent(new Event('resize')); }
