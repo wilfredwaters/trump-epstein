@@ -58,12 +58,14 @@ def places():
 
 def media(text, where):
     """Videos and pictures under a step's text, joined by ' ;; ':
-    'video|YouTube id|label' (the id may end '?start=seconds') or 'image|url|caption|link'."""
+    'video|YouTube id|label' (the id may end '?start=seconds'), 'tiktok|video id|label|page' or 'image|url|caption|link'."""
     out = []
     for item in filter(None, (x.strip() for x in text.split(';;'))):
         f = [x.strip() for x in item.split('|')]
         if f[0] == 'video' and len(f) == 3 and (m := re.fullmatch(r'([\w-]{11})(?:\?start=(\d+))?', f[1])):
             out.append({'video': m[1], 'label': f[2], **({'start': int(m[2])} if m[2] else {})})
+        elif f[0] == 'tiktok' and len(f) == 4 and re.fullmatch(r'\d{15,22}', f[1]) and f[3].startswith('https://www.tiktok.com/'):
+            out.append({'tiktok': f[1], 'label': f[2], 'link': f[3]})   # shown as a link: TikTok's player is unreliable and sets cookies
         elif f[0] == 'image' and len(f) == 4 and f[1].startswith('https://') and f[3].startswith('https://'):
             out.append({'image': f[1], 'label': f[2], 'link': f[3]})
         else:
@@ -104,6 +106,8 @@ def events(pl, only):
         e = {k: r[k] for k in ('id', 'date', 'shown', 'kind', 'place', 'title', 'text')}
         e['sources'] = sources(r['sources'], where)
         e['media'] = media(r.get('media', ''), where)
+        if r.get('transcript'):
+            e['transcript'] = [x.strip() for x in r['transcript'].split(';;') if x.strip()]   # a note, then the passages
         if r.get('quote'):
             words, _, who = r['quote'].rpartition('|')
             if not (words and who):

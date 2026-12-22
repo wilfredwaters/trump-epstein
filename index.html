@@ -119,6 +119,8 @@ a{color:#8fc1ff}
 #quote cite,.qc cite{display:block;font:normal 12px/1.3 sans-serif;color:var(--muted);margin-top:6px}
 .qc{display:none;margin:8px 0;padding:6px 10px;border-left:4px solid var(--gold);font:italic 16px/1.35 Georgia,'Times New Roman',serif}
 .near{color:#d7c4ff}
+.tr{margin:8px 0;padding:6px 10px;border:1px solid var(--line);border-radius:6px}.tr summary{cursor:pointer;font-weight:700}.tr p{margin:6px 0}
+.tt{background:#000;border:1px solid var(--line);border-radius:6px;padding:12px;margin-top:8px}.ttgo{display:inline-block;text-decoration:none;font-size:15px;padding:8px 14px;background:#fe2c55;color:#fff;border:0;border-radius:6px;font-weight:700}
 @media (max-width:700px){#quote{display:none!important}.qc{display:block}}
 #about .box{background:var(--bg);border:1px solid var(--line);max-width:760px;max-height:85vh;overflow:auto;border-radius:10px;padding:18px 22px}
 #about h2{font:700 20px Georgia,'Times New Roman',serif;margin:0 0 8px}#about h3{font-size:15px;margin:16px 0 4px}
@@ -1541,6 +1543,9 @@ function stats(){
 // A step's videos (YouTube without cookies, or Vimeo without tracking; they play only when asked, except the closing one: it starts when it comes on screen) and pictures, each credited.
 var YT_EMBED = 'https://www.youtube-nocookie.com/embed/', VIMEO_EMBED = 'https://player.vimeo.com/video/';
 function media(m, auto){
+  if(m.tiktok){   // TikTok's embedded player would not play it (tested Dec 22, 2026), and it sets cookies: link out instead
+    return '<div class="tt"><a class="ttgo" href="' + esc(m.link) + '" target="_blank" rel="noopener">&#9654; ' + L('Watch on TikTok') + '</a><p class="lbl">' + L('Opens TikTok in a new tab.') + '</p></div><div class="vlab">' + esc(m.label) + '</div>';
+  }
   if(m.video || m.vimeo){
     var src = m.video ? YT_EMBED + m.video + '?rel=0' + (m.start ? '&start=' + m.start : '') + (auto ? '&autoplay=1&playsinline=1' : '') : VIMEO_EMBED + m.vimeo + '?dnt=1';
     return '<div class="vid"><iframe ' + (auto ? 'data-' : '') + 'src="' + src + '" title="' + esc(m.label) + '" loading="' + (auto ? 'eager' : 'lazy') + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="vlab">' + esc(m.label) + '</div>';
@@ -1573,6 +1578,7 @@ function card(){
     + (e.quote ? '<blockquote class="qc">&ldquo;' + esc(e.quote[0]) + '&rdquo;<cite>' + esc(e.quote[1]) + '</cite></blockquote>' : '')
     + (closing ? clips : '') + '<p>' + esc(e.text) + '</p>' + nearFlight(e) + helpLine(e)
     + chips(e) + (closing ? '' : clips)
+    + (e.transcript ? '<details class="tr"><summary>' + L('Transcript') + '</summary><p class="lbl">' + esc(e.transcript[0]) + '</p>' + e.transcript.slice(1).map(function(x){ return '<p>' + esc(x) + '</p>'; }).join('') + '</details>' : '')
     + (e.flows.length ? '<p class="lbl">' + e.flows.map(function(fl){ return '<span style="color:' + fl.hue + '">' + (fl.f.tier === 'unverified' ? '─' : '━') + '</span> ' + esc(fl.f.label); }).join('<br>') + '</p>' : '')
     + '<ol class="src">' + e.sources.map(function(x){ return '<li><a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a></li>'; }).join('') + '</ol>'
     + '<p class="lbl">' + L('Step {n} of {all}', {n:cur + 1, all:E.length}) + '</p>';

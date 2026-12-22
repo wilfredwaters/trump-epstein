@@ -7,7 +7,7 @@ NPR_DEC = "NPR (Dec 23, 2025)|https://npr.org/2025/12/23/nx-s1-5653302/more-epst
 DENY = "Trump wrote in 2024 that he 'was never on Epstein's Plane'. He denies wrongdoing and has not been charged with any crime in connection with Epstein."
 E = []
 def ev(**k):
-    k.setdefault('media',''); k.setdefault('also',''); k.setdefault('logs',''); k.setdefault('quote','')
+    k.setdefault('media',''); k.setdefault('also',''); k.setdefault('logs',''); k.setdefault('quote',''); k.setdefault('transcript','')
     E.append(k)
 
 ev(id='lookyear', date='1991-09-01', shown='1991 and 1992', kind='pageant', place='plaza', title='Look of the Year',
@@ -251,6 +251,16 @@ ev(id='prosecutor', date='2025-12-23', shown='December 23, 2025', kind='files', 
  text="Among newly released files is a January 2020 email in which a federal prosecutor writes that flight records show Trump was a passenger on at least eight flights on Epstein's jet between 1993 and 1996, with Maxwell on at least four. The email alleges no crime. " + DENY,
  sources=S(NPR_DEC, "The Irish Times (Dec 23, 2025)|https://www.irishtimes.com/world/us/2025/12/23/epstein-files-new-tranche-released-by-us-justice-department-with-more-references-to-trump"))
 
+ev(id='siebold', date='2025-12-24', shown='December 2025', kind='press', place='trumptower', title='Steve Siebold: "the smoking gun"',
+ text="Steve Siebold, an author and professional speaker on wealth and mental toughness (How Rich People Think; 177 Mental Toughness Secrets of the World Class), posts a TikTok (December 24, 2025) saying the 'smoking gun' on Trump and Epstein lies in Miss USA and Miss Teen USA. He says he was a judge at those pageants and coached dozens of winners and runners-up in public speaking. He gives no names, dates or specifics, says he will not comment further, and warns that 'these people are dangerous'. No record found here confirms that he judged either pageant. He alleges no specific act. The map shows it at Trump Tower; the video gives no place.",
+ sources=S("Raw Story (Dec 26, 2025)|https://www.rawstory.com/jeffrey-epstein-2674830077",
+   "TikTok: @speakerstevesiebold|https://www.tiktok.com/@speakerstevesiebold/video/7587471680574950711",
+   "TrumpFile on X (Dec 26, 2025)|https://twitter.com/TrumpFile/status/2004494905893351737",
+   "CNBC: Steve Siebold, contributor profile|https://www.cnbc.com/steve-siebold/", "Porchlight Books: Steve Siebold|https://www.porchlightbooks.com/pages/author/Steve_Siebold-12008041"),
+ media="tiktok|7587471680574950711|Steve Siebold on TikTok, December 2025 (his own account)|https://www.tiktok.com/@speakerstevesiebold/video/7587471680574950711",
+ quote="The smoking gun is Miss USA and Miss Teen USA, the pageants which Donald Trump owned for years. Now, how do I know? Because I was one of the judges in these pageants.|Steve Siebold, TikTok, December 2025 (transcribed by Raw Story)",
+ transcript="Partial: the passages Raw Story transcribed (Dec 26, 2025), in its order. The video runs 81 seconds; TikTok publishes no captions for it, and the rest is not transcribed here. TikTok title: 'Trump and Epstein: The Media is Missing the Smoking Gun'. ;; I've sat on this information for years, and I really didn't want to get into this because this is not in my job description; it's very dangerous to come out with this publicly. ;; The smoking gun is Miss USA and Miss Teen USA, the pageants which Donald Trump owned for years. Now, how do I know? Because I was one of the judges in these pageants. I trained dozens and dozens of the winners and the runners up in public speaking to promote their platform. ;; [Raw Story paraphrase: what they would find would be] very, very upsetting. ;; Don't call me, I'm not gonna comment, I'm not going on TV and talking about this; this is very dangerous to sit on. If you decide to pursue this in the media, be very, very careful. These people are dangerous.")
+
 ev(id='memos', date='2026-03-06', shown='March 2026', kind='accused', place='doj', title='The FBI memos',
  text="The Justice Department posts three FBI memos missing from its release: interviews in 2019 with a woman who said Epstein brought her to New York or New Jersey and introduced her to Trump in about 1984, when she was about 13, and that Trump abused her. The memos give no evidence for it, and it did not appear in the FBI's other records of her case. The department says nothing was withheld. The White House calls them 'completely baseless accusations'. No charge has been brought.",
  sources=S("RNZ (Mar 7, 2026)|https://www.rnz.co.nz/news/world/588866/justice-department-posts-fbi-interview-memos-related-to-trump-sex-abuse-allegation", "Yahoo News (Mar 2026)|https://www.yahoo.com/news/articles/justice-department-posts-fbi-interviews-222648910.html"))
@@ -269,7 +279,7 @@ ev(id='override', date='2026-12-17', shown='December 17, 2026', kind='files', pl
  sources=S("CNBC (Dec 17, 2026)|https://www.cnbc.com/2026/12/17/trump-vetoes-epstein-files-bill.html"),
  media="video|K3at7uMetOY?start=24|Jimmy Kimmel Live, December 17, 2026. Comedy and opinion, not a source for this map.")
 
-cols = ['id','date','shown','kind','place','title','text','sources','media','also','logs','quote']
+cols = ['id','date','shown','kind','place','title','text','sources','media','also','logs','quote','transcript']
 with open(sys.argv[1], 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); w.writerows(E)
 print(len(E), 'steps')
