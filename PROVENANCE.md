@@ -51,7 +51,7 @@ No freely licensed portrait was found for Thomas Pritzker or Ron Burkle.
 - YouTube owners checked by oEmbed. The View (2006) clip is a user upload of ABC's broadcast and is labeled so.
 - People in this story's figures table other than Trump keep their rows only because the flight table references them; no step shows them.
 
-- Epstein as a judge: only George Houraney's account to Reuters (Nov 2026), read through Raw Story and The Times of Israel; Reuters itself was not read. It covers the American Dream pageants; Trump co-hosted one, in 1993. "About 2 percent" is 1 of 59 contests Trump judged, hosted or owned (Look of the Year 1991 and 1992, American Dream 1993, 56 owned pageants).
+- Epstein as a judge: only George Houraney's account to Reuters (Nov 2026), read through The Times of Israel's reprint and Raw Story; Reuters itself was not read. Reuters ties it to the 1996 American Dream pageant in the Bahamas and calls that a Trump–Houraney partnership; the Boston Globe (2016) says the partnership collapsed after the 1993 pageant. In 2019 Houraney told The New York Times he had 'pretty much had to ban Jeff from my events' (via Slate). Houraney sued Trump (1995; settled 1997). '2 to 3 percent' is 1 or 2 of 59 or 60 contests (Look of the Year 1991 and 1992, American Dream 1993 and perhaps 1996, 56 owned pageants).
 - The party with only Trump and Epstein as guests rests on Houraney's account; its date is 1992 in some reports and January 1993 in Wikipedia (citing The Telegraph). The app uses January 1993 and shows both.
 
 ## Sources that could not be read or confirmed
