@@ -1,16 +1,19 @@
 group,name,role,record,step
-convicted,Jeffrey Epstein,Financier,"Pleaded guilty in Florida in 2008 to procuring a minor for prostitution. Charged federally in 2019; died in jail before trial.",notafan
-convicted,Ghislaine Maxwell,His associate,"Convicted in 2021 of sex trafficking a minor; serving 20 years. Moved to a prison camp in 2025.",convicted
-charged,Jean-Luc Brunel,Model agent,"Charged in France with rape of minors; died in jail in 2022 before trial. Denied the charges.",brunelarrest
-charged,John Casablancas,"Founder, Elite Model Management","Sued in 2002 over alleged sexual assault of a minor; a 2019 suit alleges he sent a 15-year-old to Epstein. Died in 2013; never charged.",lookyear
+convicted,Jeffrey Epstein,Financier,Pleaded guilty in Florida in 2008 to procuring a minor for prostitution. Charged federally in 2019; died in jail before trial.,notafan
+convicted,Ghislaine Maxwell,His associate,Convicted in 2021 of sex trafficking a minor; serving 20 years. Moved to a prison camp in 2025.,convicted
+charged,Jean-Luc Brunel,Model agent,Charged in France with rape of minors; died in jail in 2022 before trial. Denied the charges.,brunelarrest
+charged,John Casablancas,"Founder, Elite Model Management",Sued in 2002 over alleged sexual assault of a minor; a 2019 suit alleges he sent a 15-year-old to Epstein. Died in 2013; never charged.,lookyear
 court,E. Jean Carroll,Writer,"A jury found Trump liable for sexually abusing her and for defamation (2023, 2024). The $5 million verdict is final.",carroll
-accuser,Stacey Williams,Model,"Says Trump groped her in early 1993 while Epstein watched. Trump denies it.",williams
+accuser,Stacey Williams,Model,Says Trump groped her in early 1993 while Epstein watched. Trump denies it.,williams
 accuser,Beatrice Keul,Former Miss Switzerland contestant,"Says Trump raped her in 1993; account in a Democratic staff report, 2026. The White House denies it.",keul
-accuser,Jill Harth,Pageant promoter,"Says Trump groped her at Mar-a-Lago in January 1993; dropped her 1997 suit. Trump denies it.",calendar
-accuser,"""Katie Johnson""",Pseudonym,"Sued in 2016 alleging rape at 13 in 1994; withdrew the suit. Identity never confirmed; no court heard it. Trump denies it.",johnson
+accuser,George Houraney,Pageant promoter,"Says the January 1993 calendar party at Mar-a-Lago had two guests, Trump and Epstein, and that Epstein often judged beside Trump. Not an accuser of assault; listed for his account.",onlytwo
+accuser,Jill Harth,Pageant promoter,"Pageant promoter, George Houraney's partner. Says Trump groped her at Mar-a-Lago in January 1993; dropped her 1997 suit. Trump denies it.",calendar
+accuser,"""Katie Johnson""",Pseudonym,Sued in 2016 alleging rape at 13 in 1994; withdrew the suit. Identity never confirmed; no court heard it. Trump denies it.,johnson
 accuser,Temple Taggart,"Miss Utah USA, 1997","Says Trump kissed her on the lips, twice. Trump denies it.",missusa97
-accuser,Mariah Billado,"Miss Vermont Teen USA, 1997","Says Trump walked into the teen contestants' dressing room. Other contestants do not recall it.",teen97
-accuser,Tasha Dixon,"Miss Arizona USA, 2001","Says Trump walked in on half-dressed contestants. His campaign said it had no merit.",dixon
+accuser,Mariah Billado,"Miss Vermont Teen USA, 1997",Says Trump walked into the teen contestants' dressing room. Other contestants do not recall it.,teen97
+accuser,Bridget Sullivan,"Miss New Hampshire USA, 2000",Says Trump walked through the dressing room while contestants were undressed. The campaign did not answer.,sullivan
+accuser,Tasha Dixon,"Miss Arizona USA, 2001",Says Trump walked in on half-dressed contestants. His campaign said it had no merit.,dixon
+accuser,Samantha Holvey,"Miss North Carolina USA, 2006",Says Trump looked each contestant over 'like we were just meat' before the 2006 pageant. Another contestant disputes it; the White House denies it.,holvey
 survivor,Virginia Giuffre,Survivor,"Recruited at Mar-a-Lago's spa at 16, she said; went public in 2011. Died in 2025.",spa
-survivor,"""Jane""",Trial witness,"Testified that Epstein introduced her to Trump at 14. Alleged no wrongdoing by him.",jane
+survivor,"""Jane""",Trial witness,Testified that Epstein introduced her to Trump at 14. Alleged no wrongdoing by him.,jane
 trump,Donald Trump,President,"Eight flights in Epstein's logs, 1993–97. Found liable for sexual abuse (civil). Denies every allegation. Not charged with any crime in connection with Epstein.",fly93a

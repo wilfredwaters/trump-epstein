@@ -292,7 +292,9 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
   <h3>What it shows</h3>
   <ul>
     <li><b>Trump's flights</b>: the eight flights the pilot's logbook (trial exhibit 662-RR in US v. Maxwell) lists him on with Epstein, 1993–97, each read in the scan and matching ABC News's list and a federal prosecutor's email of January 2020. The log lists who flew; it says nothing of what happened. Trump wrote in 2024 that he was never on Epstein's plane.</li>
-    <li><b>The contest and the pageants</b>: Look of the Year (1991–92), which he judged and sponsored, and the 56 Miss Universe, Miss USA and Miss Teen USA pageants he owned from October 1996 to September 2015, from Wikipedia's edition tables. Miss USA's dates are given there by year only, so its dots appear at the start of the year; 13 Miss USA and 2 Miss Teen USA dots are at their host town, and four Miss Teen USA pageants (1999, 2000, 2002, 2004) are counted but not placed.</li>
+    <li><b>The contest and the pageants</b>: Look of the Year (1991–92), which he judged and sponsored, and the 56 Miss Universe, Miss USA and Miss Teen USA pageants he owned from October 1996 to September 2015, from Wikipedia's edition pages and tables. Each dot is at its venue, except Miss USA 1998 (Shreveport) and Miss Teen USA 1997 and 2002 (South Padre Island), shown at the town.</li>
+    <li><b>Children among contestants</b>: Miss USA and Miss Universe require contestants to be 18 or older; Miss Teen USA is for girls 14 to 19. Wikipedia lists every Miss Teen USA contestant's age for 2007, 2009, 2011, 2014 and 2015: 18 to 33 of 51 were under 18 (35 to 65 percent; no trend). Across his three pageants in those years, 128 of 847 contestants were under 18. For his other Miss Teen USA years no ages are published, and the count leaves them out. Look of the Year (1991–92): Elite's brochure said 14 to 24; every contestant The Guardian spoke to was 14 to 19.</li>
+    <li><b>Where he was</b>: owning a pageant is not attending it. The record places him at Look of the Year 1991 and 1992, and, by contestants' accounts, at Miss USA 1997, 2000, 2001 and 2006 events and Miss Teen USA 1997. He judged Look of the Year; the pageants had guest judges.</li>
     <li><b>Days to the nearest flight</b>, shown on the steps of 1991 to 1998, count from the event's date to his nearest logged flight. Where the source gives only a month or a year, the count is from the first of it and is marked approximate.</li>
     <li><b>His words</b>: only remarks on tape or in print, quoted as the outlet named under each quote transcribed them. Where transcripts differ, the step says so.</li>
     <li><b>Allegations</b>: each is attributed to the woman who made it, with where and when she said it, its status (denied, withdrawn, untested, or found by a jury) and Trump's answer. A minority staff report of House Democrats (October 2026) is a political document, not a finding.</li>
@@ -351,7 +353,7 @@ var RED = '#ff3b30', GRAY = '#9aa0a6', WARN = '#ffb703';
 var LINE = {network:[L("Epstein's network"), '#ff5c5c'], custody:[L('Arrests and transfers'), '#ffffff']};
 var TIER = {record:[L('On the record (thick line)'), 'solid'], reported:[L("A survivor's account (thin, paler line)"), 'thin'], unverified:[L('Unconfirmed (thin, paler line)'), 'thin']};
 var PINK = '#ff5ad1';
-var KIND = {pageant:[L('Pageants and contests'), PINK], said:[L('His own words'), '#ffd166'], accused:[L('An allegation, denied'), '#ff8a3d'],
+var KIND = {epjudge:[L('Contest Epstein judged'), '#ff2d55'], pageant:[L('Pageants and contests'), PINK], said:[L('His own words'), '#ffd166'], accused:[L('An allegation, denied'), '#ff8a3d'],
   court:[L('Court'), '#00ff6a'], network:[L("Epstein's circle"), '#ff5c5c'], files:[L('The files'), '#4da6ff'], press:[L('Press and film'), '#7fbfff'],
   property:[L('Property'), '#b388ff'], travel:[L('Flights'), '#b388ff']};
 
@@ -1037,7 +1039,7 @@ Object.keys(marked).forEach(function(k){
 function reached(k){ return k === HOME || flows.some(function(fl){ return fl.on() && fl.done > 0 && fl.f.legs.indexOf(k) >= 0; }) || E.some(function(e){ return e.i <= cur && (e.place === k || named(e).indexOf(k) >= 0); }); }
 
 function tOfDay(d){ return d.length === 4 ? Date.UTC(+d, 0, 1) : day(d); }
-var PAGE = D.pageants.map(function(g, n){ return {n:n, name:g[0], date:g[1], venue:g[2], city:g[3], country:g[4], lat:g[5], lon:g[6], placed:g[7], t:tOfDay(g[1])}; });
+var PAGE = D.pageants.map(function(g, n){ return {n:n, name:g[0], date:g[1], venue:g[2], city:g[3], country:g[4], lat:g[5], lon:g[6], placed:g[7], n:g[8], kids:g[9], t:tOfDay(g[1])}; });
 var PG_FILL = C.Color.fromCssColorString('#ff5ad1');
 PAGE.forEach(function(g){
   if(g.placed === 'none'){ return; }
@@ -1048,8 +1050,10 @@ PAGE.forEach(function(g){
 });
 function pageantTip(g){
   return '<b>' + esc(g.name) + ' ' + esc(g.date.slice(0, 4)) + '</b><br>' + esc(g.date.length === 10 ? DAYF.format(day(g.date)) : L('date given by year only')) + '<br>'
-    + esc((g.venue ? g.venue + ', ' : '') + g.city + ', ' + g.country) + (g.placed === 'town' ? '<br><span class="lbl">' + L('Shown at the town: venue not placed') + '</span>' : '');
+    + esc((g.venue ? g.venue + ', ' : '') + g.city + ', ' + g.country) + (g.placed === 'town' ? '<br><span class="lbl">' + L('Shown at the town: venue not placed') + '</span>' : '')
+    + '<br>' + (g.kids == null ? L('{n} contestants, aged 14 to 19; ages not published', {n:g.n}) : g.kids ? L('{k} of {n} contestants under 18', {k:g.kids, n:g.n}) : L('{n} contestants, all 18 or older', {n:g.n}));
 }
+function minorsSeen(){ return PAGE.filter(function(g){ return cur >= JAILED.i && g.t <= nowT(); }).reduce(function(a, g){ return a + (g.kids || 0); }, 0); }
 function pageantsHeld(){ return PAGE.filter(function(g){ return cur >= JAILED.i && g.t <= nowT(); }).length; }
 function incAt(){ return []; }                    // no second layer of places in this story
 var rings = [];                                    // nor rings: the label placer still asks
@@ -1522,10 +1526,11 @@ function stats(){
   var vals = [
     ['', trumpFlights(), L('flights the log lists Trump on with Epstein')],
     ['', pageantsHeld(), L('pageants held while he owned them')],
+    ['red', minorsSeen(), L('contestants under 18, in the years ages are published')],
     ['amber', steps('said'), L('of his remarks quoted here')],
     ['red', steps('accused'), L('allegations shown here; he denies all')],
     ['red', upTo(['2023-05-09', '2024-01-26']), L('jury verdicts against him (Carroll, civil)')],
-    ['blue', upTo(['2008-06-30', '2021-12-29']), L("convictions in Epstein's circle (Epstein, Maxwell)")]];
+    ['blue', upTo(['2008-06-30', '2021-12-29']), L("convictions in Epstein's circle (Epstein, Maxwell)")]].filter(function(v, n){ return n !== 6; });
   $('stats').innerHTML = vals.map(function(v, n){
     var ch = shown[n] != null && shown[n] !== v[1];
     var t = v[1] % 1 ? v[1].toFixed(1) : num(v[1]);
@@ -1626,7 +1631,8 @@ function drawChart(){
     cx.globalAlpha = e.i <= cur ? 1 : 0.25;
     cx.fillStyle = KIND[e.kind][1]; cx.strokeStyle = '#000';
     cx.beginPath();
-    if(e.kind === 'said'){ cx.moveTo(x, yy - 4); cx.lineTo(x + 4, yy + 3); cx.lineTo(x - 4, yy + 3); }
+    if(e.kind === 'epjudge'){ cx.rect(x - 4, yy - 4, 8, 8); }
+    else if(e.kind === 'said'){ cx.moveTo(x, yy - 4); cx.lineTo(x + 4, yy + 3); cx.lineTo(x - 4, yy + 3); }
     else { cx.arc(x, yy, 3, 0, 2 * Math.PI); }
     cx.closePath(); cx.fill(); cx.stroke();
   });
@@ -1635,7 +1641,7 @@ function drawChart(){
   var px = xOfT(ended ? T1 : nowT());
   cx.strokeStyle = '#fff'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(px, PAD_T); cx.lineTo(px, base); cx.stroke();
 }
-$('chartKey').innerHTML = '<span style="color:' + KIND.said[1] + '">&#9650;</span> ' + L('his words') + ' &nbsp;<span style="color:' + FLY_HUE + '">&#9632;</span> ' + L('his logged flights, 1993–97') + ' &nbsp;<span style="color:' + PINK + '">&#9632;</span> ' + L('owned the pageants') + ' &nbsp;<span style="color:' + FLY_HUE + ';opacity:.5">&#9632;</span> ' + L('all flights in Epstein\'s logs, a year');
+$('chartKey').innerHTML = '<span style="color:' + KIND.said[1] + '">&#9650;</span> ' + L('his words') + ' &nbsp;<span style="color:#ff2d55">&#9632;</span> ' + L('contest Epstein judged') + ' &nbsp;<span style="color:' + FLY_HUE + '">&#9632;</span> ' + L('his logged flights, 1993–97') + ' &nbsp;<span style="color:' + PINK + '">&#9632;</span> ' + L('owned the pageants') + ' &nbsp;<span style="color:' + FLY_HUE + ';opacity:.5">&#9632;</span> ' + L('all flights in Epstein\'s logs, a year');
 // The step nearest a date: the last step on or before it.
 function stepOfT(t){ var i = 0; E.forEach(function(e){ if(e.t <= t){ i = e.i; } }); return i; }
 var dragging = false;

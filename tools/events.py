@@ -11,15 +11,15 @@ def ev(**k):
     E.append(k)
 
 ev(id='lookyear', date='1991-09-01', shown='1991 and 1992', kind='pageant', place='plaza', title='Look of the Year',
- text="Trump, who owns the Plaza Hotel, is a judge and sponsor of Look of the Year, a contest for young models, many of them teenagers, run by his friend John Casablancas, founder of Elite Model Management; the 1991 awards are held at the Plaza. In 2020 The Guardian, from dozens of former contestants and 12 hours of unseen footage, reports that Casablancas and men around him used the contest to pursue sexual relationships with vulnerable young models. It reports no such allegation against Trump. A 2019 lawsuit alleges that in 1990 Casablancas sent a 15-year-old to a casting where Epstein sexually assaulted her. Elite later represents Ivanka Trump, who starts modeling at 15. Casablancas died in 2013.",
+ text="Trump, who owns the Plaza Hotel, is a judge and sponsor of Look of the Year, a contest for young models, many of them teenagers, run by his friend John Casablancas, founder of Elite Model Management; the 1991 awards are held at the Plaza, and he hosts again in 1992. Elite's brochure gave contestants' ages as 14 to 24; every contestant The Guardian spoke to, from both years, was 14 to 19. The 1992 winner was 15 (Wikipedia). In 2020 The Guardian, from dozens of former contestants and 12 hours of unseen footage, reports that Casablancas and men around him used the contest to pursue sexual relationships with vulnerable young models. It reports no such allegation against Trump. A 2019 lawsuit alleges that in 1990 Casablancas sent a 15-year-old to a casting where Epstein sexually assaulted her. Elite later represents Ivanka Trump, who starts modeling at 15. Casablancas died in 2013.",
  sources=S("The Guardian (Mar 14, 2020)|https://www.theguardian.com/us-news/2020/mar/14/teen-models-powerful-men-when-donald-trump-hosted-look-of-the-year",
    "The New York Times (Aug 17, 1997)|https://www.nytimes.com/1997/08/17/style/her-cheekbones-high-or-her-name-trump.html",
    "Salon (Jul 21, 2025)|https://www.salon.com/2025/07/21/video-from-1991-shows-trump-at-teen-modeling-competition",
-   "Wikipedia: John Casablancas|https://en.wikipedia.org/wiki/John_Casablancas"))
+   "Wikipedia: John Casablancas|https://en.wikipedia.org/wiki/John_Casablancas", "Wikipedia: Elite Model Look|https://en.wikipedia.org/wiki/Elite_Model_Look"))
 
 ev(id='nbc1992', date='1992-11-01', shown='November 1992', kind='said', place='maralago', title='The party NBC filmed',
- text="NBC films a party at Mar-a-Lago for a talk-show profile of the newly divorced Trump. Epstein stands beside him as Buffalo Bills cheerleaders dance. Trump points out women and says something to Epstein that makes him double over laughing; the music drowns most of their talk. NBC found the tape in its archive after Epstein's arrest in July 2019. Trump said then that he was 'not a fan' of Epstein.",
- sources=S("NBC News (Jul 17, 2019)|https://www.nbcnews.com/news/amp/ncna1030686", "The Week (Jul 17, 2019)|https://theweek.com/speedreads/853290/trump-jeffrey-epstein-seem-discuss-hot-women-1992-video-discovered-by-nbc"),
+ text="NBC films a party at Mar-a-Lago for a talk-show profile of the newly divorced Trump. Epstein stands beside him as Buffalo Bills cheerleaders dance. Trump points out women and says something to Epstein that makes him double over laughing; the music drowns most of their talk. Other guests were there: Tom McMillen, then a congressman, arrived just behind Epstein and recalled couples and dates; 15 or 20 cheerleaders stayed in the house. NBC found the tape in its archive after Epstein's arrest in July 2019. Trump said then that he was 'not a fan' of Epstein.",
+ sources=S("NBC News (Jul 17, 2019)|https://www.nbcnews.com/news/amp/ncna1030686", "The Week (Jul 17, 2019)|https://theweek.com/speedreads/853290/trump-jeffrey-epstein-seem-discuss-hot-women-1992-video-discovered-by-nbc", "The Washington Post / The Lily (Jul 2019)|https://www.washingtonpost.com/gender-identity/the-story-behind-the-video-showing-trump-and-jeffrey-epstein-partying-with-nfl-cheerleaders-in-the-90s/"),
  media="video|jA7M0aJ5ByE|NBC New York (July 2019): the 1992 footage.",
  quote="Look at her, back there. She's hot.|Trump to Epstein, Mar-a-Lago, November 1992, as reported from NBC's tape")
 
@@ -29,12 +29,25 @@ ev(id='et1992', date='1992-12-01', shown='1992', kind='said', place='trumptower'
  media="video|GkItEz1cuqc|Entertainment Tonight's own footage, 1992, released October 2016.",
  quote="I am going to be dating her in 10 years. Can you believe it?|Trump, about a young girl, Trump Tower, 1992 (Entertainment Tonight footage, CBS News)")
 
-ev(id='calendar', date='1993-01-01', shown='1992–1993', kind='accused', place='maralago', title='The calendar girls',
- text="George Houraney, who staged beauty contests, told The New York Times in 2019 that Trump asked him to hold a 'calendar girl' competition at Mar-a-Lago, and that when he asked who was coming, the only guests were Trump and Epstein, with 28 young women. He says he warned Trump about Epstein. Sources date it 1992 or 1993. Houraney's partner, Jill Harth, says that in January 1993, at Mar-a-Lago, Trump pushed her against a wall in his daughter Ivanka's bedroom and groped her. She sued in 1997 and dropped the claim when Houraney settled a separate business suit. Trump denies it. The White House called the 2019 report recycled.",
- sources=S("The Week, on The New York Times report (Jul 10, 2019)|https://theweek.com/speedreads/851881/trump-reportedly-held-vip-party-that-just-jeffrey-epstein-28-women-providing-entertainment",
-   "The Philadelphia Inquirer (Jul 17, 2019)|https://www.inquirer.com/politics/nation/donald-trump-jeffrey-epstein-footage-party-women-1992-20190717.html",
-   "The New York Times: Crossing the Line (May 14, 2016)|https://www.nytimes.com/2016/05/15/us/politics/donald-trump-women.html",
+ev(id='onlytwo', date='1993-01-01', shown='January 1993 (some reports: 1992)', kind='pageant', place='maralago', title='Just Trump and Epstein',
+ text="George Houraney, who ran beauty and calendar contests, told The New York Times in 2019 that Trump asked him to stage a 'calendar girl' competition at Mar-a-Lago. Houraney and his partner Jill Harth ran the American Dream Calendar Girls pageant and met Trump about a partnership in December 1992; the Mar-a-Lago event followed the next month (Wikipedia, citing The Telegraph), though some reports date it 1992. Houraney flew in contestants; 28 were due at the first VIP party. When he asked Trump who else was coming, he says, the guest list was Trump and Epstein. He says he warned Trump about Epstein and that Trump did not care. The ages of the 28 were not reported. He later told Reuters that Epstein was a regular judge at their pageants and often sat beside Trump. It is the only party on record with Trump and Epstein as the only guests. No one else has confirmed the guest list; the White House did not answer the Times.",
+ sources=S("VICE, on The New York Times interview (Jul 10, 2019)|https://www.vice.com/en/article/trump-and-jeffrey-epstein-once-partied-with-28-women-at-mar-a-lago",
+   "The Week, on The New York Times report (Jul 10, 2019)|https://theweek.com/speedreads/851881/trump-reportedly-held-vip-party-that-just-jeffrey-epstein-28-women-providing-entertainment",
+   "Raw Story, on a Reuters investigation|https://www.rawstory.com/trump-epstein-2678486319/",
+   "Wikipedia: Relationship of Donald Trump and Jeffrey Epstein|https://en.wikipedia.org/wiki/Relationship_of_Donald_Trump_and_Jeffrey_Epstein"),
+ quote="Look, Donald, I know Jeff really well, I can't have him going after younger girls.|George Houraney, recalling 1992, to The New York Times, July 2019 (as quoted by VICE)")
+
+ev(id='calendar', date='1993-01-01', shown='January 1993', kind='accused', place='maralago', title='Jill Harth',
+ text="Jill Harth, Houraney's business partner, says that in January 1993, at Mar-a-Lago, Trump pushed her against a wall in his daughter Ivanka's bedroom and groped her. She sued in 1997 and dropped the claim when Houraney settled a separate business suit. She repeated the account to The New York Times in 2016. Trump denies it.",
+ sources=S("The New York Times: Crossing the Line (May 14, 2016)|https://www.nytimes.com/2016/05/15/us/politics/donald-trump-women.html",
    "Wikipedia: Donald Trump sexual misconduct allegations|https://en.wikipedia.org/wiki/Donald_Trump_sexual_misconduct_allegations"))
+
+ev(id='american', date='1993-01-02', shown='1993', kind='epjudge', place='atlanticcity', title='Epstein on the judging panel',
+ text="Trump hosts the American Dream Calendar Girls pageant, Houraney and Harth's contest for wall-calendar models, at one of his Atlantic City casinos, and socializes with the contestants (Boston Globe). Houraney told Reuters in November 2026 that Epstein was a regular member of the judging panel at the American Dream pageants and often sat beside Trump. It is the only contest of Trump's where Epstein is on record as a judge. The partnership collapsed after this first pageant; Trump settled with American Dream in 1997. Trump told the Globe he only rented them a facility. Contestants' ages are not published. The White House says Trump has been 'totally exonerated'.",
+ sources=S("The Boston Globe (Apr 16, 2016)|https://www.bostonglobe.com/news/politics/2016/04/16/trump/P6jVWXAzaG12Ou5dPXYCDL/story.html",
+   "Raw Story, on a Reuters investigation (Nov 2026)|https://www.rawstory.com/trump-epstein-2678486319/",
+   "The Times of Israel, on Reuters (Nov 2026)|https://www.timesofisrael.com/why-jeffrey-epstein-loved-russia-women-oligarchs-and-a-shot-at-redemption/"),
+ quote="I didn't get involved other than I rented them one of my facilities.|Trump to The Boston Globe, April 2016, on American Dream")
 
 ev(id='williams', date='1993-03-01', shown='Early 1993', kind='accused', place='trumptower', title='Stacey Williams',
  text="Stacey Williams, a model who dated Epstein, says that on a walk down Fifth Avenue he suggested they stop by to see Trump, who in his office pulled her to him and groped her while Epstein watched; back on the street, she says, Epstein was furious with her. She went public in October 2024. A friend says Williams told her about it in 2015. Williams has a postcard she says Trump later sent her. The Trump campaign denied her account. It is among those in the House Judiciary Democrats' report of October 2026.",
@@ -78,7 +91,7 @@ ev(id='carroll', date='1996-01-01', shown='1995 or 1996', kind='court', place='b
  media="video|bWy2Dld9dZk|AP Explains (May 9, 2023): the verdict.", also='pearl')
 
 ev(id='buys', date='1996-10-24', shown='October 1996', kind='pageant', place='trumptower', title='He buys the pageants',
- text="Trump buys the Miss Universe Organization from ITT, with CBS as partner: Miss Universe, Miss USA and Miss Teen USA, the last for girls in their teens. He owns it for 19 years, until 2015. The map now marks each of the 56 pageants he owned as it happens.",
+ text="Trump buys the Miss Universe Organization from ITT, with CBS as partner: Miss Universe and Miss USA, for women 18 and over, and Miss Teen USA, for girls 14 to 19 (Wikipedia). Judges are guests; as owner he attends. He owns it for 19 years, until 2015. The map now marks each of the 56 pageants he owned as it happens.",
  sources=S("Wikipedia: Miss Universe|https://en.wikipedia.org/wiki/Miss_Universe", "Wikipedia: Miss Teen USA|https://en.wikipedia.org/wiki/Miss_Teen_USA"))
 
 ev(id='fly97', date='1997-01-05', shown='January 5, 1997', kind='travel', place='pbi', title='The last logged flight',
@@ -94,6 +107,12 @@ ev(id='teen97', date='1997-08-20', shown='August 20, 1997', kind='pageant', plac
  text="Miss Teen USA 1997, live from South Padre Island, Texas. Ivanka Trump, 15, co-hosts the broadcast. In 2016 four contestants told BuzzFeed News that Trump walked into their dressing room while they were changing, some of them 15; a fifth came forward later. Mariah Billado, Miss Vermont Teen USA, says she told Ivanka, who answered: 'Yeah, he does that.' BuzzFeed reached 49 of the 51 contestants: 11 did not recall it, and some doubted it could have happened. The Trump campaign did not answer; it later called such claims without merit.",
  sources=S("BuzzFeed News (Oct 12, 2016)|https://www.buzzfeednews.com/amphtml/kendalltaggart/teen-beauty-queens-say-trump-walked-in-on-them-changing", "PolitiFact (Oct 18, 2016)|https://politifact.com/article/2016/oct/18/allegations-about-donald-trump-and-miss-teen-usa-c/", "Wikipedia: Ivanka Trump|https://en.wikipedia.org/wiki/Ivanka_Trump"),
  quote="I remember putting on my dress really quick because I was like, 'Oh my god, there's a man in here.'|Mariah Billado, Miss Vermont Teen USA 1997, to BuzzFeed News, 2016")
+
+ev(id='sullivan', date='2000-02-04', shown='February 4, 2000', kind='accused', place='grandpalace', title='Miss USA, Branson',
+ text="Miss USA 2000, at the Grand Palace in Branson, Missouri. Bridget Sullivan, Miss New Hampshire USA, told BuzzFeed News in May 2016 that Trump walked through the contestants' dressing room while they were undressed. Contestants were 18 or older. The Trump campaign did not answer BuzzFeed.",
+ sources=S("Salon (Oct 12, 2016)|https://www.salon.com/2016/10/12/former-miss-teen-usa-contestants-allege-donald-trump-walked-in-on-them-changing-outfits",
+   "Time (Oct 2016)|https://time.com/4528075/donald-trump-miss-usa-naked/", "Wikipedia: Miss USA 2000|https://en.wikipedia.org/wiki/Miss_USA_2000"),
+ quote="The time that he walked through the dressing rooms was really shocking. We were all naked.|Bridget Sullivan, Miss New Hampshire USA 2000, to BuzzFeed News, May 2016 (as quoted by Salon)")
 
 ev(id='spa', date='2000-06-01', shown='2000', kind='network', place='maralago', title='Recruited at the spa',
  text="Virginia Roberts, 16, works at Mar-a-Lago's spa, where her father works. Maxwell recruits her there, she later said, and takes her to Epstein's house, where his abuse begins; she said he trafficked her to other men. In July 2025 Trump says Epstein 'stole' young women who worked at the spa, and that she was one. The White House says she said Trump did nothing wrong. Virginia Giuffre died in April 2025.",
@@ -139,6 +158,13 @@ ev(id='access', date='2005-09-01', shown='September 2005', kind='said', place='n
  media="video|fYqKx1GuZGg|NBC News (October 2016): the tape. Explicit language.",
  quote="And when you're a star, they let you do it. You can do anything. ... Grab 'em by the pussy. You can do anything.|Trump to Billy Bush, 2005 (The Washington Post)")
 
+ev(id='holvey', date='2006-03-01', shown='March 2006', kind='accused', place='trumptower', title='Samantha Holvey',
+ text="Samantha Holvey, Miss North Carolina USA, 20, told CNN in 2016 that at an event in New York the month before the Miss USA pageant (Baltimore, April 21, 2006) Trump looked over each contestant, then walked with Melania Trump toward the dressing room where others were getting ready. She later placed it at Trump Tower. Jessica Boyington, Miss New Jersey USA that year, disputes it: she says contestants were told in advance he would come in to greet them. The White House denies all such allegations.",
+ sources=S("CNN (Oct 13, 2016)|https://amp.cnn.com/cnn/2016/10/13/politics/donald-trump-miss-usa-contestant",
+   "Democracy Now (Dec 12, 2017)|https://www.democracynow.org/2017/12/12/meet_the_miss_usa_contestant_accusing",
+   "NBC10 Philadelphia: Jessica Boyington|https://www.nbcphiladelphia.com/news/local/miss-usa-pageant-experiences-with-trump_philadelphia/35845/?amp=1"),
+ quote="He would step in front of each girl and look you over from head to toe like we were just meat, we were just sexual objects, that we were not people.|Samantha Holvey, Miss North Carolina USA 2006, to CNN, October 2016")
+
 ev(id='view', date='2006-03-06', shown='March 6, 2006', kind='said', place='abc66', title='On The View, beside her',
  text="Trump and Ivanka, 24, appear together on ABC's The View to promote The Apprentice. Asked how he would feel if she posed for Playboy, he says she has a very nice figure, then adds this, with her sitting beside him. A Trump representative later told the AP he \"was absolutely joking\", making fun of his tendency to date younger women (as quoted by Snopes).",
  sources=S("Snopes: confirms The View remark (the page itself checks a different claim)|https://www.snopes.com/fact-check/trump-attracted-daughter-wife/", "Salon (Mar 23, 2018)|https://www.salon.com/2018/03/23/donald-trumps-creepy-comments-about-daughter-ivanka-a-history"),
@@ -152,7 +178,7 @@ ev(id='wendy', date='2013-02-27', shown='February 27, 2013', kind='said', place=
  quote="Well, I was going to say sex, but I can't relate that to her.|Trump on The Wendy Williams Show, February 27, 2013, with Ivanka beside him (Mediaite)")
 
 ev(id='sold', date='2015-09-14', shown='September 14, 2015', kind='pageant', place='trumptower', title='He sells the pageants',
- text="After NBC drops the pageants over his campaign launch remarks about Mexicans, Trump buys out NBC's half and sells the Miss Universe Organization to WME/IMG. In 19 years he owned 56 pageants, held in 12 countries: 18 Miss Universe, 19 Miss USA, 19 Miss Teen USA. The map places 52; for four Miss Teen USA pageants no venue was found.",
+ text="After NBC drops the pageants over his campaign launch remarks about Mexicans, Trump buys out NBC's half and sells the Miss Universe Organization to WME/IMG. In 19 years he owned 56 pageants, held in 12 countries: 18 Miss Universe, 19 Miss USA, 19 Miss Teen USA. Every one is on the map. Contestants' ages: Miss USA and Miss Universe require 18 or older. Wikipedia lists Miss Teen USA ages for five of his years: 33 of 51 were under 18 in 2007, 18 in 2009, 28 in 2011, 31 in 2014 and 18 in 2015 (35 to 65 percent; no trend). Across his three pageants those years, 128 of 847 contestants were children, about one in seven. For his other 14 Miss Teen USA years no ages are published. Where the record places Trump himself: Look of the Year 1991 and 1992, whose contestants were mostly 14 to 19 (no full list of ages); Miss Teen USA 1997, all 14 to 19, some 15 (no full list); and Miss USA events in 1997, 2000, 2001 and 2006, all adults. Of the 59 contests and pageants he judged, hosted or owned, Epstein is on record as a judge at one, American Dream 1993: about 2 percent. For the rest the record does not say either way.",
  sources=S("CNN Money (Sep 14, 2015)|https://money.cnn.com/2015/09/14/investing/trump-to-sell-miss-universe/", "CBS News (Sep 2015)|https://www.cbsnews.com/news/wme-img-buys-miss-universe-from-donald-trump", "Wikipedia: Miss Universe|https://en.wikipedia.org/wiki/Miss_Universe"))
 
 ev(id='moore', date='2018-09-06', shown='September 2018', kind='press', place='toronto', title='Fahrenheit 11/9',

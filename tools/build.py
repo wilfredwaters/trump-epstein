@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 
-KINDS = {'pageant', 'said', 'accused', 'court', 'network', 'files', 'press', 'property', 'travel'}
+KINDS = {'epjudge', 'pageant', 'said', 'accused', 'court', 'network', 'files', 'press', 'property', 'travel'}
 PEOPLE = {'convicted', 'charged', 'court', 'accuser', 'survivor', 'trump'}
 PLACE_KINDS = {'property', 'trump', 'pageant', 'studio', 'state', 'court', 'jail', 'press', 'airport', 'place'}
 PLACED = {'venue', 'town', 'none'}           # a pageant: at its mapped venue, at its town, or not placed
@@ -159,7 +159,7 @@ def people(ev):
 
 def pageants():
     # The pageants Trump owned, 1996-2015: [name, date (a day, or a year where the source gives only that), venue, city,
-    # country, lat, lon, placed]. Unplaced ones count but are not drawn.
+    # country, lat, lon, placed, contestants, under 18 (None: no ages published)]. Unplaced ones count but are not drawn.
     out = []
     for r in rows('pageants.csv'):
         where = f"pageant {r['pageant']} {r['date']}"
@@ -170,7 +170,11 @@ def pageants():
         else:
             date.fromisoformat(r['date'])
         ll = [float(r['lat']), float(r['lon'])] if r['placed'] != 'none' else [None, None]
-        out.append([r['pageant'], r['date'], r['venue'], r['city'], r['country'], *ll, r['placed']])
+        n = int(r['contestants'])
+        u = int(r['under18']) if r['under18'] != '' else None   # blank: no ages published
+        if u is not None and not 0 <= u <= n:
+            fail(f'{where}: {u} under 18 of {n}')
+        out.append([r['pageant'], r['date'], r['venue'], r['city'], r['country'], *ll, r['placed'], n, u])
     return out
 
 
