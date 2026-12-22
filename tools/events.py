@@ -36,7 +36,7 @@ ev(id='onlytwo', date='1993-01-01', shown='January 1993 (some reports: 1992)', k
    "The Week, on The New York Times report (Jul 10, 2019)|https://theweek.com/speedreads/851881/trump-reportedly-held-vip-party-that-just-jeffrey-epstein-28-women-providing-entertainment",
    "Raw Story, on a Reuters investigation|https://www.rawstory.com/trump-epstein-2678486319/",
    "Wikipedia: Relationship of Donald Trump and Jeffrey Epstein|https://en.wikipedia.org/wiki/Relationship_of_Donald_Trump_and_Jeffrey_Epstein"),
- media="page|https://www.bostonglobe.com/news/politics/2016/04/16/trump/P6jVWXAzaG12Ou5dPXYCDL/story.html|The Boston Globe (April 16, 2016): Houraney, Harth and Trump's American Dream pageants. May ask you to subscribe.",
+ media="video|8LZ2gMnHJ6U?start=165|MSNBC, All In (July 18, 2019): the New York Times report on the 1992 party and Houraney's warning. ;; page|https://en.wikipedia.org/wiki/Relationship_of_Donald_Trump_and_Jeffrey_Epstein#Early_years_(1980s%E2%80%931992)|Wikipedia: Houraney, Harth and the American Dream deal, with sources.",
  quote="Look, Donald, I know Jeff really well, I can't have him going after younger girls.|George Houraney, recalling 1992, to The New York Times, July 2019 (as quoted by VICE)")
 
 ev(id='calendar', date='1993-01-01', shown='January 1993', kind='accused', place='maralago', title='Jill Harth',
@@ -63,7 +63,7 @@ ev(id='fly93b', date='1993-10-11', shown='October 11 and 17, 1993', kind='travel
 
 ev(id='american', date='1993-11-01', shown='November 1993', kind='epjudge', place='atlanticcity', title='American Dream, 1993',
  text="Trump hosts the American Dream Calendar Girls pageant, Houraney and Harth's contest for wall-calendar models, at his Atlantic City casino and his Plaza Hotel in New York, and socializes with the contestants (Boston Globe). The House Judiciary Democrats' staff report of October 2026 describes it as a pageant 'for 16- to 22-year-olds', noting that some contestants were older, and gives its last day as November 20, 1993. Houraney told Reuters in November 2026 that Epstein was a regular member of the American Dream judging panel and often sat beside Trump. But in 2019 he told The New York Times he had 'pretty much had to ban Jeff from my events'; neither account says when Epstein judged, or how often. Houraney sued Trump in 1995 after the partnership collapsed; Trump settled in 1997, and told the Globe he only rented them a facility. Beatrice Keul, then 23, told PunchUp in 2026 that at the 1993 pageant Epstein and another man picked out contestants and invited them to Mar-a-Lago parties. So 16- and 17-year-olds could enter; how many did, and how many contestants there were, is not published. One contestant the report names, Terezie from Czechoslovakia, was 18; Harth's 1997 lawsuit, which called her 17, alleges Trump demanded access to her and called her a 'sex object'. The White House says Trump has been 'totally exonerated'.",
- sources=S("The Boston Globe (Apr 16, 2016)|https://www.bostonglobe.com/news/politics/2016/04/16/trump/P6jVWXAzaG12Ou5dPXYCDL/story.html",
+ sources=S("The Boston Globe (Apr 16, 2016; subscription)|https://www.bostonglobe.com/news/politics/2016/04/16/trump/P6jVWXAzaG12Ou5dPXYCDL/story.html",
    "The Times of Israel, reprinting Reuters (Nov 2026)|https://www.timesofisrael.com/why-jeffrey-epstein-loved-russia-women-oligarchs-and-a-shot-at-redemption/",
    "Slate, on The New York Times (Jul 2019)|https://slate.com/news-and-politics/2019/07/women-sent-mar-a-lago-vip-calendar-girl-party-trump-epstein.html",
    "The Daily Beast, on PunchUp (2026)|https://www.thedailybeast.com/beauty-queen-alleges-epstein-used-trump-pageants-to-recruit-women/",
@@ -106,8 +106,8 @@ ev(id='bahamas96', date='1996-06-01', shown='1996', kind='epjudge', place='baham
  text="Reuters places Houraney's account of Epstein judging beside Trump at this American Dream pageant in the Bahamas, which it calls a partnership between Trump and Houraney; the Boston Globe says that partnership had collapsed after 1993, and Houraney was suing Trump. Whether Trump or Epstein attended is not otherwise reported. Anna Malova, 22 when she was runner-up for Miss Russia in 1993, competed, by a photograph and two other models. In 1998 Jean-Luc Brunel brought her to his agency's New York office; in February 1999 flight records show her on Epstein's plane to Palm Beach. Malova did not answer Reuters. No one alleges a crime against her.",
  sources=S("The Times of Israel, reprinting Reuters (Nov 2026)|https://www.timesofisrael.com/why-jeffrey-epstein-loved-russia-women-oligarchs-and-a-shot-at-redemption/",
    "Raw Story, on Reuters (Nov 2026)|https://www.rawstory.com/trump-epstein-2678486319/",
-   "The Boston Globe (Apr 16, 2016)|https://www.bostonglobe.com/news/politics/2016/04/16/trump/P6jVWXAzaG12Ou5dPXYCDL/story.html"),
- media="page|https://www.bostonglobe.com/news/politics/2016/04/16/trump/P6jVWXAzaG12Ou5dPXYCDL/story.html|The Boston Globe (April 16, 2016): how the Trump–Houraney partnership ended. May ask you to subscribe.")
+   "The Boston Globe (Apr 16, 2016; subscription)|https://www.bostonglobe.com/news/politics/2016/04/16/trump/P6jVWXAzaG12Ou5dPXYCDL/story.html"),
+ media="page|https://en.wikipedia.org/wiki/Relationship_of_Donald_Trump_and_Jeffrey_Epstein#Early_years_(1980s%E2%80%931992)|Wikipedia: how the Trump–Houraney partnership ended after the 1993 pageant, and Houraney's 1995 suit. No free, embeddable copy of the Reuters report exists.")
 
 ev(id='buys', date='1996-10-24', shown='October 1996', kind='pageant', place='trumptower', title='He buys the pageants',
  text="Trump buys the Miss Universe Organization from ITT, with CBS as partner: Miss Universe and Miss USA, for women 18 and over, and Miss Teen USA, for girls 14 to 19 (Wikipedia). Judges are guests; as owner he attends. He owns it for 19 years, until 2015. The map now marks each of the 56 pageants he owned as it happens.",
@@ -158,8 +158,8 @@ ev(id='dixon', date='2001-03-02', shown='March 2, 2001', kind='pageant', place='
 
 ev(id='nymag', date='2002-10-28', shown='October 28, 2002', kind='said', place='trumptower', title='"Many of them are on the younger side"',
  text="New York magazine profiles Epstein, 'International Moneyman of Mystery'. Trump, asked about him, says this. The quote resurfaced after Epstein's arrest in 2019. Where Trump spoke is not reported; the map shows his office.",
- sources=S("New York magazine (Oct 28, 2002)|https://nymag.com/nymetro/news/people/n_7912/", "Snopes|https://www.snopes.com/fact-check/trump-epstein-terrific-guy/"),
- media="page|https://nymag.com/nymetro/news/people/n_7912/|New York magazine (October 28, 2002): 'Jeffrey Epstein: International Moneyman of Mystery', with Trump's quote.",
+ sources=S("New York magazine (Oct 28, 2002; metered paywall)|https://nymag.com/nymetro/news/people/n_7912/", "Snopes|https://www.snopes.com/fact-check/trump-epstein-terrific-guy/"),
+ media="video|8LZ2gMnHJ6U?start=145|MSNBC, All In (July 18, 2019): the 2002 New York magazine quote, read on air.",
  quote="I've known Jeff for fifteen years. Terrific guy. He's a lot of fun to be with. It is even said that he likes beautiful women as much as I do, and many of them are on the younger side.|Trump to New York magazine, 2002")
 
 ev(id='birthday', date='2003-01-20', shown='January 2003', kind='said', place='townhouse', title='The birthday letter',

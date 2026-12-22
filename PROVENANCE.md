@@ -6,7 +6,7 @@ Where every input came from, how the output was made, and how to check it. Writt
 
 | File | What | Made or retrieved | SHA-256 |
 |---|---|---|---|
-| `data/events.csv` | 52 steps, 1991 – December 17, 2026, written by `tools/events.py`: date as precise as the source gives it, sources (title and link), media (YouTube ids, owners checked by oEmbed), the quote and who said it, and for flight steps a span of log dates. Every link was fetched on Dec 22, 2026 and its page title compared with its label; axios, jurist, nytimes, CBS News and theGrio refuse scripts, and Washington Post links timed out | Dec 22, 2026 | `f3269be371c66d509bd860bd50479016c0738055b8ec64c4a91689015e1b49f6` |
+| `data/events.csv` | 52 steps, 1991 – December 17, 2026, written by `tools/events.py`: date as precise as the source gives it, sources (title and link), media (YouTube ids, owners checked by oEmbed), the quote and who said it, and for flight steps a span of log dates. Every link was fetched on Dec 22, 2026 and its page title compared with its label; axios, jurist, nytimes, CBS News and theGrio refuse scripts, and Washington Post links timed out | Dec 22, 2026 | `cedaeac30d41fddbd0c4466193033701610aa46008ca9af9b13aaa733f805c4f` |
 | `data/flows.csv` | 3 lines: places, evidence tier, meaning, label | Dec 22, 2026 | `0fe114250df191d6f91c31c30ef97d726314358b5e14719096cc446ab545b10b` |
 | `data/places.csv` | 38 places: 19 from the Epstein files app, 19 added and geocoded with Nominatim (OpenStreetMap); places the sources do not locate (the Stern studio, the Atlantic City casino) are approximate and the note says so | Dec 22, 2026 | `3624f34b92680bf16473d24c0c451d7da309989289b06eaaec71eca0e6cc3485` |
 | `data/people.csv` | 18 people: role, what is on the record, the answer, and the step with the sources | Dec 22, 2026 | `8ef46b7ccc2ca09a6ba64d7ea5bd4d829b55ecaba7bdd2a7f3b32d64610fa4f8` |
@@ -81,3 +81,5 @@ python3 tools/events.py data/events.csv  # data/events.csv, the steps
 python3 tools/build.py                   # data.js, with checks on places, dates, kinds, tiers and links
 python3 tests/test_build.py              # the build refuses bad rows
 ```
+
+- No paywalled embeds (Wil, Dec 23, 2026). The Boston Globe and New York magazine iframes were replaced: the 1993 party and 2002 quote steps play MSNBC All In (July 18, 2019) at 2:45 and 2:25; the 1993 party and Bahamas steps embed Wikipedia's account of the Houraney partnership. Reuters' pageant-judge report has no free embeddable copy (Times of Israel and Raw Story refuse framing); it stays linked in the sources.
