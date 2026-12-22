@@ -28,7 +28,7 @@ def add_line(name, line):
 
 ok = run(lambda d: None)
 assert ok.returncode == 0, ok.stderr
-assert '52 events' in ok.stdout, ok.stdout
+assert '53 events' in ok.stdout, ok.stdout
 
 bad = run(add_line('flows.csv', 'spa,maralago>atlantis,record,network,"nowhere",'))
 assert bad.returncode != 0 and 'bad legs' in bad.stderr, bad.stderr

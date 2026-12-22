@@ -1097,7 +1097,8 @@ var STEP_PG = {missusa97:['Miss USA','1997'], teen97:['Miss Teen USA','1997'], j
 // Every step at a pageant, contest or party with contestants gets a "Children at this event" section: a bar where the record gives numbers, and a plain statement where it does not.
 // elig: the ages allowed to enter (a bar of ages, not of people). unk: contestants counted but ages not reported.
 var CHILD = {
-  lookyear:{unk:['?', 'contestants'], elig:[14, 24], who:'Elite\'s brochure', note:'Every contestant The Guardian interviewed, from 1991 and 1992, was 14 to 19; the 1992 winner was 15. No full list of contestants or their ages is published.'},
+  lookyear:{unk:['58', 'contestants'], elig:[14, 24], who:'Elite\'s brochure', note:'The Guardian counts 58 contestants in 1991, some as young as 14; every one it interviewed was 14 to 19. No full list of ages is published, so the number of children is not known.'},
+  lookyear92:{kids:[14, 16, 'contestants who give their age on the broadcast'], elig:[14, 24], who:'Elite\'s brochure', note:'In the 1992 broadcast\'s roll call, 16 contestants state their age: two are 14, five 15, four 16, three 17, two 18. The rest of the field is not shown giving an age. The winner is announced as 14.'},
   nbc1992:{unk:['15 or 20', 'cheerleaders'], note:'The cheerleaders\' ages are not reported. No source says children were there.'},
   et1992:{note:'CBS News reported the girl Trump speaks about as 10 years old. She is filmed with other children; their ages are not reported.'},
   onlytwo:{unk:['28', 'contestants due'], note:'Houraney gave the number, not their ages. No source says whether any were under 18.'},
@@ -1114,10 +1115,11 @@ function ageChart(e){
     body += ageRow(pg.name + ' ' + pg.date.slice(0, 4), pg.kids, pg.n) + kidLine(pg.kids, pg.n, L('contestants'));
     if(pg.kids == null){ unk = true; } else if(!pg.kids){ body += '<p class="key">' + L('No children: Miss USA and Miss Universe require contestants to be 18 or older.') + '</p>'; }
   }
+  if(c.kids){ body += ageRow(L(c.kids[2]), c.kids[0], c.kids[1]) + kidLine(c.kids[0], c.kids[1], L(c.kids[2])); }
   if(c.unk){ unk = true; body += ageRow(L(c.unk[1]), null, c.unk[0] === '?' ? null : c.unk[0]) + kidLine(null, c.unk[0] === '?' ? null : c.unk[0], L(c.unk[1])); }
   if(c.elig){ body += '<p class="key">' + esc(L('Open to ages {a} to {b} ({who}).', {a:c.elig[0], b:c.elig[1], who:L(c.who)})) + '</p>'; }
   if(c.note){ body += '<p class="key">' + esc(L(c.note)) + '</p>'; }
-  if(body){ return '<div class="ab kids"><h3>' + L('Children at this event') + '</h3>' + body + ((pg || c.unk) ? ageKey(unk) : '') + '</div>'; }
+  if(body){ return '<div class="ab kids"><h3>' + L('Children at this event') + '</h3>' + body + ((pg || c.unk || c.kids) ? ageKey(unk) : '') + '</div>'; }
   if(e.id !== 'sold'){ return ''; }
   var teen = PAGE.filter(function(g){ return g.name === 'Miss Teen USA' && g.kids != null; }), yrs = teen.map(function(g){ return g.date.slice(0, 4); });
   var those = PAGE.filter(function(g){ return yrs.indexOf(g.date.slice(0, 4)) >= 0; });
