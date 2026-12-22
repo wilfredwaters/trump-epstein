@@ -122,6 +122,13 @@ def events(pl, only):
             if not (u.startswith('https://') and lab.strip()):
                 fail(f'{where}: read needs an https link and a label, joined by |')
             e['read'] = {'page': u.strip(), 'label': lab.strip()}
+        if r.get('gift'):   # NYT or WSJ gift links: those sites refuse frames, so a button opens them in a new tab
+            e['gift'] = []
+            for g in r['gift'].split(';;'):
+                u, _, lab = g.strip().partition('|')
+                if not (re.match(r'https://(www\.)?(nytimes|wsj)\.com/', u) and lab.strip()):
+                    fail(f'{where}: a gift link must be an nytimes.com or wsj.com https link and a label, joined by |')
+                e['gift'].append({'url': u.strip(), 'label': lab.strip()})
         if r.get('lead'):
             if r['lead'] != 'transcript':
                 fail(f"{where}: lead can only be transcript")

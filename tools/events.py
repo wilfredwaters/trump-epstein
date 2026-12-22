@@ -7,7 +7,7 @@ NPR_DEC = "NPR (Dec 23, 2025)|https://npr.org/2025/12/23/nx-s1-5653302/more-epst
 DENY = "Trump wrote in 2024 that he 'was never on Epstein's Plane'. He denies wrongdoing and has not been charged with any crime in connection with Epstein."
 E = []
 def ev(**k):
-    k.setdefault('media',''); k.setdefault('also',''); k.setdefault('logs',''); k.setdefault('quote',''); k.setdefault('transcript',''); k.setdefault('read',''); k.setdefault('lead','')
+    k.setdefault('media',''); k.setdefault('also',''); k.setdefault('logs',''); k.setdefault('quote',''); k.setdefault('transcript',''); k.setdefault('read',''); k.setdefault('lead',''); k.setdefault('gift','')
     E.append(k)
 
 ev(id='lookyear', read="https://www.salon.com/2025/07/21/video-from-1991-shows-trump-at-teen-modeling-competition/|Salon (July 21, 2025)", date='1991-09-04', shown='September 1991', kind='pageant', place='plaza', title='Look of the Year, 1991',
@@ -327,7 +327,7 @@ ev(id='override', read="https://www.npr.org/2026/12/17/nx-s1-6070704/donald-trum
  sources=S("CNBC (Dec 17, 2026)|https://www.cnbc.com/2026/12/17/trump-vetoes-epstein-files-bill.html"),
  media="video|K3at7uMetOY?start=24|Jimmy Kimmel Live, December 17, 2026. Comedy and opinion, not a source for this map.")
 
-cols = ['id','date','shown','kind','place','title','text','sources','media','also','logs','quote','transcript','read','lead']
+cols = ['id','date','shown','kind','place','title','text','sources','media','also','logs','quote','transcript','read','lead','gift']
 with open(sys.argv[1], 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); w.writerows(E)
 print(len(E), 'steps')
