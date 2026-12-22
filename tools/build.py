@@ -117,6 +117,15 @@ def events(pl, only):
         e['media'] = media(r.get('media', ''), where)
         if r.get('transcript'):
             e['transcript'] = [x.strip() for x in r['transcript'].split(';;') if x.strip()]   # a note, then the passages
+        if r.get('read'):   # the article shown in a frame under the sources: free, and a site that allows framing
+            u, _, lab = r['read'].partition('|')
+            if not (u.startswith('https://') and lab.strip()):
+                fail(f'{where}: read needs an https link and a label, joined by |')
+            e['read'] = {'page': u.strip(), 'label': lab.strip()}
+        if r.get('lead'):
+            if r['lead'] != 'transcript':
+                fail(f"{where}: lead can only be transcript")
+            e['lead'] = r['lead']
         if r.get('quote'):
             words, _, who = r['quote'].rpartition('|')
             if not (words and who):
