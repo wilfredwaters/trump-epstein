@@ -2846,7 +2846,7 @@ function stepGlide(t){
 
 // Narration: one audio element, kept in step with story time. It plays only while the story plays; a pause
 // pauses it, Play resumes it where it was; browsing steps by hand (explore) is silent (Wil, Dec 23, 2026).
-var narr = {el:new Audio(), key:null, ends:[], seekAt:0};
+var narr = {el:new Audio(), key:null, ends:[], dead:null, pending:null, lastT:-1, lastMove:0, moved:false};
 narr.el.preload = 'auto';
 function narrAt(i, u){   // the clip and its offset at u seconds into step i, or null
   var e = E[i], t = u - NARR_LEAD_S;
@@ -2857,33 +2857,40 @@ function narrAt(i, u){   // the clip and its offset at u seconds into step i, or
 function narrStop(){ if(!narr.el.paused){ narr.el.pause(); } }   // a pause holds what waits on the voice
 function narrDone(){ var f = narr.ends; narr.ends = []; f.forEach(function(fn){ fn(); }); }
 function narrBusy(){ return !narr.el.paused && !narr.el.ended; }
-// The voice is loading: the story waits for it, so a slow phone never chases it with seeks, which buzz (Wil, Dec 23, 2026).
-function narrWaiting(){
-  var w = playing && narr.key != null && !narr.el.error && narrBusy() && (narr.el.readyState < 3 || narr.el.seeking), t = performance.now();
-  if(!w){ narr.waitFrom = 0; return false; }
-  if(!narr.waitFrom){ narr.waitFrom = t; }
-  return t - narr.waitFrom < 8000;   // a clip that won't load stops holding the story after 8 seconds
-}
-// While a clip plays, the story keeps its time from the voice: a phone's stalled frames then slow the map, never
-// garble the voice with seeks (Wil, Dec 23, 2026). Seconds into step i, or null when the voice isn't leading.
-function narrClock(i){
+// The voice leads (Wil, Dec 23, 2026). While a clip plays, the story's time is the voice's time, so nothing ever
+// seeks the voice in mid-play (seeks looped clips on their first words, garbled them on slow phones). The voice is
+// placed only when its clip starts and when Play is pressed. A clip that won't start (6 s) or stalls (2 s) is
+// dropped and the story goes on silent.
+function narrVoiceAt(i){   // seconds into step i, by the voice
   var e = E[i];
-  if(!playing || !e || !e.narr || narr.key == null || !narrBusy() || narr.el.readyState < 3 || narr.el.seeking){ return null; }
-  var now = performance.now();   // a voice that says it plays but doesn't move (a blocked or interrupted player) stops leading after a second
-  if(narr.el.currentTime !== narr.lastT){ narr.lastT = narr.el.currentTime; narr.lastMove = now; }
-  if(now - (narr.lastMove || 0) > 1000){ return null; }
+  if(!e || !e.narr || narr.key == null){ return null; }
   var t = NARR_LEAD_S;
   for(var k = 0; k < e.narr.length; k++){ if(e.narr[k][0] === narr.key){ return t + narr.el.currentTime; } t += e.narr[k][1]; }
   return null;
 }
+function narrFollow(i, u){   // the story's seconds into step i while the voice leads, else null
+  var w = playing && narrAt(i, u);
+  if(!w || narr.key !== w[0] || narr.dead === narr.key || narr.el.paused || narr.el.ended){ return null; }
+  var now = performance.now();
+  if(narr.el.currentTime !== narr.lastT){ narr.lastT = narr.el.currentTime; narr.lastMove = now; narr.moved = true; }
+  if(now - narr.lastMove > (narr.moved ? 2000 : 6000)){ narr.dead = narr.key; narr.el.pause(); return null; }
+  if(!narr.moved || narr.el.seeking){ return u; }   // loading: the story holds
+  var vc = narrVoiceAt(i);
+  return vc == null ? null : vc;
+}
+narr.el.addEventListener('loadedmetadata', function(){ if(narr.pending != null){ narr.el.currentTime = narr.pending; narr.pending = null; } });
 function narrTick(i, u, rate){
   var w = playing ? narrAt(i, u) : null;
   if(!w){ if(narrBusy()){ narr.el.pause(); } if(!playing || !E[i].narr.length || u > NARR_LEAD_S){ narrDone(); } return; }
-  if(narr.key !== w[0]){ narr.lastMove = performance.now(); narr.key = w[0]; narr.el.src = 'media/narration/' + w[0] + '.m4a'; narr.el.currentTime = w[1]; }
+  var now = performance.now();
+  if(narr.key !== w[0]){ narr.key = w[0]; narr.dead = null; narr.pending = w[1]; narr.el.src = 'media/narration/' + w[0] + '.m4a'; narr.lastT = -1; narr.lastMove = now; narr.moved = false; }
+  if(narr.dead === w[0]){ return; }
   if(narr.el.playbackRate !== rate){ narr.el.playbackRate = rate; }
-  var now = performance.now();   // drifted, or resumed after a seek: one seek at a time, never while loading
-  if(Math.abs(narr.el.currentTime - w[1]) > 0.75 && narr.el.readyState >= 3 && !narr.el.seeking && now - narr.seekAt > 1500){ narr.seekAt = now; narr.el.currentTime = w[1]; narr.lastT = narr.el.currentTime; }   // our own seek is not the voice moving
-  if(narr.el.paused){ narr.lastMove = performance.now(); var pr = narr.el.play(); if(pr && pr.catch){ pr.catch(function(){}); } }
+  if(narr.el.paused && !narr.el.ended){   // starting or resuming: place the voice once, then it leads
+    if(narr.el.readyState >= 1 && Math.abs(narr.el.currentTime - w[1]) > 0.3){ narr.el.currentTime = w[1]; } else if(narr.el.readyState < 1){ narr.pending = w[1]; }
+    narr.lastT = narr.el.currentTime; narr.lastMove = now; narr.moved = false;
+    var pr = narr.el.play(); if(pr && pr.catch){ pr.catch(function(){}); }
+  }
 }
 narr.el.addEventListener('ended', function(){ if(!narrAt(cur, stepU + 0.3)){ narrDone(); } });
 
@@ -2942,9 +2949,9 @@ scene.preRender.addEventListener(function(){
   stepGlide(t);
   stepSpin(playing ? dt * speed() * testRate : dt);
   if(!playing){ return; }
-  var vc = narrClock(cur);
-  if(vc != null){ s = Math.min(total, Math.max(s, spans[cur].s + vc)); }   // the voice leads
-  else if(!narrWaiting()){ s = Math.min(total, s + Math.min(dt, 0.25) * speed() * testRate); }   // a stalled frame never jumps the story ahead of the voice
+  var vf = spans[cur] ? narrFollow(cur, s - spans[cur].s) : null;
+  if(vf != null){ s = Math.min(total, spans[cur].s + vf); }   // the voice leads
+  else { s = Math.min(total, s + Math.min(dt, 0.25) * speed() * testRate); }   // a stalled frame never jumps the story far
   var i = stepAt(s);
   if(i !== cur){ enter(i, true); }
   var u = stepU = s - spans[i].s, e = E[i];
