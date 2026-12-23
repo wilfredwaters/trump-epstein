@@ -185,7 +185,7 @@ a{color:#8fc1ff}
 .kc{position:absolute;left:0;top:0;pointer-events:none;width:184px;box-sizing:border-box;background:rgba(10,12,15,.9);border:1px solid #ffb020;border-left:4px solid #ffb020;border-radius:4px;padding:4px 7px;color:#e8eaed;font:12px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif}
 .kc>b{display:block;color:#ffb020;font-size:13px}.kc>s{display:block;text-decoration:none;color:#9aa0a6;font-size:11px;margin-bottom:2px}
 .kc .ab{margin:0}.kc .ab .row{margin:2px 0;gap:4px}.kc .ab .yr{width:30px;color:#e8eaed}.kc .ab .v{width:68px}.kc .ab .bar{min-width:30px;height:10px}
-.kc .nt{color:#9aa0a6;font-size:10px;margin:1px 0 0}.kc.mx{border-color:#fff;border-left-color:#fff;width:200px}.kc.mx>b{color:#fff}.kc.mx q{display:block;font:italic 14px/1.25 Georgia,serif;color:#fff;margin:3px 0 0}.kc.mx cite{display:block;font-style:normal;font-size:10.5px;color:#9aa0a6;margin-bottom:2px}.kc.mx .nt{color:#e8eaed;font-size:11px}.kc>em{display:block;font-style:normal;font-weight:700;color:#e8eaed;font-size:11px;margin:1px 0 2px;line-height:1.2}
+.kc .nt{color:#9aa0a6;font-size:10px;margin:1px 0 0}.kc.mx{border-color:#fff;border-left-color:#fff;width:200px}.kc.mx.from{width:160px}.kc.mx>b{color:#fff}.kc.mx q{display:block;font:italic 14px/1.25 Georgia,serif;color:#fff;margin:3px 0 0}.kc.mx cite{display:block;font-style:normal;font-size:10.5px;color:#9aa0a6;margin-bottom:2px}.kc.mx .nt{color:#e8eaed;font-size:11px}.kc>em{display:block;font-style:normal;font-weight:700;color:#e8eaed;font-size:11px;margin:1px 0 2px;line-height:1.2}
 @media (max-width:620px){.kc{width:auto;padding:1px 4px;font-size:10px;line-height:1.1}.kc>b{font-size:10px}.kc>s,.kc .ab .bar{display:none}.kc>em{font-size:9px;max-width:120px}.kc .nt{font-size:9px;max-width:120px}.kc .ab .row{margin:0;gap:3px}.kc .ab .yr{width:auto}.kc .ab .v{width:auto}}
 .ab h4{margin:10px 0 4px;font-size:12px;font-weight:600;color:#e8eaed}
 .ab.kids{border:1px solid var(--line);border-left:3px solid #ffb020;border-radius:4px;padding:6px 10px}
@@ -746,6 +746,8 @@ var occNow = null;
 scene.preRender.addEventListener(function(){ occNow = new C.EllipsoidalOccluder(C.Ellipsoid.WGS84, viewer.camera.positionWC); });
 function seen(p){ return !occNow || occNow.isPointVisible(p); }
 function legEnd(leg){ return leg.pts[leg.n]; }
+// A line that would run straight over an unrelated place bows aside: Maxwell's, Tallahassee to Bryan, passes over Baton Rouge's arena.
+var BEND = {bryan:0.12};
 var flows = D.flows.map(function(f, k){
   var ev = byId[f.event], hue = LINE[f.line][1], col = C.Color.fromCssColorString(hue);
   var fl = {k:k, f:f, ev:ev, hue:hue, legs:[], done:0, late:ev.split && far(ev, f), route:f.route ? D.routes[f.route] : null};
@@ -757,7 +759,7 @@ var flows = D.flows.map(function(f, k){
       // a leg drawn the other way round flips its offset, so the lanes stay apart on the ground.
       var from = f.legs[n], fwd = from + '>' + to, rev = to + '>' + from;
       var same = D.flows.filter(function(o){ var j = o.legs.join('>'); return o.event === f.event && (j.indexOf(fwd) >= 0 || j.indexOf(rev) >= 0); });
-      var at = same.indexOf(f), side = same.length > 1 ? (at - (same.length - 1) / 2) * LANE * (from < to ? 1 : -1) : 0;
+      var at = same.indexOf(f), side = same.length > 1 ? (at - (same.length - 1) / 2) * LANE * (from < to ? 1 : -1) : BEND[f.event] || 0;
       fl.legs.push(legPts(P[from], P[to], side));
     });
   }
@@ -794,6 +796,15 @@ var flows = D.flows.map(function(f, k){
         var back = ship ? 4 : 2;
         var w1 = C.SceneTransforms.worldToWindowCoordinates(scene, t.leg.pts[t.i]), w0 = C.SceneTransforms.worldToWindowCoordinates(scene, t.leg.pts[Math.max(0, t.i - back)]);
         return w0 && w1 ? Math.atan2(-(w1.y - w0.y), w1.x - w0.x) : 0;
+      }, false),
+      // Its point stops at the end dot's edge, not on it.
+      pixelOffset:new C.CallbackProperty(function(){
+        var t = tipAt();
+        if(!t || ship){ return C.Cartesian2.ZERO; }
+        var w1 = C.SceneTransforms.worldToWindowCoordinates(scene, t.leg.pts[t.i]), w0 = C.SceneTransforms.worldToWindowCoordinates(scene, t.leg.pts[Math.max(0, t.i - 2)]);
+        if(!w0 || !w1){ return C.Cartesian2.ZERO; }
+        var dx = w1.x - w0.x, dy = w1.y - w0.y, d = Math.hypot(dx, dy) || 1, k = px / 2 + 7;
+        return new C.Cartesian2(-dx / d * k, -dy / d * k);
       }, false),
       show:new C.CallbackProperty(function(){ var t = tipAt(); return shows() && !!t && seen(t.leg.pts[t.i]); }, false)}}).flow = k;
   return fl;
@@ -1353,6 +1364,7 @@ function maxLead(){ return NARROW.matches ? 70 : 260; }
 function fitsCard(b, x, y){ return b[1] >= EDGE_PX - LAB_PAD && b[3] <= over.clientHeight - EDGE_PX + LAB_PAD; }
 function cardClear(b, lead, boxes, loose){
   if(overlaps(b, boxes)){ return false; }
+  if(loose && hitsArc(b)){ return false; }   // never over a drawn line (Maxwell's white line)
   // Dots in the place's own cluster (New York's airports and homes) may touch the leader's start.
   function near(d){ return Math.hypot(d[4] - lead[0], d[5] - lead[1]) < 18; }
   if(!loose && dotBoxes.some(function(d){ return Math.hypot(d[4] - lead[0], d[5] - lead[1]) >= 6 && b[0] < d[2] && b[2] > d[0] && b[1] < d[3] && b[3] > d[1] || !near(d) && segHitsBox(lead, d); })){ return false; }
@@ -1471,10 +1483,17 @@ var KID_CARDS = (function(){
     el.className = 'kc mx';
     el.innerHTML = '<b>' + esc(L('Maxwell, serving 20 years for sex trafficking')) + '</b>'
       + '<q>' + esc(L('I just wish her well, frankly.')) + '</q><cite>' + esc(L('Trump, July 21, 2020')) + '</cite>'
-      + '<div class="nt">' + esc(L('Now at a minimum-security camp, where a whistleblower says she gets \'concierge-style\' treatment (NBC News).')) + '</div>';
+      + '<div class="nt">' + esc(L('Now at a minimum-security camp, which the prisons bureau\'s policy normally closes to sex offenders; a whistleblower says she gets \'concierge-style\' treatment there (NBC News).')) + '</div>';
     el.style.display = 'none';
     over.appendChild(el);
     return {k:'bryan', el:el, rows:0, loose:true};   // may cover background dots: the map is crowded around Texas
+  })(), (function(){
+    var el = document.createElement('div');
+    el.className = 'kc mx from';
+    el.innerHTML = '<b>' + esc(L('Moved from: FCI Tallahassee')) + '</b><div class="nt">' + esc(L('A low-security prison, double-fenced: a step up from the camp.')) + '</div>';
+    el.style.display = 'none';
+    over.appendChild(el);
+    return {k:'tallahassee', el:el, rows:0, loose:true};
   })()]);
 })();
 var KC_DIST = [18, 50, 90, 140, 200, 260, 330, 400];
