@@ -174,6 +174,12 @@ a{color:#8fc1ff}
 #langBtn:hover{background:#1557b0}
 #card .vlab{font-size:12px;color:#9aa0a6;margin:0 0 8px}
 .ab{margin:8px 0 12px;font-size:12px}
+/* The end: a card at each place of the 10 contests with girls, the share of contestants under 18 at each. */
+.kc{position:absolute;left:0;top:0;pointer-events:none;width:184px;box-sizing:border-box;background:rgba(10,12,15,.9);border:1px solid #ffb020;border-left:4px solid #ffb020;border-radius:4px;padding:4px 7px;color:#e8eaed;font:12px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif}
+.kc>b{display:block;color:#ffb020;font-size:13px}.kc>s{display:block;text-decoration:none;color:#9aa0a6;font-size:11px;margin-bottom:2px}
+.kc .ab{margin:0}.kc .ab .row{margin:2px 0;gap:4px}.kc .ab .yr{width:30px;color:#e8eaed}.kc .ab .v{width:68px}.kc .ab .bar{min-width:30px;height:10px}
+.kc .nt{color:#9aa0a6;font-size:10px;margin:1px 0 0}
+@media (max-width:620px){.kc{width:auto;padding:1px 4px;font-size:10px;line-height:1.1}.kc>b{font-size:10px}.kc>s,.kc .ab .bar{display:none}.kc .nt{font-size:9px;max-width:120px}.kc .ab .row{margin:0;gap:3px}.kc .ab .yr{width:auto}.kc .ab .v{width:auto}}
 .ab h4{margin:10px 0 4px;font-size:12px;font-weight:600;color:#e8eaed}
 .ab.kids{border:1px solid var(--line);border-left:3px solid #ffb020;border-radius:4px;padding:6px 10px}
 .ab h3{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#ffb020}
@@ -210,6 +216,7 @@ a{color:#8fc1ff}
 /* A step with no lines says its point on the map: date and headline over its place. */
 .head{position:absolute;left:0;top:0;pointer-events:none;max-width:340px;white-space:normal;text-align:center;unicode-bidi:plaintext;
   font:700 19px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#fff;background:rgba(10,12,15,.82);border-left:4px solid var(--red);padding:7px 11px;border-radius:4px;animation:headIn .5s ease-out}
+.head.fin{font-size:13px;max-width:280px;padding:5px 9px;text-align:start}.head.fin small{font-size:10px}.head.fin small.ft{margin:4px 0 0;text-transform:none;letter-spacing:0;color:#ffb020;font-weight:600}
 .head small{display:block;font:700 12px sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ffd400;margin-bottom:2px}
 /* Arabic: right to left, except the map, the timeline and the controls on the map. */
 html[dir=rtl] #langBtn{float:left;margin:0 10px 6px 0}
@@ -625,7 +632,9 @@ var names = viewer.imageryLayers.addImageryProvider(new C.UrlTemplateImageryProv
 names.alpha = 0.85;
 
 var SITE = P[HOME], siteAt = C.Cartesian3.fromDegrees(SITE.lon, SITE.lat);
-var VIEWS = {world:{lon:-60, lat:33, km:13000, pitch:-90}};  // the end: the globe, the Americas and Europe
+// The end: the places of the 10 contests with girls, New York to Pasadena and the Bahamas; a phone's narrow map, farther out.
+var VIEWS = {end:{lon:-95, lat:33, km:4600, pitch:-90}, endPhone:{lon:-97, lat:32, km:6000, pitch:-90}};
+function phoneView(v){ return v === VIEWS.end && NARROW.matches ? VIEWS.endPhone : v; }
 // Steps that need their own view.
 var STEP_VIEW = {fly93a:{lon:-77, lat:33.5, km:3000, pitch:-90}, fly93b:{lon:-77, lat:33.5, km:3000, pitch:-90}, fly94:{lon:-77.5, lat:34, km:3000, pitch:-90},
   fly95:{lon:-77, lat:33.5, km:3000, pitch:-90}, fly97:{lon:-77, lat:33.5, km:3000, pitch:-90}, sold:{lon:-30, lat:22, km:17500, pitch:-90}, buys:{lon:-92, lat:30, km:7500, pitch:-90}};
@@ -633,6 +642,7 @@ var follow = true;
 function setFollow(on){ follow = on; $('follow').setAttribute('aria-pressed', on); }
 $('follow').onclick = function(){ setFollow(!follow); if(follow){ glideTo(restView(E[cur])); } };
 function fly(v, dur){
+  v = phoneView(v);
   viewer.camera.flyToBoundingSphere(new C.BoundingSphere(C.Cartesian3.fromDegrees(v.lon, v.lat), 0), {offset:new C.HeadingPitchRange(C.Math.toRadians(v.heading || 0), C.Math.toRadians(v.pitch), v.km * 1000), duration:dur == null ? 2 : dur});
 }
 
@@ -1332,6 +1342,16 @@ function clearOf(b, lead, boxes, anchor){
   return !boxes.some(function(o){ var under = lead[0] > o[0] && lead[0] < o[2] && lead[1] > o[1] && lead[1] < o[3]; return !under && segHitsBox(lead, [o[0] + 1, o[1] + 1, o[2] - 1, o[3] - 1]); });
 }
 function maxLead(){ return NARROW.matches ? 70 : 260; }
+// The end's cards may sit over flight lines (they are opaque, on top), never over another box, a dot or a leader.
+function fitsCard(b, x, y){ return b[1] >= EDGE_PX - LAB_PAD && b[3] <= over.clientHeight - EDGE_PX + LAB_PAD; }
+function cardClear(b, lead, boxes){
+  if(overlaps(b, boxes)){ return false; }
+  // Dots in the place's own cluster (New York's airports and homes) may touch the leader's start.
+  function near(d){ return Math.hypot(d[4] - lead[0], d[5] - lead[1]) < 18; }
+  if(dotBoxes.some(function(d){ return Math.hypot(d[4] - lead[0], d[5] - lead[1]) >= 6 && b[0] < d[2] && b[2] > d[0] && b[1] < d[3] && b[3] > d[1] || !near(d) && segHitsBox(lead, d); })){ return false; }
+  if(leaders.some(function(l){ return segHitsBox(l, b) || leadsClash(l, lead); })){ return false; }
+  return !boxes.some(function(o){ return segHitsBox(lead, [o[0] + 1, o[1] + 1, o[2] - 1, o[3] - 1]); });
+}
 function fits(b, x, y){
   if(b[1] < EDGE_PX - LAB_PAD || b[3] > over.clientHeight - EDGE_PX + LAB_PAD){ return false; }
   if(outlineScreen.some(function(r){ return boxInRing(b, r); })){ return false; }
@@ -1381,7 +1401,7 @@ over.appendChild(head);
 // At the end the box holds the story's summary, in bold, over Beirut.
 var ended = true, arrived = false;   // arrived: the story has just played to its end
 function summary(){
-  return '<small>' + L('Back to Siebold: "the smoking gun is Miss USA and Miss Teen USA"') + '</small>' + L('10 contests with girls that Trump judged, hosted or owned. 128 of 847 contestants under 18 in the five years ages are published. Trump on site at 4 of the 10. No court has found a crime by him at any.');
+  return '<small>' + L('Back to Siebold: "the smoking gun is Miss USA and Miss Teen USA"') + '</small>' + L('10 contests with girls that Trump judged, hosted or owned. 128 of 847 contestants under 18 in the five years ages are published. Trump on site at 4 of the 10. No court has found a crime by him at any.') + '<small class="ft">' + L('Cards: share of contestants under 18, where the ages are on record.') + '</small>';
 }
 // The step's quote, on the map: bottom left, clear of the panels. On phones it is in the card.
 var quoteBox = document.createElement('div');
@@ -1401,16 +1421,71 @@ function placeQuote(boxes){
   var o = over.getBoundingClientRect(), b = quoteBox.getBoundingClientRect();
   boxes.push([b.left - o.left, b.top - o.top, b.right - o.left, b.bottom - o.top]);
 }
+var CHAPTERS = ['lookyear', 'lookyear92', 'american', 'teen97', 'jane98', 'teen07', 'teen09', 'teen11', 'teen14', 'teen15'];
+// The end: a card at each place where a chapter's share of children is on record, each contest's share of girls under 18 (amber).
+var KC_PLACE = {plaza:'The Plaza Hotel, New York', atlanticcity:'Atlantic City casino', spi:'South Padre Island, Texas', hirsch:'Shreveport, Louisiana', pasadena:'Pasadena, California', atlantis:'Atlantis, the Bahamas'};
+var KC_ORDER = ['atlantis', 'pasadena', 'plaza'];   // placed first: the biggest card, then the places at the map's edges
+var KID_CARDS = (function(){
+  var by = {}, order = [];
+  CHAPTERS.forEach(function(id){
+    var e = byId[id], c = CHILD[id] || {}, pg = STEP_PG[id] && pageantOf(STEP_PG[id][0], STEP_PG[id][1]);
+    var row = {name:e.date.slice(0, 4), k:null, n:null, nt:''};
+    if(pg){ row.k = pg.kids; row.n = pg.n; }
+    else if(c.kids){ row.k = c.kids[0]; row.n = c.kids[1]; row.nt = L('Of the {n} who give their age on the broadcast; the rest of the field is not shown giving one.', {n:c.kids[1]}); }
+    if(row.k == null){ return; }   // a card only where a percentage is on record (Wil): no ?%
+    if(!by[e.place]){ by[e.place] = []; order.push(e.place); }
+    by[e.place].push(row);
+    by[e.place].contest = e.title.split(',')[0].replace(/ \d{4}$/, '');
+  });
+  return order.map(function(k){
+    var el = document.createElement('div');
+    el.className = 'kc';
+    el.innerHTML = '<b>' + esc(by[k].contest) + '</b><s>' + esc(KC_PLACE[k] || P[k].name) + '</s><div class="ab">' + by[k].map(function(r){ return ageRow(r.name, r.k, r.n); }).join('')
+      + by[k].filter(function(r){ return r.nt; }).map(function(r){ return '<div class="nt">' + esc(r.nt) + '</div>'; }).join('') + '</div>';
+    el.style.display = 'none';
+    over.appendChild(el);
+    return {k:k, el:el, rows:by[k].length};
+  }).sort(function(a, b){ return KC_ORDER.indexOf(a.k) - KC_ORDER.indexOf(b.k); });
+})();
+var KC_DIST = [18, 50, 90, 140, 200, 260, 330, 400];
+function placeKidCards(boxes){
+  var fin = ended && lastStep() && hotEvent == null && !off.pageants, mb = mapBounds();
+  KID_CARDS.forEach(function(c){
+    var p = P[c.k], at = C.Cartesian3.fromDegrees(p.lon, p.lat), w = fin && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
+    if(!w){ c.el.style.display = 'none'; return; }
+    c.el.style.display = 'block';
+    var bw = c.el.offsetWidth, bh = c.el.offsetHeight, spot = null;
+    // Around the place, nearest first: right, left, below, above, then the corners; joined by a leader.
+    for(var n = 0; n < KC_DIST.length && !spot; n++){
+      var d = KC_DIST[n];
+      var cand = [[w.x + d, w.y - bh / 2], [w.x - d - bw, w.y - bh / 2], [w.x - bw / 2, w.y + d], [w.x - bw / 2, w.y - d - bh],
+                  [w.x + d, w.y + d * 0.6], [w.x + d, w.y - d * 0.6 - bh], [w.x - d - bw, w.y + d * 0.6], [w.x - d - bw, w.y - d * 0.6 - bh],
+                  [w.x - d - bw, w.y + d], [w.x + d, w.y + d], [w.x - d - bw, w.y - d - bh], [w.x + d, w.y - d - bh], [w.x - bw * 0.8, w.y + d], [w.x - bw * 0.2, w.y + d]];
+      for(var m = 0; m < cand.length && !spot; m++){
+        var x = cand[m][0], y = cand[m][1];
+        if(x < mb[0] + EDGE_PX || x + bw > mb[1] - EDGE_PX){ continue; }
+        var b = [x - LAB_PAD, y - LAB_PAD, x + bw + LAB_PAD, y + bh + LAB_PAD];
+        var ex = Math.max(b[0], Math.min(b[2], w.x)), ey = Math.max(b[1], Math.min(b[3], w.y)), lead = [w.x, w.y, ex, ey];
+        if(fitsCard(b, w.x, w.y) && cardClear(b, lead, boxes)){ spot = b; leaders.push(lead); }
+      }
+    }
+    if(!spot){ c.el.style.display = 'none'; return; }
+    boxes.push(spot);
+    c.el.style.transform = 'translate(' + Math.round(spot[0] + LAB_PAD) + 'px,' + Math.round(spot[1] + LAB_PAD) + 'px)';
+  });
+}
 function placeHead(boxes, r){
   var fin = ended && lastStep() && hotEvent == null;
   var e = fin ? {place:HOME, flows:[]} : E[cur], show = fin || (e && !e.flows.length && hotEvent == null && !(ended && lastStep()));
   var p = show && P[e.place], at = p && C.Cartesian3.fromDegrees(p.lon, p.lat), w = at && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
   // Phones: only the end summary; each step's headline is already under the map.
-  if(!w || (NARROW.matches && !fin) || !fin && rider.style.display === 'block'){ head.style.display = 'none'; head.dataset.i = ''; return; }
+  // Phones at the end: the cards take the small map; the summary is in the card below.
+  if(!w || NARROW.matches || !fin && rider.style.display === 'block'){ head.style.display = 'none'; head.dataset.i = ''; return; }
   var key = fin ? 'end' : String(cur);
   if(head.dataset.i !== key){
     head.dataset.i = key;
     head.innerHTML = fin ? summary() : '<small>' + esc(when(e)) + '</small>' + esc(e.title);
+    head.classList.toggle('fin', fin);
     head.style.display = 'block';
     head.size = [head.offsetWidth, head.offsetHeight];
   }
@@ -1419,6 +1494,7 @@ function placeHead(boxes, r){
   var x = Math.max(mb[0] + 8, Math.min(mb[1] - bw - 8, w.x - bw / 2)), y = Math.max(8, w.y - (e.place === HOME ? r : 8) - 14 - bh);
   // Close up the box keeps off the place: top of the map.
   if(viewer.camera.positionCartographic.height < 6000){ y = 12; }
+  if(fin){ x = mb[0] + EDGE_PX; y = over.clientHeight - bh - CREDIT_PX - 4; }   // the end: bottom left, so the cards keep the places
   if(NARROW.matches){ var tb = $('tools').getBoundingClientRect(), ob = over.getBoundingClientRect(); x = Math.max(8, (W - bw) / 2); y = tb.bottom - ob.top + 6; }
   head.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
   boxes.push([x, y, x + bw, y + bh]);
@@ -1529,7 +1605,8 @@ function placeOver(){
   }
   var shrink = Math.max(0.4, Math.min(1, TOLL_SCALE_M / viewer.camera.positionCartographic.height));
   var count = trumpFlights(), r = (TOLL_MIN + 4 * count) * shrink;
-  if(w && seen(siteAt) && !off.toll && cur >= FIRST.i && !E[cur].roster){
+  var phoneEnd = NARROW.matches && ended && lastStep() && hotEvent == null && !off.pageants;   // a phone's small map at the end: the cards' room
+  if(w && seen(siteAt) && !off.toll && cur >= FIRST.i && !E[cur].roster && !phoneEnd){
     toll.style.display = 'block';
     toll.style.width = toll.style.height = 2 * r + 'px';
     toll.style.transform = 'translate(' + Math.round(w.x - r) + 'px,' + Math.round(w.y - r) + 'px)';
@@ -1545,6 +1622,7 @@ function placeOver(){
   placeQuote(boxes);
   placeRider(boxes);
   placeHead(boxes, r);
+  placeKidCards(boxes);
   placeTags(boxes);
   placeRings(boxes);
   var mb = mapBounds();
@@ -1708,7 +1786,6 @@ function giftCards(e){
 }
 // The spine: contests with girls in them, or open to girls under 18, that Trump judged, hosted or owned. Each is a chapter;
 // every other step says how it ties to them: by hand where the record links them, else by time.
-var CHAPTERS = ['lookyear', 'lookyear92', 'american', 'teen97', 'jane98', 'teen07', 'teen09', 'teen11', 'teen14', 'teen15'];
 var TIE = {
   bahamas96:['american', 'No ages or age rules are published for 1996; the 1993 contest was open to 16- to 22-year-olds.'],
   onlytwo:['american', 'Houraney ran the American Dream contests.'],
@@ -2118,6 +2195,7 @@ function lookNow(){
 }
 // The point below the camera moves along the great circle while the camera climbs over the middle.
 function glideTo(v){
+  v = phoneView(v);
   var a = lookNow(), path = new C.EllipsoidGeodesic(new C.Cartographic(a.lon, a.lat), C.Cartographic.fromDegrees(v.lon, v.lat));
   var h1 = v.heading != null ? C.Math.toRadians(v.heading) : 0, dh = C.Math.negativePiToPi(h1 - a.heading);
   glide = {path:path, r0:a.range, r1:v.km * 1000, p0:a.pitch, p1:C.Math.toRadians(v.pitch), h0:a.heading, dh:dh, top:path.surfaceDistance * CLIMB, from:performance.now(), dur:GLIDE_S};
@@ -2234,7 +2312,7 @@ scene.preRender.addEventListener(function(){
   if(e.split && follow && u >= back && !e.pulled){ e.pulled = true; glideTo(viewOf(e)); }
   if(e.spinAt != null && u >= e.spinAt && !spin && !e.spun && follow){ e.spun = true; startSpin(e); }
   // The end: every line, the globe around Beirut, the summary.
-  if(s >= total){ setPlaying(false); setDone(E.length, false); ended = arrived = true; clearLogs(); if(follow){ glideTo(VIEWS.world); } showTab('tabNow'); refresh(); var v = document.querySelector('#card .vid'); if(v){ v.scrollIntoView({block:'nearest'}); } }
+  if(s >= total){ setPlaying(false); setDone(E.length, false); ended = arrived = true; clearLogs(); if(follow){ glideTo(VIEWS.end); } showTab('tabNow'); refresh(); var v = document.querySelector('#card .vid'); if(v){ v.scrollIntoView({block:'nearest'}); } }
 });
 
 // --- Held buttons and keys: one steady loop per frame ------------------------------------
@@ -2345,7 +2423,7 @@ window.addEventListener('resize', function(){ viewer.resize(); drawChart(); });
 legend();
 viewer.resize();
 s = total; setDone(E.length, false); cur = E.length - 1; ended = true; refresh();
-fly(VIEWS.world, 0);
+fly(VIEWS.end, 0);
 // A #step link opens that step at once (and lets a headless check reach it); otherwise the intro, after a beat.
 var hashStep = byId[location.hash.slice(1)];
 if(hashStep){ go(hashStep.i); }
@@ -2371,7 +2449,7 @@ window.APP = {viewer:viewer, tab:showTab, pinPlace:pinPlace, outline:function(){
   rate:function(r){ testRate = r; },
   state:function(){ return {cur:E[cur].id, s:s, playing:playing, ended:ended}; },
   flow:function(id){ var e = byId[id]; setPlaying(false); go(e.i); if(e.flows[0]){ pinFlow(e.flows[0]); } },
-  reset:function(){ setPlaying(false); unpin(); showTab('legendPane'); showTab('tabNow'); hushed = true; go(E.length - 1); hushed = false; ended = true; arrived = false; fly(VIEWS.world, 1); }};
+  reset:function(){ setPlaying(false); unpin(); showTab('legendPane'); showTab('tabNow'); hushed = true; go(E.length - 1); hushed = false; ended = true; arrived = false; fly(VIEWS.end, 1); }};
 })();
 </script>
 </body>
