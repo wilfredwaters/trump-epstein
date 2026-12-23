@@ -2098,9 +2098,9 @@ function guardScroll(){   // each new card: take focus back from any old frame, 
   if(!document.hasFocus() || (document.activeElement && document.activeElement.tagName === 'IFRAME')){ $('tabNow').setAttribute('tabindex', '-1'); $('tabNow').focus({preventScroll:true}); }
 }
 // A step's text. Text with ' || ' in it is a one-line lead, then the children chart, then the rest.
-function body(e){ return e.text.replace(' || ', ' ').replace(/\*\*/g, ''); }
-// Step text: **…** marks words to stress, shown bold and red in the panel (Wil, Dec 23, 2026).
-function rich(s){ return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong class="hot">$1</strong>'); }
+function body(e){ return e.text.replace(' || ', ' ').replace(/\*\*|!!/g, ''); }
+// Step text: **…** shows bold, !!…!! bold and red, in the panel (Wil, Dec 23, 2026).
+function rich(s){ return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/!!(.+?)!!/g, '<strong class="hot">$1</strong>'); }
 function storyText(e, pics){
   var p = e.text.split(' || ');
   pics = pics || '';
