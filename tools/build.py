@@ -63,14 +63,15 @@ def local(path):
 
 def media(text, where):
     """Videos and pictures under a step's text, joined by ' ;; ':
-    'video|YouTube id|label' (the id may end '?start=seconds'), 'page|url|label' (a document in a frame), 'tiktok|video id|label|page' or 'image|url|caption|link'."""
+    'video|YouTube id|label' (the id may end '?start=seconds'), 'page|url|label' (a document in a frame), 'tiktok|video id|label|page[|media/copy.mp4]' or 'image|url|caption|link'."""
     out = []
     for item in filter(None, (x.strip() for x in text.split(';;'))):
         f = [x.strip() for x in item.split('|')]
         if f[0] == 'video' and len(f) == 3 and (m := re.fullmatch(r'([\w-]{11})(?:\?start=(\d+))?', f[1])):
             out.append({'video': m[1], 'label': f[2], **({'start': int(m[2])} if m[2] else {})})
-        elif f[0] == 'tiktok' and len(f) == 4 and re.fullmatch(r'\d{15,22}', f[1]) and f[3].startswith('https://www.tiktok.com/'):
-            out.append({'tiktok': f[1], 'label': f[2], 'link': f[3]})   # shown as a link: TikTok's player is unreliable and sets cookies
+        elif f[0] == 'tiktok' and len(f) in (4, 5) and re.fullmatch(r'\d{15,22}', f[1]) and f[3].startswith('https://www.tiktok.com/') and (len(f) == 4 or local(f[4])):
+            # TikTok's player is unreliable and sets cookies: a copy of our own plays here (fifth field), else a link out
+            out.append({'tiktok': f[1], 'label': f[2], 'link': f[3], **({'file': f[4]} if len(f) == 5 else {})})
         elif f[0] == 'watch' and len(f) == 3 and f[1].startswith('https://www.youtube.com/watch?v='):
             out.append({'watch': f[1], 'label': f[2]})   # a video whose uploader blocks embedding: a button that opens it
         elif f[0] == 'page' and len(f) == 3 and f[1].startswith('https://'):

@@ -120,7 +120,7 @@ a{color:#8fc1ff}
 .qc{display:none;margin:8px 0;padding:6px 10px;border-left:4px solid var(--gold);font:italic 16px/1.35 Georgia,'Times New Roman',serif}
 .near{color:#d7c4ff}
 .tr{margin:8px 0;padding:6px 10px;border:1px solid var(--line);border-radius:6px}.tr summary{cursor:pointer;font-weight:700}.tr p{margin:6px 0}
-.tt{background:#000;border:1px solid var(--line);border-radius:6px;padding:12px;margin-top:8px}.ttgo{display:inline-block;text-decoration:none;font-size:15px;padding:8px 14px;background:#fe2c55;color:#fff;border:0;border-radius:6px;font-weight:700}
+.ttv{background:#000;border-radius:6px;margin-top:8px;text-align:center}.ttv video{display:block;margin:0 auto;width:100%;max-width:360px;max-height:70vh;aspect-ratio:9/16;background:#000}.tt{background:#000;border:1px solid var(--line);border-radius:6px;padding:12px;margin-top:8px}.ttgo{display:inline-block;text-decoration:none;font-size:15px;padding:8px 14px;background:#fe2c55;color:#fff;border:0;border-radius:6px;font-weight:700}
 @media (max-width:700px){#quote{display:none!important}.qc{display:block}}
 #about .box{background:var(--bg);border:1px solid var(--line);max-width:760px;max-height:85vh;overflow:auto;border-radius:10px;padding:18px 22px}
 #about h2{font:700 20px Georgia,'Times New Roman',serif;margin:0 0 8px}#about h3{font-size:15px;margin:16px 0 4px}
@@ -1627,6 +1627,9 @@ function stats(){
 // A step's videos (YouTube without cookies, or Vimeo without tracking; they play only when asked, except the closing one: it starts when it comes on screen) and pictures, each credited.
 var YT_EMBED = 'https://www.youtube-nocookie.com/embed/', VIMEO_EMBED = 'https://player.vimeo.com/video/';
 function media(m, auto){
+  if(m.tiktok && m.file){   // our copy of the post, downloaded Dec 23, 2026: plays here, never on its own
+    return '<div class="ttv"><video controls playsinline preload="metadata" src="' + esc(m.file) + '#t=0.5" title="' + esc(m.label) + '"></video></div><div class="vlab">' + esc(m.label) + '. ' + L('A copy saved here; the original is') + ' <a href="' + esc(m.link) + '" target="_blank" rel="noopener">' + L('on TikTok') + ' &#8599;</a>.</div>';
+  }
   if(m.tiktok){   // TikTok's embedded player would not play it (tested Dec 22, 2026), and it sets cookies: link out instead
     return '<div class="tt"><a class="ttgo" href="' + esc(m.link) + '" target="_blank" rel="noopener">&#9654; ' + L('Watch on TikTok') + '</a><p class="lbl">' + L('Opens TikTok in a new tab.') + '</p></div><div class="vlab">' + esc(m.label) + '</div>';
   }
