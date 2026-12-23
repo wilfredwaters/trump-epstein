@@ -2794,7 +2794,7 @@ function stepGlide(t){
 
 // Narration: one audio element, kept in step with story time. It plays only while the story plays; a pause
 // pauses it, Play resumes it where it was; browsing steps by hand (explore) is silent (Wil, Dec 23, 2026).
-var narr = {el:new Audio(), key:null, ends:[]};
+var narr = {el:new Audio(), key:null, ends:[], seekAt:0};
 narr.el.preload = 'auto';
 function narrAt(i, u){   // the clip and its offset at u seconds into step i, or null
   var e = E[i], t = u - NARR_LEAD_S;
@@ -2805,12 +2805,29 @@ function narrAt(i, u){   // the clip and its offset at u seconds into step i, or
 function narrStop(){ if(!narr.el.paused){ narr.el.pause(); } }   // a pause holds what waits on the voice
 function narrDone(){ var f = narr.ends; narr.ends = []; f.forEach(function(fn){ fn(); }); }
 function narrBusy(){ return !narr.el.paused && !narr.el.ended; }
+// The voice is loading: the story waits for it, so a slow phone never chases it with seeks, which buzz (Wil, Dec 23, 2026).
+function narrWaiting(){
+  var w = playing && narr.key != null && !narr.el.error && narrBusy() && (narr.el.readyState < 3 || narr.el.seeking), t = performance.now();
+  if(!w){ narr.waitFrom = 0; return false; }
+  if(!narr.waitFrom){ narr.waitFrom = t; }
+  return t - narr.waitFrom < 8000;   // a clip that won't load stops holding the story after 8 seconds
+}
+// While a clip plays, the story keeps its time from the voice: a phone's stalled frames then slow the map, never
+// garble the voice with seeks (Wil, Dec 23, 2026). Seconds into step i, or null when the voice isn't leading.
+function narrClock(i){
+  var e = E[i];
+  if(!playing || !e || !e.narr || narr.key == null || !narrBusy() || narr.el.readyState < 3 || narr.el.seeking){ return null; }
+  var t = NARR_LEAD_S;
+  for(var k = 0; k < e.narr.length; k++){ if(e.narr[k][0] === narr.key){ return t + narr.el.currentTime; } t += e.narr[k][1]; }
+  return null;
+}
 function narrTick(i, u, rate){
   var w = playing ? narrAt(i, u) : null;
   if(!w){ if(narrBusy()){ narr.el.pause(); } if(!playing || !E[i].narr.length || u > NARR_LEAD_S){ narrDone(); } return; }
   if(narr.key !== w[0]){ narr.key = w[0]; narr.el.src = 'media/narration/' + w[0] + '.m4a'; narr.el.currentTime = w[1]; }
   if(narr.el.playbackRate !== rate){ narr.el.playbackRate = rate; }
-  if(Math.abs(narr.el.currentTime - w[1]) > 0.75 && narr.el.readyState > 0){ narr.el.currentTime = w[1]; }   // drifted, or resumed after a seek
+  var now = performance.now();   // drifted, or resumed after a seek: one seek at a time, never while loading
+  if(Math.abs(narr.el.currentTime - w[1]) > 0.75 && narr.el.readyState >= 3 && !narr.el.seeking && now - narr.seekAt > 1500){ narr.seekAt = now; narr.el.currentTime = w[1]; }
   if(narr.el.paused){ var pr = narr.el.play(); if(pr && pr.catch){ pr.catch(function(){}); } }
 }
 narr.el.addEventListener('ended', function(){ if(!narrAt(cur, stepU + 0.3)){ narrDone(); } });
@@ -2869,7 +2886,9 @@ scene.preRender.addEventListener(function(){
   stepGlide(t);
   stepSpin(playing ? dt * speed() * testRate : dt);
   if(!playing){ return; }
-  s = Math.min(total, s + dt * speed() * testRate);
+  var vc = narrClock(cur);
+  if(vc != null){ s = Math.min(total, Math.max(s, spans[cur].s + vc)); }   // the voice leads
+  else if(!narrWaiting()){ s = Math.min(total, s + Math.min(dt, 0.25) * speed() * testRate); }   // a stalled frame never jumps the story ahead of the voice
   var i = stepAt(s);
   if(i !== cur){ enter(i, true); }
   var u = stepU = s - spans[i].s, e = E[i];
