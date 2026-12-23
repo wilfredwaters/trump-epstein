@@ -1530,7 +1530,7 @@ var KID_CARDS = (function(){
       + '<div class="nt">' + esc(L('Moved in August 2025 from FCI Tallahassee, a low-security prison with a double fence, to a minimum-security camp at Bryan, Texas, normally closed to sex offenders. A whistleblower says she gets \'concierge-style\' treatment there (NBC News).')) + '</div>';
     el.style.display = 'none';
     over.appendChild(el);
-    return {k:'bryan', el:el, rows:0, loose:true, step:'bryan', mid:legPts(P.tallahassee, P.bryan, BEND.bryan).pts[Math.round(STEPS / 2)]};
+    return {k:'bryan', el:el, rows:0, loose:true, mid:legPts(P.tallahassee, P.bryan, BEND.bryan).pts[Math.round(STEPS / 2)]};
   })(), (function(){
     // What Trump said of her, from the White House: the end only (on her step the map's quote box says it).
     var el = document.createElement('div');
@@ -1539,7 +1539,18 @@ var KID_CARDS = (function(){
     el.style.display = 'none';
     over.appendChild(el);
     return {k:'whitehouse', el:el, rows:0, loose:true};
-  })()]).sort(function(a, b){ return kcRank(b) - kcRank(a); });
+  })()].concat([
+    // Her step only: one short card at each end of her line (Wil, Dec 23, 2026).
+    ['tallahassee', 'From: FCI Tallahassee', 'A low-security prison with a double fence. Maxwell was held here until August 2025.'],
+    ['bryan', 'To: FPC Bryan, Texas', 'A minimum-security camp, normally closed to sex offenders (NBC News). A whistleblower says she gets \'concierge-style\' treatment here (NBC News).']
+  ].map(function(r){
+    var el = document.createElement('div');
+    el.className = 'kc mx';
+    el.innerHTML = '<b>' + esc(L(r[1])) + '</b><div class="nt">' + esc(L(r[2])) + '</div>';
+    el.style.display = 'none';
+    over.appendChild(el);
+    return {k:r[0], el:el, rows:0, loose:true, step:'bryan', only:true};
+  }))).sort(function(a, b){ return kcRank(b) - kcRank(a); });
 })();
 var KC_DIST = [18, 50, 90, 140, 200, 260, 330, 400];
 // The venues' cards stack in one column at the map's left, under one heading, in the order of their places
@@ -1605,20 +1616,25 @@ function placeKidCards(boxes){
   var onStep = !ended && hotEvent == null && E[cur] && E[cur].id;
   KID_CARDS.forEach(function(c){
     if(!c.loose || NARROW.matches){ return; }
-    var on = fin || (c.step && onStep === c.step);
+    var on = c.only ? onStep === c.step : fin;
     var p = P[c.k], at = c.mid || C.Cartesian3.fromDegrees(p.lon, p.lat), w = on && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
     if(!w){ c.el.style.display = 'none'; return; }
     c.el.style.display = 'block';
-    var bw = c.el.offsetWidth, bh = c.el.offsetHeight, H = over.clientHeight, spot = null;
-    for(var yy = H - CREDIT_PX - 8 - bh; yy >= EDGE_PX && !spot; yy -= 12){
-      for(var xx = mb[0] + EDGE_PX; xx + bw <= mb[1] - EDGE_PX && !spot; xx += 12){
+    var bw = c.el.offsetWidth, bh = c.el.offsetHeight, H = over.clientHeight, spot = null, grid = [];
+    for(var gy = H - CREDIT_PX - 8 - bh; gy >= EDGE_PX; gy -= 12){ for(var gx = mb[0] + EDGE_PX; gx + bw <= mb[1] - EDGE_PX; gx += 12){ grid.push([gx, gy]); } }
+    // Her step's cards: nearest their prison first. The end's: from the bottom left.
+    if(c.only){ grid.sort(function(a, b){ return Math.hypot(a[0] + bw / 2 - w.x, a[1] + bh / 2 - w.y) - Math.hypot(b[0] + bw / 2 - w.x, b[1] + bh / 2 - w.y); }); }
+    for(var gi = 0; gi < grid.length && !spot; gi++){
+      var xx = grid[gi][0], yy = grid[gi][1];
+      {
         var ex = xx + bw < w.x - 24 ? xx + bw : xx > w.x + 24 ? xx : null;
         if(ex == null){ continue; }
         var b = [xx - LAB_PAD, yy - LAB_PAD, xx + bw + LAB_PAD, yy + bh + LAB_PAD], ld = [w.x, w.y, ex, Math.max(yy + 8, Math.min(yy + bh - 8, w.y))];
         if(overlaps(b, boxes) || hitsArc(b) || dotBoxes.some(function(d){ return b[0] < d[2] && b[2] > d[0] && b[1] < d[3] && b[3] > d[1]; })
           || leaders.some(function(l){ return segHitsBox(l, b) || leadsClash(l, ld); })
           || boxes.some(function(o){ return segHitsBox(ld, [o[0] + 1, o[1] + 1, o[2] - 1, o[3] - 1]); })
-          || dotBoxes.some(function(d){ return Math.hypot(d[4] - w.x, d[5] - w.y) >= 18 && segHitsBox(ld, d); })){ continue; }
+          || dotBoxes.some(function(d){ return Math.hypot(d[4] - w.x, d[5] - w.y) >= 18 && segHitsBox(ld, d); })
+          || arcSegs.some(function(g){ return crosses([g[0], g[1]], [g[2], g[3]], [ld[0], ld[1]], [ld[2], ld[3]]); })){ continue; }
         spot = [xx, yy, ld];
       }
     }
@@ -2090,7 +2106,7 @@ function backToVideo(){
 function phoneCards(){
   return '<div class="phonly"><h4>' + L('Children (under 18), share of contestants') + '</h4><div class="ab">'
     + KID_CARDS.filter(function(c){ return !c.loose; }).sort(function(a, b){ return a.first - b.first; }).map(function(c){ return '<div class="pc1">' + c.el.innerHTML + '</div>'; }).join('') + '</div>'
-    + KID_CARDS.filter(function(c){ return c.loose; }).map(function(c){ return '<div class="kc mx pc2">' + c.el.innerHTML + '</div>'; }).join('') + '</div>';
+    + KID_CARDS.filter(function(c){ return c.loose && !c.only; }).map(function(c){ return '<div class="kc mx pc2">' + c.el.innerHTML + '</div>'; }).join('') + '</div>';
 }
 // The chapter the story is in, kept at the top of the right panel on every step.
 function chapterList(curC){   // every chapter, each a link to its step
