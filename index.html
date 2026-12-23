@@ -189,7 +189,7 @@ a{color:#8fc1ff}
 .kc:not(.mx){width:236px;padding:2px 6px}.kc:not(.mx)>b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kc:not(.mx)>b s{display:inline;text-decoration:none;color:#9aa0a6;font-weight:400;font-size:11px}.kc:not(.mx) .ab .row{margin:1px 0}.kc:not(.mx) .ab .v{width:auto;white-space:nowrap}.kc:not(.mx) .ab .bar{flex:1}@media (min-width:701px){body.endwide:not(.no-right){--dock-right-at:calc(var(--dock-right) / 2)}body.endwide:not(.no-right) #right{width:calc(var(--dock-right) / 2)}}
 .phonly{display:none}@media (max-width:700px){.phonly{display:block}.phonly .pc1{margin:6px 0}.phonly .pc1>b s{color:#9aa0a6;font-weight:400;text-decoration:none}.phonly .pc2{position:static;width:auto;margin:8px 0;pointer-events:auto}}
 .kch{position:absolute;left:0;top:0;pointer-events:none;color:#ffb020;font:700 12px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;text-shadow:0 1px 2px #000,0 0 4px #000;display:none}.kc .ab{margin:0}.kc .ab .row{margin:2px 0;gap:4px}.kc .ab .yr{width:22px;color:#e8eaed}.kc .ab .v{width:68px}.kc .ab .bar{min-width:30px;height:10px}
-.kc .nt{color:#9aa0a6;font-size:10px;margin:1px 0 0}.kc .red{color:#ff3b30;font-weight:700}.kc.mx{border-color:#fff;border-left-color:#fff;width:200px}.kc.mx.from{width:160px}.kc.mx>b{color:#fff}.kc.mx q{display:block;font:italic 14px/1.25 Georgia,serif;color:#fff;margin:3px 0 0}.kc.mx cite{display:block;font-style:normal;font-size:10.5px;color:#9aa0a6;margin-bottom:2px}.kc.mx .nt{color:#e8eaed;font-size:11px}.kc>em{display:block;font-style:normal;font-weight:700;color:#e8eaed;font-size:11px;margin:1px 0 2px;line-height:1.2}
+.kc .nt{color:#9aa0a6;font-size:10px;margin:1px 0 0}.kc .red{color:#ff3b30;font-weight:700}strong.hot{color:#ff5a4f;font-weight:700}.kc.mx{border-color:#fff;border-left-color:#fff;width:200px}.kc.mx.from{width:160px}.kc.mx>b{color:#fff}.kc.mx q{display:block;font:italic 14px/1.25 Georgia,serif;color:#fff;margin:3px 0 0}.kc.mx cite{display:block;font-style:normal;font-size:10.5px;color:#9aa0a6;margin-bottom:2px}.kc.mx .nt{color:#e8eaed;font-size:11px}.kc>em{display:block;font-style:normal;font-weight:700;color:#e8eaed;font-size:11px;margin:1px 0 2px;line-height:1.2}
 @media (max-width:620px){.kc{width:auto;padding:1px 4px;font-size:10px;line-height:1.1}.kc>b{font-size:10px}.kc>s,.kc .ab .bar{display:none}.kc>em{font-size:9px;max-width:120px}.kc .nt{font-size:9px;max-width:120px}.kc .ab .row{margin:0;gap:3px}.kc .ab .yr{width:auto}.kc .ab .v{width:auto}}
 .ab h4{margin:10px 0 4px;font-size:12px;font-weight:600;color:#e8eaed}
 .ab.kids{border:1px solid var(--line);border-left:3px solid #ffb020;border-radius:4px;padding:6px 10px}
@@ -2098,12 +2098,14 @@ function guardScroll(){   // each new card: take focus back from any old frame, 
   if(!document.hasFocus() || (document.activeElement && document.activeElement.tagName === 'IFRAME')){ $('tabNow').setAttribute('tabindex', '-1'); $('tabNow').focus({preventScroll:true}); }
 }
 // A step's text. Text with ' || ' in it is a one-line lead, then the children chart, then the rest.
-function body(e){ return e.text.replace(' || ', ' '); }
+function body(e){ return e.text.replace(' || ', ' ').replace(/\*\*/g, ''); }
+// Step text: **…** marks words to stress, shown bold and red in the panel (Wil, Dec 23, 2026).
+function rich(s){ return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong class="hot">$1</strong>'); }
 function storyText(e, pics){
   var p = e.text.split(' || ');
   pics = pics || '';
-  if(p.length > 1){ return '<p class="lead1">' + esc(p[0]) + '</p>' + ageChart(e) + '<p>' + esc(p[1]) + '</p>' + pics + giftCards(e); }
-  return '<p>' + esc(e.text) + '</p>' + pics + giftCards(e) + ageChart(e);
+  if(p.length > 1){ return '<p class="lead1">' + rich(p[0]) + '</p>' + ageChart(e) + '<p>' + rich(p[1]) + '</p>' + pics + giftCards(e); }
+  return '<p>' + rich(e.text) + '</p>' + pics + giftCards(e) + ageChart(e);
 }
 // The end of the story: back to the video it opened with, and what the record showed.
 function backToVideo(){
