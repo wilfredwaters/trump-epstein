@@ -4,7 +4,7 @@ Donald Trump's eight logged flights with Jeffrey Epstein (April 1993 – January
 judged (Look of the Year, 1991–92) and the 56 Miss Universe, Miss USA and Miss Teen USA pageants he owned (October
 1996 – September 2015); his remarks on tape about women, girls and his daughter; the women who accuse him, with his
 denials; the one jury finding (E. Jean Carroll); and what happened to Epstein's circle (Maxwell, Brunel, Casablancas).
-On a 3D globe and a timeline, 59 steps, every one with its sources and, where found, a news video. Play the story and
+On a 3D globe and a timeline, 58 steps, every one with its sources and, where found, a news video. Play the story and
 a narrator (synthetic voice) reads each step; pause stops her, and browsing steps by hand is silent. The map's basemap
 button (under the down arrow) switches between free basemaps; Esri World Topographic is the default.
 

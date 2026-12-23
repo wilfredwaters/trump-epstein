@@ -157,7 +157,8 @@ The log lists Trump with Epstein, Maxwell, and his son Eric, then 11.
 1995 or 1996. Bergdorf Goodman, across the street from the Plaza.
 
 The writer E. Jean Carroll says Trump sexually assaulted her in a dressing room. In 2023 a federal jury
-found him liable for sexual abuse, and for defaming her. That verdict stands. Trump denies her account.
+found him liable for sexual abuse, and for defaming her. That verdict is final, and paid. In December 2026 the
+Supreme Court agreed to hear whether the government can stand in for him in her second case. Trump denies her account.
 
 ## bahamas96
 
@@ -471,11 +472,6 @@ it. The White House calls it baseless.
 October 2026. House Judiciary Democrats publish a staff report. Eleven women's accounts. Five say Trump
 raped or sexually assaulted them. It is not a finding of any court. The White House says none of it is
 true.
-
-## scotus
-
-December 16, 2026. The Supreme Court takes up the second Carroll defamation award. The first verdict,
-for sexual abuse, is final, and paid.
 
 ## override
 

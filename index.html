@@ -387,7 +387,9 @@ var STAGE_RATIO = 2.5;
 var GLIDE_S = 2.2, DRAW_S = 2.2;                   // the camera's turn, then the lines draw
 // Her move's step, seconds in while playing (paused: all shown). Same order as the end's END_SEQ (Wil, Dec 23, 2026):
 // Trump's words on arrival, the prison she left, her line drawn, the camp, Epstein's 2011 email, her reply.
-var STEP_EMAILS = {bryan:{tallahassee:1.2, bryan:GLIDE_S + DRAW_S + 0.2, mcc:GLIDE_S + DRAW_S + 2.2, reply:GLIDE_S + DRAW_S + 4.8, hold:10}};
+// Her step plays the end's sequence, once the camera is there (Wil, Dec 23, 2026): Trump's words, the prison she
+// left, her line drawn, the camp, Epstein's email, her reply. Seconds into the step; same cards and spots as the end.
+var STEP_EMAILS = {bryan:{whitehouse:GLIDE_S + 0.8, tallahassee:GLIDE_S + 3, line:GLIDE_S + 4.6, draw:2.4, bryan:GLIDE_S + 7.2, mcc:GLIDE_S + 10.5, reply:GLIDE_S + 13, after:6}};
 var ROUTE_DRAW_S = 4;                              // a voyage draws slower: it is a journey
 var ARC_RISE = 0.16, STEPS = 64, LANE = 0.08;      // arc height and side-by-side spacing, both shares of a leg's length
 var ROUTE_H = 120, ROUTE_PTS = 220;                // sea and rail routes: flat, just above the ground; points along each
@@ -624,7 +626,7 @@ E.forEach(function(e){
   if(e.legs){ d = Math.max(d, GLIDE_S + e.flyS + HOLD_MIN_S); }
   d = Math.max(d, GLIDE_S + HOLD_MIN_S);
   if(e.quote2){ d += 7; }
-  if(STEP_EMAILS[e.id]){ d += STEP_EMAILS[e.id].hold; }   // the 2011 emails fade in on her move too: time to read them
+  if(STEP_EMAILS[e.id]){ d = Math.max(d, STEP_EMAILS[e.id].reply + STEP_EMAILS[e.id].after); }   // her sequence, then time to read it
   if(SPIN[e.id]){ e.spinAt = GLIDE_S + DRAW_S; d = Math.max(d, e.spinAt + GLIDE_S + spinS(e)); }   // lines drawn, then one turn
   // Narration (Wil, Dec 23, 2026): a step lasts at least its spoken clips, so the voice never runs into the next.
   e.narr = narrClips(e);
@@ -717,7 +719,7 @@ var SITE = P[HOME], siteAt = C.Cartesian3.fromDegrees(SITE.lon, SITE.lat);
 var VIEWS = {end:{lon:-90, lat:34, km:4300, pitch:-90}, endPhone:{lon:-97, lat:32, km:6000, pitch:-90}};
 function phoneView(v){ return v === VIEWS.end && NARROW.matches ? VIEWS.endPhone : v; }
 // Steps that need their own view.
-var STEP_VIEW = {bryan:{lon:-80, lat:33, km:3800, pitch:-90},   // room off New York for Epstein's 2011 email (Wil, Dec 23, 2026)
+var STEP_VIEW = {bryan:{lon:-90, lat:34, km:4300, pitch:-90},   // = VIEWS.end: her step's cards sit where they do at the end   // room off New York for Epstein's 2011 email (Wil, Dec 23, 2026)
   jet:{lon:-110.4, lat:43.2, km:1500, pitch:-90}, fly93a:{lon:-77, lat:33.5, km:3000, pitch:-90}, fly93b:{lon:-77, lat:33.5, km:3000, pitch:-90}, fly94:{lon:-77.5, lat:34, km:3000, pitch:-90},
   fly95:{lon:-77, lat:33.5, km:3000, pitch:-90}, fly97:{lon:-77, lat:33.5, km:3000, pitch:-90}, sold:{lon:-95, lat:30, km:12500, pitch:-90}, buys:{lon:-92, lat:30, km:7500, pitch:-90}};
 var follow = true;
@@ -1576,7 +1578,7 @@ function summary(small){
 // The step's quote, on the map: under the step's place, where the eye already is (Wil, Dec 23, 2026), joined by a
 // short leader; bottom left only when the step draws lines or flights, or the place is off screen. On phones it is in the card.
 var QUOTE_AT = {bryan:'whitehouse'};
-var QUOTE_CARDS = {};   // steps whose quotes are cards by their places instead of the quote box   // quotes said at a place on the map: shown from it
+var QUOTE_CARDS = {bryan:1};   // steps whose quotes are cards by their places instead of the quote box   // quotes said at a place on the map: shown from it
 // Desktop: the headline and the quote hug the step's place while the camera flies in, then part vertically, opening
 // a square of map round the place as high as the cards are wide, so its name and surroundings show (Wil, Dec 23, 2026).
 var OPEN_AFTER_S = 2.4, OPEN_S = 0.7, openFrom = -1e9;
@@ -1806,11 +1808,11 @@ function placeKidCards(boxes){
   // The end replays her step (Wil, Dec 23, 2026): Trump's words, then the prison she left, her line drawn to the
   // camp, then the camp. Seconds from the end screen's start; each card holds its place while hidden, so nothing moves.
   var hid = $('intro') && $('intro').style.display === 'flex';   // the splash is up: wait for it to close
-  if(fin && endSeq == null && !hid){ endSeq = performance.now(); }
+  if(fin && endSeq == null && !hid && endGo()){ endSeq = performance.now(); }   // played to the end: when Kimmel starts
   if(!fin){ endSeq = null; }
   var es = !fin ? 99 : endSeq == null ? 0 : (performance.now() - endSeq) / 1000;
   var mx = flows.filter(function(fl){ return fl.ev.id === 'bryan'; })[0];
-  if(mx){ mx.full = !!fin; }
+  if(mx){ mx.full = !!fin || onStep === 'bryan'; }   // her line's room kept from the first frame, so the cards never move
   if(mx && fin){ mx.done = Math.max(0, Math.min(1, (es - END_SEQ.line) / END_SEQ.draw)); }
   KID_CARDS.forEach(function(c){
     if(!c.loose){ return; }
@@ -1819,7 +1821,7 @@ function placeKidCards(boxes){
     var on = fin || (c.step && onStep === c.step);
     var who = c.k;
     var se = !fin && onStep && STEP_EMAILS[onStep];
-    if(c.endOnly && !fin){ on = !!(se && c.k === 'mcc'); }
+    if(c.endOnly && !fin){ on = !!se; }   // Trump's words and Epstein's email: on her step too
     if(c.k === 'bryan'){   // her reply heads the camp's card, at the end and on her step: its room kept, shown in turn
       var withQ = fin || se ? '1' : '';
       if(c.el.dataset.q !== withQ){
@@ -1836,7 +1838,7 @@ function placeKidCards(boxes){
     var bw = c.el.offsetWidth, bh = c.el.offsetHeight, H = over.clientHeight, spot = null, grid = [];
     for(var gy = H - CREDIT_PX - 8 - bh; gy >= EDGE_PX; gy -= 12){ for(var gx = mb[0] + EDGE_PX; gx + bw <= mb[1] - EDGE_PX; gx += 12){ grid.push([gx, gy]); } }
     // Nearest first: at the end to the card's own spot near its place (pref), on her step to the prison.
-    var pw = fin && c.pref && screenOf(c.pref[0], c.pref[1]) || w;
+    var pw = (fin || se) && c.pref && screenOf(c.pref[0], c.pref[1]) || w;
     grid.sort(function(a, b){ return Math.hypot(a[0] + bw / 2 - pw.x, a[1] + bh / 2 - pw.y) - Math.hypot(b[0] + bw / 2 - pw.x, b[1] + bh / 2 - pw.y); });
     for(var gi = 0; gi < grid.length && !spot; gi++){
       var xx = grid[gi][0], yy = grid[gi][1];
@@ -2278,7 +2280,7 @@ function media(m, auto){
     return '<div class="doc"><iframe inert src="' + esc(m.page) + '" title="' + esc(m.label) + '" loading="lazy" referrerpolicy="no-referrer"></iframe><button type="button" class="docgo">' + L('Click to read and scroll the article') + '</button></div><div class="mlab">' + esc(m.label) + '</div>';
   }
   if(m.video || m.vimeo){
-    var src = m.video ? YT_EMBED + m.video + '?rel=0' + (m.start ? '&start=' + m.start : '') + (auto ? '&autoplay=1&playsinline=1' : '') : VIMEO_EMBED + m.vimeo + '?dnt=1';
+    var src = m.video ? YT_EMBED + m.video + '?rel=0' + (m.start ? '&start=' + m.start : '') + (auto ? '&autoplay=1&playsinline=1&enablejsapi=1' : '') : VIMEO_EMBED + m.vimeo + '?dnt=1';
     return '<div class="vid"><iframe ' + (auto ? 'data-' : '') + 'src="' + src + '" title="' + esc(m.label) + '" loading="' + (auto ? 'eager' : 'lazy') + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="mlab">' + esc(m.label) + '</div>';
   }
   return '<a class="pic" href="' + esc(m.link) + '" data-big="' + esc(m.link) + '"><img src="' + esc(m.image) + '" alt="' + esc(m.label) + '" loading="lazy"></a><div class="mlab">' + esc(m.label) + '</div>';
@@ -2297,9 +2299,18 @@ function nearFlight(e){
   return '<p class="lbl near">' + (exact ? '' : '≈ ') + L(n < 0 ? '{n} days before his logged flight of {d}' : n > 0 ? '{n} days after his logged flight of {d}' : 'The day of his logged flight of {d}', {n:num(Math.abs(n)), d:shortDay(best[0])}) + (exact ? '' : L(' (the date is given only as {s})', {s:e.shown})) + '</p>';
 }
 var cardKey = '', quiet = true;                    // quiet: the page has opened on the last step, or the tour has ended there; nobody asked for the video
+// Kimmel's player: the end's cards and Maxwell's line start when he does (Wil, Dec 23, 2026). The player reports
+// its state once told we listen; if it never says, the end starts 5 seconds after the video was asked for.
+var kim = null;
+window.addEventListener('message', function(ev){
+  if(!kim || !/youtube/.test(ev.origin)){ return; }
+  try{ var d = typeof ev.data === 'string' ? JSON.parse(ev.data) : ev.data; if(d && d.info && d.info.playerState === 1){ kim.on = true; } }catch(x){}
+});
+var endAt = 0;
+function endGo(){ var t = performance.now(); return !arrived || kim && (kim.on || t - kim.from > 5000) || !kim && t - endAt > 6000; }   // no video asked for (off screen): 6 s
 var clipWatch = new IntersectionObserver(function(hits){
   // The closing video waits for the narration to end, then starts (Wil, Dec 23, 2026).
-  hits.forEach(function(h){ if(h.isIntersecting){ clipWatch.disconnect(); var go = function(){ h.target.src = h.target.dataset.src; }; if(narrBusy() || playing && E[cur].narr.length && narrAt(cur, Math.max(stepU, NARR_LEAD_S))){ narr.ends.push(go); } else { go(); } } });
+  hits.forEach(function(h){ if(h.isIntersecting){ clipWatch.disconnect(); var go = function(){ kim = {from:performance.now(), on:false}; h.target.addEventListener('load', function(){ try{ h.target.contentWindow.postMessage(JSON.stringify({event:'listening', id:1, channel:'widget'}), '*'); }catch(x){} }); h.target.src = h.target.dataset.src; }; if(narrBusy() || playing && E[cur].narr.length && narrAt(cur, Math.max(stepU, NARR_LEAD_S))){ narr.ends.push(go); } else { go(); } } });
 }, {threshold:0.5});
 // Pictures open full size over the page, not in a new tab.
 document.addEventListener('click', function(ev){
@@ -2972,6 +2983,8 @@ scene.preRender.addEventListener(function(){
   } else {
     e.flows.forEach(function(fl){ fl.done = fl.late ? k2 : fl.cut < 1 ? (u < GLIDE_S + DRAW_S ? k * fl.cut : fl.cut + (1 - fl.cut) * k2) : k; });
   }
+  var sq = STEP_EMAILS[e.id];
+  if(sq){ e.flows.forEach(function(fl){ fl.done = Math.max(0, Math.min(1, (u - sq.line) / sq.draw)); }); }   // her line draws in its turn
   // Long part drawn: close in on the short last legs, or on ends bunched together.
   if(e.finish && u >= back && !e.pulled){
     e.pulled = true;
@@ -2982,7 +2995,7 @@ scene.preRender.addEventListener(function(){
   if(e.split && follow && u >= back && !e.pulled){ e.pulled = true; glideTo(viewOf(e)); }
   if(e.spinAt != null && u >= e.spinAt && !spin && !e.spun && follow){ e.spun = true; startSpin(e); }
   // The end: every line, the globe around Beirut, the summary.
-  if(s >= total){ setPlaying(false); setDone(E.length, false); ended = arrived = true; clearLogs(); if(follow){ glideTo(VIEWS.end); } showTab('tabNow'); refresh(); var v = document.querySelector('#card .vid'); if(v){ v.scrollIntoView({block:'nearest'}); } }
+  if(s >= total){ setPlaying(false); setDone(E.length, false); ended = arrived = true; endAt = performance.now(); clearLogs(); if(follow){ glideTo(VIEWS.end); } showTab('tabNow'); refresh(); var v = document.querySelector('#card .vid'); if(v){ v.scrollIntoView({block:'nearest'}); } }
 });
 
 // --- Held buttons and keys: one steady loop per frame ------------------------------------

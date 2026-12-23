@@ -56,8 +56,8 @@
   "sec": 10.38
  },
  "carroll": {
-  "hash": "9717a78c087a",
-  "sec": 20.53
+  "hash": "36b368a03922",
+  "sec": 28.28
  },
  "bahamas96": {
   "hash": "1998c283af74",
@@ -230,10 +230,6 @@
  "judiciary": {
   "hash": "b4c4a3bfb593",
   "sec": 15.1
- },
- "scotus": {
-  "hash": "32dd9e6e601e",
-  "sec": 11.03
  },
  "override": {
   "hash": "ccd71e0726b8",
