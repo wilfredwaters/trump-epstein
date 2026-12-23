@@ -148,10 +148,15 @@ story. Trump says he only rented them a facility.
 [STEP 11 | keul | November 1993]
 
 This one happens during the 1993 American Dream pageant, she says.
-Beatrice Keul was 24, a former Miss Switzerland contestant, at this pageant. She says Trump promised
-to help her get into university and get a visa, then raped her in a suite at the Plaza. That's her
-account in the House Democrats' 2026 report. The White House says: "None of these allegations are
-true." No court has heard it.
+Beatrice Keul was 23, a Swiss banker, part-time model and former Miss Switzerland contestant. She
+says an aide sent her to a private meeting with Trump in a suite at the Plaza. There, she told the
+site PunchUp in 2026, Trump jumped on her and groped her while she screamed and nobody came. Then he
+told her to keep quiet, or bad things could happen. She was far from home and afraid, so she
+promised. He was so calm, she says, she knew it was not his first try. That same day Epstein had
+called himself Trump's best friend and told her she was to be his prey. In her words, to a Swiss
+paper: "First, the sexual assault by Donald Trump, and then Jeffrey Epstein wouldn't let go of me –
+it was like a horror show." The House Democrats' 2026 report records her account as rape. Trump
+denies it; the White House says he has been totally exonerated. No court has heard it.
 
 ## Step 12 — May 1994 — With Marla and Tiffany
 
