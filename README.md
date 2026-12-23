@@ -1,4 +1,4 @@
-# Trump, Epstein and the Pageants
+# Trump, Epstein and the Teen Pageants
 
 Donald Trump's eight logged flights with Jeffrey Epstein (April 1993 – January 1997), set against the model contest he
 judged (Look of the Year, 1991–92) and the 56 Miss Universe, Miss USA and Miss Teen USA pageants he owned (October

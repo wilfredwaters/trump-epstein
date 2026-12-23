@@ -1,4 +1,4 @@
-# Trump, Epstein and the Pageants — narration script
+# Trump, Epstein and the Teen Pageants — narration script
 
 ## For NotebookLM (paste into "Customize" before generating the Audio Overview)
 
@@ -7,37 +7,45 @@ everyday words. Explain any legal word the first time it comes up. Keep it gripp
 add any fact, guess or opinion that is not in this script. Always say who says something: "she
 says", "he denies it", "the log shows". Never present an accusation as proven. At the start of
 each step, say its date out loud, exactly as written after the step number (for example "April
-1993"), so the audio can be matched to the map. Do not skip, merge or reorder steps. Content
+1993"), so the audio can be matched to the map. Do not skip, merge or reorder steps. The story is
+built around 10 chapters: the contests with girls in them, or open to girls under 18, that Trump
+judged, hosted or owned. When a step is a chapter, say "Chapter" and its number, as written, after
+the date. Between chapters, keep tying each step back to the pageants, as the script does. Content
 warning at the start: sexual abuse, including of children.
 
 ---
 
 ## Before we start
 
-This is a story about two men, a lot of young women, and what's on the record.
+The app opens with a video. A man named Steve Siebold looks into his phone and says the media is
+missing the smoking gun on Donald Trump and Jeffrey Epstein. The smoking gun, he says, is Miss USA
+and Miss Teen USA, the pageants Trump owned. He says he was a judge there. He gives no details, and
+nothing found for this map confirms he was a judge.
 
-Donald Trump and Jeffrey Epstein were friends for about fifteen years. In those same years,
-Trump judged model contests and then bought the biggest beauty pageants in America, including one
-for teenage girls. Epstein, we now know, was abusing girls the whole time. He was convicted of a
-sex crime with a minor in 2008, and he died in jail in 2019, waiting for trial on sex-trafficking
-charges.
+So let's check. Not his claim: the record.
 
-So here's the question this map asks: where were they, when, and with whom? We'll go step by step,
-from 1991 to today. We'll hear what Trump said, in his own words, on tape. We'll hear from women
-who accuse him. We'll hear what courts decided, and what they didn't.
+From 1991 to 2015, Trump judged, hosted or owned beauty pageants and model contests. Some of them had
+girls in them. Fourteen-year-olds. Fifteen-year-olds. We found 10 of those contests on the record, and
+they are the chapters of this story.
+
+Around them, we'll put everything else. The eight flights a pilot's log lists Trump on with Epstein,
+who abused girls the whole time and was convicted of a sex crime with a minor in 2008. What Trump said
+on tape, about women, girls and his own daughter. The women who accuse him. What courts decided.
 
 One rule for the whole ride. An accusation is not proof. Trump denies every accusation you'll hear,
 and he has never been charged with any crime connected to Epstein. One jury did find him liable for
-sexual abuse; we'll get to that. Everything else: you'll hear who said it, and you can decide.
+sexual abuse; we'll get to that. For most of these contests, there is no record that Trump did
+anything to a contestant. What there is, you'll hear, with who said it.
 
-Ready? Let's go.
+Ready? Chapter one.
 
 ---
 
-## Step 1 — September 1991 — Look of the Year, 1991
+## Step 1 — Chapter 1 — September 1991 — Look of the Year, 1991
 
 [STEP 1 | lookyear | September 1991]
 
+Chapter 1 of 10.
 We start at the Plaza Hotel in New York. Trump owns it. He's sponsoring a contest called Look of the
 Year, run by his friend John Casablancas, head of Elite, the famous model agency. Trump is one of the
 ten judges. The TV host calls him "our host here at the Plaza since he owns the place." There are 58
@@ -46,10 +54,11 @@ around him used the contest to chase teenage models. It made no such claim again
 strongly denies behaving badly with any contestant. Remember the name Casablancas. A lawsuit says
 that in 1990 he sent a 15-year-old to a "casting" where Epstein assaulted her.
 
-## Step 2 — September 1992 — Look of the Year, 1992
+## Step 2 — Chapter 2 — September 1992 — Look of the Year, 1992
 
 [STEP 2 | lookyear92 | September 1992]
 
+Chapter 2 of 10.
 One year later, Trump hosts it again. On TV, the girls introduce themselves. Fourteen of the sixteen
 who say their age are under 18. Before the final, there's a party on a yacht. A girl who was 14 or 15
 says the contestants were pushed to walk downstairs one by one and dance for Trump, Casablancas and
@@ -79,6 +88,7 @@ camera and says: "I am going to be dating her in 10 years. Can you believe it?"
 
 [STEP 5 | onlytwo | January 1993]
 
+Back to the American Dream contests: Houraney ran them.
 Back to Mar-a-Lago. A businessman named George Houraney runs calendar-girl contests. He says Trump
 asked him to put one on at Mar-a-Lago. Houraney says 28 contestants were due at the first VIP party. He says he
 asked Trump who else was coming. The answer, he says: just Trump and Epstein. Houraney told The New
@@ -90,6 +100,7 @@ were, nobody has reported. But it's the only party on record where the guest lis
 
 [STEP 6 | calendar | January 1993]
 
+Still the American Dream contests: Harth ran them with Houraney.
 Same event. Jill Harth is Houraney's business partner. She says that at Mar-a-Lago, Trump pushed
 her against a wall in his daughter Ivanka's bedroom and groped her. She sued in 1997, then dropped
 the claim when a separate business lawsuit was settled. Trump denies it.
@@ -120,10 +131,11 @@ Two more flights in October. This time the log lists a third name: Ghislaine Max
 partner. In 2021 a jury convicted her of helping Epstein recruit and abuse girls. That's four
 flights now.
 
-## Step 10 — November 1993 — American Dream, 1993
+## Step 10 — Chapter 3 — November 1993 — American Dream, 1993
 
 [STEP 10 | american | November 1993]
 
+Chapter 3 of 10.
 Atlantic City, and the Plaza in New York. Trump hosts a pageant called American Dream. A report by
 House Democrats says it was open to girls and women aged 16 to 22. So 16- and 17-year-olds could
 enter. How many did, nobody has published. Here's the big claim: Houraney told the Reuters news
@@ -135,6 +147,7 @@ story. Trump says he only rented them a facility.
 
 [STEP 11 | keul | November 1993]
 
+This one happens during the 1993 American Dream pageant, she says.
 Beatrice Keul was 24, a former Miss Switzerland contestant, at this pageant. She says Trump promised
 to help her get into university and get a visa, then raped her in a suite at the Plaza. That's her
 account in the House Democrats' 2026 report. The White House says: "None of these allegations are
@@ -160,6 +173,7 @@ court ever heard the evidence. Trump denied it.
 
 [STEP 14 | jane | December 1994]
 
+Keep this girl in mind. She says she'll compete in Miss Teen USA in 1998.
 At Maxwell's trial, a woman called "Jane" testified that Epstein and Maxwell started abusing her at
 14. Under questioning, she agreed Epstein took her to Mar-a-Lago and introduced her to Trump when
 she was 14. She did not accuse Trump of anything. Hold on to her. She comes back.
@@ -183,6 +197,7 @@ lying about her. He was ordered to pay $5 million. That verdict is final. Trump 
 
 [STEP 17 | bahamas96 | 1996]
 
+Still the American Dream contests. For this one, no ages or age rules are published.
 Reuters says Houraney placed Epstein on the judging panel, next to Trump, at an American Dream
 pageant in the Bahamas. But The Boston Globe says the two men's partnership had already fallen apart.
 So whether Trump or Epstein were even there isn't settled. How many contestants were children? No
@@ -192,6 +207,7 @@ one has said.
 
 [STEP 18 | buys | October 1996]
 
+This is the big one for our story. With Miss USA comes Miss Teen USA, for girls 14 to 19.
 Big moment. Trump buys Miss Universe, Miss USA — and Miss Teen USA, for girls 14 to 19. He'll own
 them for 19 years. Watch the map now: every pink dot is one of his 56 pageants, popping up as it
 happens.
@@ -207,14 +223,16 @@ Trump runs his first Miss USA.
 
 [STEP 20 | missusa97 | February 5, 1997]
 
+Miss USA is for adults. His teen pageant is six months away.
 Shreveport, Louisiana. Miss Utah, Temple Taggart, says Trump kissed her on the lips, right after her
 dad introduced them. Trump says: "I never kissed her." All the contestants here are adults: zero
 children.
 
-## Step 21 — August 1997 — Miss Teen USA, South Padre Island
+## Step 21 — Chapter 4 — August 1997 — Miss Teen USA, South Padre Island
 
 [STEP 21 | teen97 | August 20, 1997]
 
+Chapter 4 of 10.
 Now the teen pageant. Every girl here is 14 to 19. Trump's daughter Ivanka, 15, helps host. Four
 contestants later told BuzzFeed News that Trump walked into their dressing room while they were
 changing. Some of them were 15. One, Mariah Billado, said: "I remember putting on my dress really
@@ -222,10 +240,11 @@ quick because I was like, 'Oh my god, there's a man in here.'" She says she told
 "Yeah, he does that." Others said they didn't remember it. Trump's side called such claims without
 merit.
 
-## Step 22 — August 1998 — Miss Teen USA, Shreveport
+## Step 22 — Chapter 5 — August 1998 — Miss Teen USA, Shreveport
 
 [STEP 22 | jane98 | August 17, 1998]
 
+Chapter 5 of 10.
 Remember Jane, abused by Epstein from age 14? She says she competed right here, in Trump's Miss Teen
 USA. She has not accused Trump. But think about where she was standing.
 
@@ -233,6 +252,7 @@ USA. She has not accused Trump. But think about where she was standing.
 
 [STEP 23 | sullivan | February 4, 2000]
 
+These are adults. But remember Miss Teen USA 1997: girls as young as 15 told the same story.
 Branson, Missouri. Bridget Sullivan, Miss New Hampshire, told BuzzFeed: "The time that he walked
 through the dressing rooms was really shocking. We were all naked." These contestants were adults.
 
@@ -249,6 +269,7 @@ Giuffre died in 2025.
 
 [STEP 25 | dixon | March 2, 2001]
 
+Adults again. And again, the same story the teenagers told.
 Gary, Indiana. Tasha Dixon, Miss Arizona, 18, says Trump walked into the dressing room while they were
 half-dressed: "He just came strolling right in." Another contestant said he never did. Trump's campaign
 said the claims had no merit.
@@ -274,6 +295,7 @@ He sued a newspaper over it, and lost. The court did not decide who wrote it.
 
 [STEP 28 | odell04 | April 12, 2004]
 
+These are the two names Siebold says to start with.
 Los Angeles. Two TV hosts, Billy Bush and Nancy O'Dell, present Trump's Miss USA. Keep both names in
 mind. On a tape a year later, Trump tells Bush about O'Dell: "I moved on her, and I failed."
 
@@ -296,6 +318,7 @@ Around this time, the friendship ends. Trump has given other reasons for the spl
 
 [STEP 31 | stern2005 | 2005]
 
+Fact-checkers say he meant Miss USA and Miss Universe, the adult pageants.
 Back on Stern. Trump, in his own words: "I'll go backstage before a show and everyone's getting dressed
 and ready and everything else... And so I sort of get away with things like that." He says that as the
 owner, he's "inspecting it." Fact-checkers say he was talking about the adult pageants.
@@ -322,24 +345,27 @@ just meat." Another contestant says they were told he'd come to say hello. The W
 On TV, with Ivanka, 24, sitting right next to him, Trump says: "If Ivanka weren't my daughter, perhaps
 I'd be dating her." His side later said he was joking.
 
-## Step 35 — August 2007 — Miss Teen USA, Pasadena
+## Step 35 — Chapter 6 — August 2007 — Miss Teen USA, Pasadena
 
 [STEP 35 | teen07 | August 24, 2007]
 
+Chapter 6 of 10.
 Trump's teen pageant is live on NBC. The show opens by calling the girls "the hottest teens" in the
 nation. Of 51 contestants, 33 are under 18. Two are 15. There is no record that Trump was there.
 
-## Step 36 — July 2009 — Miss Teen USA, the Bahamas
+## Step 36 — Chapter 7 — July 2009 — Miss Teen USA, the Bahamas
 
 [STEP 36 | teen09 | July 31, 2009]
 
+Chapter 7 of 10.
 The show opens: "a joint venture between NBC Universal and Donald J. Trump." One judge scouts for
 Trump Model Management. Of 51 girls, 18 are under 18. No record puts Trump there.
 
-## Step 37 — July 2011 — Miss Teen USA, the Bahamas
+## Step 37 — Chapter 8 — July 2011 — Miss Teen USA, the Bahamas
 
 [STEP 37 | teen11 | July 16, 2011]
 
+Chapter 8 of 10.
 Again, "a joint venture between NBC Universal and Donald J. Trump." Of 51 girls, 28 are under 18.
 The outgoing winner thanks "Mr. Trump." No record puts him there.
 
@@ -350,16 +376,18 @@ The outgoing winner thanks "Mr. Trump." No record puts him there.
 Wendy Williams asks Ivanka what she and her dad have most in common. She says real estate or golf.
 Trump says: "Well, I was going to say sex, but I can't relate that to her." Williams called it creepy.
 
-## Step 39 — August 2014 — Miss Teen USA, the Bahamas
+## Step 39 — Chapter 9 — August 2014 — Miss Teen USA, the Bahamas
 
 [STEP 39 | teen14 | August 2, 2014]
 
+Chapter 9 of 10.
 Of 51 girls, 31 are under 18. The winner is 17. A child wins Trump's pageant. No record puts him there.
 
-## Step 40 — August 2015 — Miss Teen USA, the Bahamas
+## Step 40 — Chapter 10 — August 2015 — Miss Teen USA, the Bahamas
 
 [STEP 40 | teen15 | August 22, 2015]
 
+Chapter 10 of 10.
 NBC has cut ties. Trump owns the pageant alone. Of 51 girls, 18 are under 18. The winner is 15, the
 youngest ever. Three weeks later, he sells.
 
@@ -367,6 +395,7 @@ youngest ever. Three weeks later, he sells.
 
 [STEP 41 | sold | September 14, 2015]
 
+That's the end of the pageant years: 19 Miss Teen USA pageants under Trump.
 Trump is running for president. NBC drops the pageants. He sells them. Now let's count. In 19 years
 he owned 56 pageants. In the five Miss Teen USA years where ages were published, between a third and
 two thirds of the girls were under 18. In one year, 33 out of 51. Across all three of his pageants in
@@ -467,6 +496,7 @@ The same number as the pilot's log. The email accuses no one of a crime.
 
 [STEP 54 | siebold | December 2025]
 
+Remember the man at the very start? This is that video.
 An author named Steve Siebold posts a video. He says he judged Trump's pageants, and that the "smoking
 gun" is Miss USA and Miss Teen USA. He gives no details. Nothing found here confirms he was a judge.
 
@@ -504,10 +534,14 @@ and 98 to 1 in the Senate. Almost everyone, from both parties, voted against him
 
 ## The end
 
-That's the record. Thirty-five years. Eight flights. Fifty-six pageants. Thousands of contestants,
-some of them children. And Trump's own words, on tape.
+That's the record. Ten contests with girls in them, or open to them, that Trump judged, hosted or
+owned. Five years of Miss Teen USA where ages are published: in each, a third to two thirds of the
+contestants were children. Eight flights with Epstein, in the same years Trump judged a teenage model
+contest and bought his teen pageant. And Trump's own words, on tape.
 
-What you just heard is what's on the record — who said it, and when. Trump denies every accusation. One
-jury found him liable for sexual abuse. The rest, no court has decided.
+Siebold called the pageants the smoking gun. What the record shows is where the children were, and
+who was there. It does not show a crime by Trump at any of these contests; no court has found one.
+Trump denies every accusation. One jury found him liable for sexual abuse, of an adult. The rest, no
+court has decided.
 
 Now you know where to look. Open the map, press play, and check every source yourself.

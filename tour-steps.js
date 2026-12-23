@@ -1,4 +1,4 @@
-// The tour of "Trump, Epstein and the Pageants": one step per control, in the order a reader meets them.
+// The tour of "Trump, Epstein and the Teen Pageants": one step per control, in the order a reader meets them.
 // Engine: tour.js (shared with the other apps). Each step sets its own scene through window.APP,
 // so Back and Next work in any order.
 (function(){
