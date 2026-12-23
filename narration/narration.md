@@ -478,5 +478,15 @@ true.
 December 17, 2026. Trump vetoes a second Epstein files law. Congress overrides him, 415 to 5 in the
 House, 98 to 1 in the Senate.
 
-So that is the record. Twenty-two contests with children in them. Eight logged flights. The women's
-accounts, and his denials. One jury's verdict. You can explore every step on the map, with its sources.
+So back to where we began: Steve Siebold's video, the reason for this map. He said the smoking gun is
+Miss USA and Miss Teen USA. Here is what the record shows.
+
+Trump judged, hosted or owned 22 contests with children in them, or open to them. Where ages are listed,
+56 percent of the contestants were children: about 27 in each contest.
+
+The record places him at four of them. Two Look of the Year finals, American Dream in 1993, and Miss Teen
+USA in 1997, where contestants say he walked into their dressing room. He denies it. Only that last one is
+a pageant Siebold named. No court has found a crime by Trump at any of them.
+
+Around them: eight logged flights, the women's accounts, one jury's verdict. You can explore every step on
+the map, with its sources.
