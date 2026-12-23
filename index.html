@@ -1435,7 +1435,17 @@ function drawLeaders(lines){
   var cx = leadCv.getContext('2d');
   cx.setTransform(dpr, 0, 0, dpr, 0, 0);
   cx.clearRect(0, 0, W, H);
-  lines.forEach(function(l){
+  // A leader's end on a place stops at the dot's edge: the dot covers it, not the other way (Wil, Dec 23, 2026).
+  function edge(x, y, ox, oy){
+    var d = null;
+    // The dot the end lies on (its anchor may sit a few pixels off the drawn dot's center): the biggest there.
+    dotBoxes.forEach(function(b){ var r = (b[2] - b[0]) / 2; if(Math.hypot(b[4] - x, b[5] - y) < r + 2 && (!d || r > (d[2] - d[0]) / 2)){ d = b; } });
+    if(!d){ return [x, y]; }
+    var r = (d[2] - d[0]) / 2 - DOT_PAD, dx = ox - d[4], dy = oy - d[5], n = Math.hypot(dx, dy) || 1;
+    return n <= r ? [x, y] : [d[4] + dx / n * r, d[5] + dy / n * r];
+  }
+  lines.forEach(function(l0){
+    var a = edge(l0[0], l0[1], l0[2], l0[3]), b = edge(l0[2], l0[3], l0[0], l0[1]), l = [a[0], a[1], b[0], b[1]];
     cx.beginPath(); cx.moveTo(l[0], l[1]); cx.lineTo(l[2], l[3]);
     cx.strokeStyle = '#000'; cx.lineWidth = 5; cx.stroke();
     cx.strokeStyle = '#fff'; cx.lineWidth = 2.5; cx.stroke();
