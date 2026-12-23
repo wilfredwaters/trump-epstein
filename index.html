@@ -185,7 +185,7 @@ a{color:#8fc1ff}
 .kc{position:absolute;left:0;top:0;pointer-events:none;width:184px;box-sizing:border-box;background:rgba(10,12,15,.9);border:1px solid #ffb020;border-left:4px solid #ffb020;border-radius:4px;padding:4px 7px;color:#e8eaed;font:12px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif}
 .kc>b{display:block;color:#ffb020;font-size:13px}.kc>s{display:block;text-decoration:none;color:#9aa0a6;font-size:11px;margin-bottom:2px}
 .kc .ab{margin:0}.kc .ab .row{margin:2px 0;gap:4px}.kc .ab .yr{width:30px;color:#e8eaed}.kc .ab .v{width:68px}.kc .ab .bar{min-width:30px;height:10px}
-.kc .nt{color:#9aa0a6;font-size:10px;margin:1px 0 0}.kc>em{display:block;font-style:normal;font-weight:700;color:#e8eaed;font-size:11px;margin:1px 0 2px;line-height:1.2}
+.kc .nt{color:#9aa0a6;font-size:10px;margin:1px 0 0}.kc.mx{border-color:#fff;border-left-color:#fff;width:200px}.kc.mx>b{color:#fff}.kc.mx q{display:block;font:italic 14px/1.25 Georgia,serif;color:#fff;margin:3px 0 0}.kc.mx cite{display:block;font-style:normal;font-size:10.5px;color:#9aa0a6;margin-bottom:2px}.kc.mx .nt{color:#e8eaed;font-size:11px}.kc>em{display:block;font-style:normal;font-weight:700;color:#e8eaed;font-size:11px;margin:1px 0 2px;line-height:1.2}
 @media (max-width:620px){.kc{width:auto;padding:1px 4px;font-size:10px;line-height:1.1}.kc>b{font-size:10px}.kc>s,.kc .ab .bar{display:none}.kc>em{font-size:9px;max-width:120px}.kc .nt{font-size:9px;max-width:120px}.kc .ab .row{margin:0;gap:3px}.kc .ab .yr{width:auto}.kc .ab .v{width:auto}}
 .ab h4{margin:10px 0 4px;font-size:12px;font-weight:600;color:#e8eaed}
 .ab.kids{border:1px solid var(--line);border-left:3px solid #ffb020;border-radius:4px;padding:6px 10px}
@@ -1351,11 +1351,11 @@ function clearOf(b, lead, boxes, anchor){
 function maxLead(){ return NARROW.matches ? 70 : 260; }
 // The end's cards may sit over flight lines (they are opaque, on top), never over another box, a dot or a leader.
 function fitsCard(b, x, y){ return b[1] >= EDGE_PX - LAB_PAD && b[3] <= over.clientHeight - EDGE_PX + LAB_PAD; }
-function cardClear(b, lead, boxes){
+function cardClear(b, lead, boxes, loose){
   if(overlaps(b, boxes)){ return false; }
   // Dots in the place's own cluster (New York's airports and homes) may touch the leader's start.
   function near(d){ return Math.hypot(d[4] - lead[0], d[5] - lead[1]) < 18; }
-  if(dotBoxes.some(function(d){ return Math.hypot(d[4] - lead[0], d[5] - lead[1]) >= 6 && b[0] < d[2] && b[2] > d[0] && b[1] < d[3] && b[3] > d[1] || !near(d) && segHitsBox(lead, d); })){ return false; }
+  if(!loose && dotBoxes.some(function(d){ return Math.hypot(d[4] - lead[0], d[5] - lead[1]) >= 6 && b[0] < d[2] && b[2] > d[0] && b[1] < d[3] && b[3] > d[1] || !near(d) && segHitsBox(lead, d); })){ return false; }
   if(leaders.some(function(l){ return segHitsBox(l, b) || leadsClash(l, lead); })){ return false; }
   return !boxes.some(function(o){ return segHitsBox(lead, [o[0] + 1, o[1] + 1, o[2] - 1, o[3] - 1]); });
 }
@@ -1408,9 +1408,10 @@ over.appendChild(head);
 // At the end the box holds the story's summary, in bold, over Beirut.
 var ended = true, arrived = false;   // arrived: the story has just played to its end
 function summary(){
-  return '<small>' + L('Back to Siebold: "the smoking gun is Miss USA and Miss Teen USA"') + '</small>' + L('10 contests with girls that Trump judged, hosted or owned. 128 of 847 contestants under 18 in the five years ages are published. Trump on site at 4 of the 10. No court has found a crime by him at any.') + '<small class="ft">' + L('Cards: the share of each contest\'s contestants who were children, under 18, where ages are on record.') + '</small>';
+  return '<small>' + L('Back to Siebold: "the smoking gun is Miss USA and Miss Teen USA"') + '</small>' + L('10 contests with girls that Trump judged, hosted or owned. 128 of 847 contestants under 18 in the five years ages are published. Trump on site at 4 of the 10. No court has found a crime by him at any.');
 }
 // The step's quote, on the map: bottom left, clear of the panels. On phones it is in the card.
+var QUOTE_AT = {bryan:'whitehouse'};   // quotes said at a place on the map: shown from it
 var quoteBox = document.createElement('div');
 quoteBox.id = 'quote';
 $('map').appendChild(quoteBox);
@@ -1423,6 +1424,18 @@ function placeQuote(boxes){
   }
   var mb = mapBounds();
   quoteBox.style.display = 'block';
+  // A quote said somewhere on the map (Trump at the White House) hangs from that place, joined by a leader.
+  var qk = QUOTE_AT[e.id], qp = qk && P[qk], qa = qp && C.Cartesian3.fromDegrees(qp.lon, qp.lat), qw = qa && seen(qa) && C.SceneTransforms.worldToWindowCoordinates(scene, qa);
+  if(qw){
+    quoteBox.style.maxWidth = '300px'; quoteBox.style.bottom = 'auto';
+    var qb = quoteBox.getBoundingClientRect(), qx = Math.max(mb[0] + 8, Math.min(mb[1] - qb.width - 8, qw.x - qb.width / 2)), qy = qw.y + 34;
+    if(qy + qb.height > over.clientHeight - 30){ qy = Math.max(8, qw.y - 34 - qb.height); }
+    quoteBox.style.left = Math.round(qx) + 'px'; quoteBox.style.top = Math.round(qy) + 'px';
+    leaders.push([qw.x, qw.y, Math.max(qx + 10, Math.min(qx + qb.width - 10, qw.x)), qy > qw.y ? qy : qy + qb.height]);
+    boxes.push([qx, qy, qx + qb.width, qy + qb.height]);
+    return;
+  }
+  quoteBox.style.top = ''; quoteBox.style.bottom = '';
   quoteBox.style.left = Math.round(mb[0] + 12) + 'px';
   quoteBox.style.maxWidth = Math.round(Math.min(440, (mb[1] - mb[0]) * 0.6)) + 'px';
   var o = over.getBoundingClientRect(), b = quoteBox.getBoundingClientRect();
@@ -1452,7 +1465,17 @@ var KID_CARDS = (function(){
     el.style.display = 'none';
     over.appendChild(el);
     return {k:k, el:el, rows:by[k].length};
-  }).sort(function(a, b){ return KC_ORDER.indexOf(a.k) - KC_ORDER.indexOf(b.k); });
+  }).sort(function(a, b){ return KC_ORDER.indexOf(a.k) - KC_ORDER.indexOf(b.k); }).concat([(function(){
+    // Maxwell's line, Tallahassee to the camp at Bryan: what Trump said of her, and what is reported of the camp.
+    var el = document.createElement('div');
+    el.className = 'kc mx';
+    el.innerHTML = '<b>' + esc(L('Maxwell, serving 20 years for sex trafficking')) + '</b>'
+      + '<q>' + esc(L('I just wish her well, frankly.')) + '</q><cite>' + esc(L('Trump, July 21, 2020')) + '</cite>'
+      + '<div class="nt">' + esc(L('Now at a minimum-security camp, where a whistleblower says she gets \'concierge-style\' treatment (NBC News).')) + '</div>';
+    el.style.display = 'none';
+    over.appendChild(el);
+    return {k:'bryan', el:el, rows:0, loose:true};   // may cover background dots: the map is crowded around Texas
+  })()]);
 })();
 var KC_DIST = [18, 50, 90, 140, 200, 260, 330, 400];
 function placeKidCards(boxes){
@@ -1473,7 +1496,7 @@ function placeKidCards(boxes){
         if(x < mb[0] + EDGE_PX || x + bw > mb[1] - EDGE_PX){ continue; }
         var b = [x - LAB_PAD, y - LAB_PAD, x + bw + LAB_PAD, y + bh + LAB_PAD];
         var ex = Math.max(b[0], Math.min(b[2], w.x)), ey = Math.max(b[1], Math.min(b[3], w.y)), lead = [w.x, w.y, ex, ey];
-        if(fitsCard(b, w.x, w.y) && cardClear(b, lead, boxes)){ spot = b; leaders.push(lead); }
+        if(fitsCard(b, w.x, w.y) && cardClear(b, lead, boxes, c.loose)){ spot = b; leaders.push(lead); }
       }
     }
     if(!spot){ c.el.style.display = 'none'; return; }
@@ -1487,7 +1510,7 @@ function placeHead(boxes, r){
   var p = show && P[e.place], at = p && C.Cartesian3.fromDegrees(p.lon, p.lat), w = at && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
   // Phones: only the end summary; each step's headline is already under the map.
   // Phones at the end: the cards take the small map; the summary is in the card below.
-  if(!w || NARROW.matches || !fin && (rider.style.display === 'block' || truth.style.display === 'block')){   // the post box has the corner; the caption under the map names the step head.style.display = 'none'; head.dataset.i = ''; return; }
+  if(!w || NARROW.matches || !fin && (rider.style.display === 'block' || truth.style.display === 'block')){   /* the post box has the corner; the caption under the map names the step */ head.style.display = 'none'; head.dataset.i = ''; return; }
   var key = fin ? 'end' : String(cur);
   if(head.dataset.i !== key){
     head.dataset.i = key;
