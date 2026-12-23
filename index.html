@@ -2249,7 +2249,7 @@ function stats(){
     ['', trumpFlights(), L('flights the log lists Trump on with Epstein')],
     ['', pageantsHeld(), L('pageants held while he owned them')],
     ['red', minorsSeen(), L('contestants under 18, where ages are listed')],
-    ['red', upTo(Object.keys(TRUMP_AT).map(function(id){ return (SUB[id] || byId[id]).date; })), L('contests with girls where the record places Trump')],
+    ['red', Object.keys(TRUMP_AT).filter(function(id){ return at(byId[id]); }).length, L('contests with girls where the record places Trump')],   // by stop reached: a folded stop counts all its years (Wil, Dec 23, 2026)
     ['amber', steps('said'), L('of his remarks quoted here')],
     ['red', steps('accused'), L('allegations shown here; he denies all')],
     ['red', upTo(['2023-05-09', '2024-01-26']), L('jury verdicts against him (Carroll, civil)')],
