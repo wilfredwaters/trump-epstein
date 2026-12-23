@@ -14,7 +14,7 @@ and nothing found for this map confirms he judged.
 
 So let's check. Not his claim. The record.
 
-From 1991 to 2015, Trump judged, hosted or owned contests with girls in them, or open to girls under
+From 1991 to 2015, Trump judged, hosted or owned contests with children in them, or open to girls under
 18. We found 22. Around them sit the eight flights a pilot's log lists him on with Epstein, what he
 said on camera, the women who accuse him, and what the courts did.
 
@@ -198,14 +198,14 @@ dressing room while they were changing. Some of them were 15. Mariah Billado, 18
 Ivanka answered, "Yeah, he does that." Others didn't recall it. The campaign called such claims without
 merit.
 
-By this map's count, 23 of the 45 contestants whose ages are listed were under 18.
+By this map's count, 23 of the 45 contestants whose ages are listed were children.
 
 ## jane98
 
 August 1998, and again in 1999. Shreveport. Miss Teen USA, two years running.
 
 Jane, from Maxwell's trial, says she competed here in 1998. She alleges no wrongdoing by Trump. In 1998,
-26 of the 49 contestants whose ages are listed were under 18. In 1999, 22 of 45. No record found places
+26 of the 49 contestants whose ages are listed were children. In 1999, 22 of 45. No record found places
 Trump at the 1999 pageant.
 
 ## sullivan
@@ -228,7 +228,7 @@ and that she was one. Virginia Giuffre died in April 2025.
 
 August 2000. Shreveport, Miss Teen USA, for a third year.
 
-By this map's count, 29 of the 47 contestants whose ages are listed were under 18. One was 14. No
+By this map's count, 29 of the 47 contestants whose ages are listed were children. One was 14. No
 record found places Trump there.
 
 ## dixon
@@ -243,7 +243,7 @@ did. The campaign said the claims had no merit.
 
 August 2001, and again in 2002. South Padre Island. Miss Teen USA.
 
-In 2001, 27 of the 47 contestants whose ages are listed were under 18. In 2002, 29 of 48, six of them
+In 2001, 27 of the 47 contestants whose ages are listed were children. In 2002, 29 of 48, six of them
 15. No record found places Trump at either.
 
 ## nymag
@@ -265,7 +265,7 @@ Journal, which reported it. A judge dismissed the suit. The court did not decide
 
 August 2003. Palm Springs, California. Miss Teen USA.
 
-By this map's count, 25 of the 51 contestants were under 18. No record found places Trump there.
+By this map's count, 25 of the 51 contestants were children. No record found places Trump there.
 
 ## odell04
 
@@ -279,7 +279,7 @@ her, and I failed."
 
 August 2004. Palm Springs again.
 
-27 of the 51 contestants were under 18. No record found places Trump there.
+27 of the 51 contestants were children. No record found places Trump there.
 
 ## stern2004
 
@@ -307,7 +307,7 @@ talking about Miss USA and Miss Universe, whose contestants are adults.
 
 August 2005. Baton Rouge, Louisiana. Miss Teen USA.
 
-24 of the 51 contestants were under 18. Two were 15. No record found places Trump there.
+24 of the 51 contestants were children. Two were 15. No record found places Trump there.
 
 ## access
 
@@ -335,14 +335,14 @@ Ivanka weren't my daughter, perhaps I'd be dating her." A representative said he
 
 August 2006. Palm Springs, a third time.
 
-28 of the 51 contestants were under 18. No record found places Trump there.
+28 of the 51 contestants were children. No record found places Trump there.
 
 ## teen07
 
 August 2007. Pasadena, California, live on NBC.
 
 The broadcast opens: "Tonight, 51 of the hottest teens from all over the nation are getting ready to
-compete." Thirty-three of them are under 18. Eleven are 16, two are 15. Trump owns the pageant with
+compete." Thirty-three of them are children. Eleven are 16, two are 15. Trump owns the pageant with
 NBC. No record found places him there.
 
 ## teen08
@@ -377,9 +377,9 @@ Trump: "Well, I was going to say sex, but I can't relate that to her."
 September 2015. Trump sells his pageants.
 
 In 19 years he owned 56 of them. In his 19 Miss Teen USA pageants, 520 of the 943 contestants whose ages
-are listed were under 18. Every year, between 18 and 34 children.
+are listed were children. Every year, between 18 and 34 children.
 
-The record places Trump himself at four contests with girls in them. It places Epstein as a judge at
+The record places Trump himself at four contests with children in them. It places Epstein as a judge at
 one or two, by one organizer's account.
 
 ## moore
@@ -482,5 +482,5 @@ for sexual abuse, is final, and paid.
 December 17, 2026. Trump vetoes a second Epstein files law. Congress overrides him, 415 to 5 in the
 House, 98 to 1 in the Senate.
 
-So that is the record. Twenty-two contests with girls in them. Eight logged flights. The women's
+So that is the record. Twenty-two contests with children in them. Eight logged flights. The women's
 accounts, and his denials. One jury's verdict. You can explore every step on the map, with its sources.

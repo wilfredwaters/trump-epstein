@@ -1,7 +1,7 @@
 {
  "opening": {
-  "hash": "63d856f18fb0",
-  "sec": 59.21
+  "hash": "cf952dc5b634",
+  "sec": 59.35
  },
  "lookyear": {
   "hash": "3e0511c0e8a7",
@@ -76,12 +76,12 @@
   "sec": 19.11
  },
  "teen97": {
-  "hash": "c52c5f4c69b5",
-  "sec": 35.94
+  "hash": "0eb00afe6f0a",
+  "sec": 35.48
  },
  "jane98": {
-  "hash": "8edaf81032f4",
-  "sec": 28.95
+  "hash": "31d5b6d7d0f3",
+  "sec": 28.52
  },
  "sullivan": {
   "hash": "6d11c37e9e06",
@@ -92,16 +92,16 @@
   "sec": 20.32
  },
  "teen00": {
-  "hash": "206dac2d41e0",
-  "sec": 15.54
+  "hash": "337953c94c5f",
+  "sec": 15.09
  },
  "dixon": {
   "hash": "7b7d12b02ca5",
   "sec": 20.66
  },
  "teen01": {
-  "hash": "93418970191f",
-  "sec": 21.14
+  "hash": "42bc69f3777a",
+  "sec": 20.66
  },
  "nymag": {
   "hash": "9b6a396f783c",
@@ -112,16 +112,16 @@
   "sec": 26.26
  },
  "teen03": {
-  "hash": "90f2774920db",
-  "sec": 13.39
+  "hash": "3e78e3f0b31e",
+  "sec": 12.95
  },
  "odell04": {
   "hash": "43aa2162ef98",
   "sec": 19.1
  },
  "teen04": {
-  "hash": "ea8d1849ffeb",
-  "sec": 9.35
+  "hash": "e79be7801d8e",
+  "sec": 8.9
  },
  "stern2004": {
   "hash": "b3738b64761a",
@@ -136,8 +136,8 @@
   "sec": 18.25
  },
  "teen05": {
-  "hash": "dcd1baf94ee4",
-  "sec": 13.45
+  "hash": "591b0647cda3",
+  "sec": 13.05
  },
  "access": {
   "hash": "0d324990aad4",
@@ -152,12 +152,12 @@
   "sec": 17.3
  },
  "teen06": {
-  "hash": "2990dc7fb35a",
-  "sec": 9.98
+  "hash": "2b1326207aa9",
+  "sec": 9.54
  },
  "teen07": {
-  "hash": "a04fcce70be3",
-  "sec": 22.29
+  "hash": "43ba9757cec1",
+  "sec": 21.79
  },
  "teen08": {
   "hash": "8faf20ff7943",
@@ -172,8 +172,8 @@
   "sec": 14.5
  },
  "sold": {
-  "hash": "7e29bb48f41b",
-  "sec": 27.75
+  "hash": "83881a1295ba",
+  "sec": 27.3
  },
  "moore": {
   "hash": "5c0b5dcbb764",
@@ -236,7 +236,7 @@
   "sec": 11.03
  },
  "override": {
-  "hash": "f459438e487d",
-  "sec": 25.41
+  "hash": "ccd71e0726b8",
+  "sec": 25.53
  }
 }
