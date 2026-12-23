@@ -28,9 +28,9 @@ def add_line(name, line):
 
 ok = run(lambda d: None)
 assert ok.returncode == 0, ok.stderr
-assert '53 events' in ok.stdout, ok.stdout
+assert '58 events' in ok.stdout, ok.stdout
 
-bad = run(add_line('flows.csv', 'spa,maralago>atlantis,record,network,"nowhere",'))
+bad = run(add_line('flows.csv', 'spa,maralago>nowhereland,record,network,"nowhere",'))
 assert bad.returncode != 0 and 'bad legs' in bad.stderr, bad.stderr
 
 nolink = run(add_line('events.csv', 'zz,2026-12-31,,files,doj,T,X,a source without a link,,,'))

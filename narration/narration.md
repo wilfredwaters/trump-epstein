@@ -322,16 +322,50 @@ just meat." Another contestant says they were told he'd come to say hello. The W
 On TV, with Ivanka, 24, sitting right next to him, Trump says: "If Ivanka weren't my daughter, perhaps
 I'd be dating her." His side later said he was joking.
 
-## Step 35 — February 2013 — "Sex", on Wendy Williams
+## Step 35 — August 2007 — Miss Teen USA, Pasadena
 
-[STEP 35 | wendy | February 27, 2013]
+[STEP 35 | teen07 | August 24, 2007]
+
+Trump's teen pageant is live on NBC. The show opens by calling the girls "the hottest teens" in the
+nation. Of 51 contestants, 33 are under 18. Two are 15. There is no record that Trump was there.
+
+## Step 36 — July 2009 — Miss Teen USA, the Bahamas
+
+[STEP 36 | teen09 | July 31, 2009]
+
+The show opens: "a joint venture between NBC Universal and Donald J. Trump." One judge scouts for
+Trump Model Management. Of 51 girls, 18 are under 18. No record puts Trump there.
+
+## Step 37 — July 2011 — Miss Teen USA, the Bahamas
+
+[STEP 37 | teen11 | July 16, 2011]
+
+Again, "a joint venture between NBC Universal and Donald J. Trump." Of 51 girls, 28 are under 18.
+The outgoing winner thanks "Mr. Trump." No record puts him there.
+
+## Step 38 — February 2013 — "Sex", on Wendy Williams
+
+[STEP 38 | wendy | February 27, 2013]
 
 Wendy Williams asks Ivanka what she and her dad have most in common. She says real estate or golf.
 Trump says: "Well, I was going to say sex, but I can't relate that to her." Williams called it creepy.
 
-## Step 36 — September 2015 — He sells the pageants
+## Step 39 — August 2014 — Miss Teen USA, the Bahamas
 
-[STEP 36 | sold | September 14, 2015]
+[STEP 39 | teen14 | August 2, 2014]
+
+Of 51 girls, 31 are under 18. The winner is 17. A child wins Trump's pageant. No record puts him there.
+
+## Step 40 — August 2015 — Miss Teen USA, the Bahamas
+
+[STEP 40 | teen15 | August 22, 2015]
+
+NBC has cut ties. Trump owns the pageant alone. Of 51 girls, 18 are under 18. The winner is 15, the
+youngest ever. Three weeks later, he sells.
+
+## Step 41 — September 2015 — He sells the pageants
+
+[STEP 41 | sold | September 14, 2015]
 
 Trump is running for president. NBC drops the pageants. He sells them. Now let's count. In 19 years
 he owned 56 pageants. In the five Miss Teen USA years where ages were published, between a third and
@@ -340,128 +374,128 @@ those years: 128 children out of 847 contestants. About one in seven. And Epstei
 judge only at the American Dream pageants, by one man's account. That's one or two out of about 60
 contests. For the rest, the record just doesn't say.
 
-## Step 37 — September 2018 — Fahrenheit 11/9
+## Step 42 — September 2018 — Fahrenheit 11/9
 
-[STEP 37 | moore | September 2018]
+[STEP 42 | moore | September 2018]
 
 Filmmaker Michael Moore puts many of these clips side by side in his documentary. Critics were split:
 some said he went too far. You've heard the clips. You can judge.
 
-## Step 38 — July 2019 — "Not a fan"
+## Step 43 — July 2019 — "Not a fan"
 
-[STEP 38 | notafan | July 9, 2019]
+[STEP 43 | notafan | July 9, 2019]
 
 Epstein is arrested again, this time on federal sex-trafficking charges. Trump says: "I was not a fan of
 his. That I can tell you." One month later, Epstein is dead in his jail cell.
 
-## Step 39 — July 2020 — "I just wish her well"
+## Step 44 — July 2020 — "I just wish her well"
 
-[STEP 39 | wishwell | July 21, 2020]
+[STEP 44 | wishwell | July 21, 2020]
 
 Maxwell is arrested, charged with grooming girls for Epstein. Asked about her, Trump says: "I just wish
 her well, frankly."
 
-## Step 40 — December 2020 — Brunel arrested
+## Step 45 — December 2020 — Brunel arrested
 
-[STEP 40 | brunelarrest | December 16, 2020]
+[STEP 45 | brunelarrest | December 16, 2020]
 
 Remember the model-agent world? Jean-Luc Brunel, a French model agent backed by Epstein's money, is
 arrested in Paris, suspected of raping minors and of bringing young women to Epstein. He denied it.
 Nothing on record ties Brunel to Trump.
 
-## Step 41 — December 2021 — Maxwell convicted
+## Step 46 — December 2021 — Maxwell convicted
 
-[STEP 41 | convicted | December 29, 2021]
+[STEP 46 | convicted | December 29, 2021]
 
 A jury convicts Maxwell of sex trafficking a minor, for helping Epstein abuse girls from 1994 to 2004.
 Those years cover Trump's logged flights, his first pageants, and the girl recruited at his spa. She
 gets 20 years.
 
-## Step 42 — February 2022 — Brunel dies in a Paris jail
+## Step 47 — February 2022 — Brunel dies in a Paris jail
 
-[STEP 42 | brunel | February 19, 2022]
+[STEP 47 | brunel | February 19, 2022]
 
 Brunel is found hanged in his cell before any trial. Another man who will never answer in court.
 If this story is weighing on you: in the US, you can call or text 988.
 
-## Step 43 — August 2024 — On Epstein's old jet
+## Step 48 — August 2024 — On Epstein's old jet
 
-[STEP 43 | jet | August 10, 2024]
+[STEP 48 | jet | August 10, 2024]
 
 Trump is campaigning for president. His own plane breaks down, so his team rents a jet. It turns out
 Epstein's companies used to own it. The campaign says it didn't know.
 
-## Step 44 — August 2025 — Maxwell moved to a camp
+## Step 49 — August 2025 — Maxwell moved to a camp
 
-[STEP 44 | bryan | August 1, 2025]
+[STEP 49 | bryan | August 1, 2025]
 
 Trump's Justice Department questions Maxwell for two days. A week later she's moved to a
 minimum-security prison camp in Texas. No reason given. Asked about a pardon, Trump says he hasn't
 thought about it.
 
-## Step 45 — November 2025 — "The dog that hasn't barked"
+## Step 50 — November 2025 — "The dog that hasn't barked"
 
-[STEP 45 | emails | November 12, 2025]
+[STEP 50 | emails | November 12, 2025]
 
 Congress releases Epstein's emails. In one, from 2011, Epstein writes to Maxwell: "that dog that hasn't
 barked is trump." He says a victim spent hours at his house with Trump. What he meant isn't clear. The
 White House calls it a smear.
 
-## Step 46 — November 2025 — Congress orders the files out
+## Step 51 — November 2025 — Congress orders the files out
 
-[STEP 46 | act | November 19, 2025]
+[STEP 51 | act | November 19, 2025]
 
 Congress votes almost unanimously to force out the government's Epstein files. Trump had opposed it.
 He signs it anyway.
 
-## Step 47 — December 2025 — "Don's best friend"
+## Step 52 — December 2025 — "Don's best friend"
 
-[STEP 47 | nyt | December 18, 2025]
+[STEP 52 | nyt | December 18, 2025]
 
 The New York Times talks to more than 30 people who worked for Epstein. It says Epstein was Trump's most
 reliable party companion for years, and that they bonded over chasing women. It found no evidence that
 Trump took part in abusing minors. The White House calls it recycled lies.
 
-## Step 48 — December 2025 — A prosecutor's email
+## Step 53 — December 2025 — A prosecutor's email
 
-[STEP 48 | prosecutor | December 23, 2025]
+[STEP 53 | prosecutor | December 23, 2025]
 
 A newly released email from a federal prosecutor confirms it: at least eight flights on Epstein's jet.
 The same number as the pilot's log. The email accuses no one of a crime.
 
-## Step 49 — December 2025 — Steve Siebold: "the smoking gun"
+## Step 54 — December 2025 — Steve Siebold: "the smoking gun"
 
-[STEP 49 | siebold | December 2025]
+[STEP 54 | siebold | December 2025]
 
 An author named Steve Siebold posts a video. He says he judged Trump's pageants, and that the "smoking
 gun" is Miss USA and Miss Teen USA. He gives no details. Nothing found here confirms he was a judge.
 
-## Step 50 — March 2026 — The FBI memos
+## Step 55 — March 2026 — The FBI memos
 
-[STEP 50 | memos | March 2026]
+[STEP 55 | memos | March 2026]
 
 The Justice Department posts three FBI memos it had left out. In them, a woman says Epstein introduced
 her to Trump when she was about 13, and that Trump abused her. The memos give no proof. The White House
 calls it baseless. No charge has been brought.
 
-## Step 51 — October 2026 — The Democrats' report
+## Step 56 — October 2026 — The Democrats' report
 
-[STEP 51 | judiciary | October 26, 2026]
+[STEP 56 | judiciary | October 26, 2026]
 
 House Democrats publish a report with the accounts of 11 women. Five say Trump raped or sexually
 assaulted them. It's a report by one party's staff, not a court. The White House says none of it is
 true.
 
-## Step 52 — December 16, 2026 — Carroll at the Supreme Court
+## Step 57 — December 16, 2026 — Carroll at the Supreme Court
 
-[STEP 52 | scotus | December 16, 2026]
+[STEP 57 | scotus | December 16, 2026]
 
 The Supreme Court agrees to hear part of the Carroll case: who pays the $83 million for lying about her.
 The $5 million for sexual abuse? Final. Paid.
 
-## Step 53 — December 17, 2026 — Congress overrides a veto
+## Step 58 — December 17, 2026 — Congress overrides a veto
 
-[STEP 53 | override | December 17, 2026]
+[STEP 58 | override | December 17, 2026]
 
 Trump vetoes a second law to release more Epstein files. Congress overrides him, 415 to 5 in the House
 and 98 to 1 in the Senate. Almost everyone, from both parties, voted against him.

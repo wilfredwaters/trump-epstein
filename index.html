@@ -1093,7 +1093,7 @@ function ageKey(unk){
     + (unk ? '<span class="sw" style="background:repeating-linear-gradient(45deg,#5f6368 0 3px,#3c4043 3px 6px)"></span>' + L('ages not published') : '') + '</p>';
 }
 function pageantOf(name, year){ return PAGE.filter(function(g){ return g.name === name && g.date.slice(0, 4) === year; })[0]; }
-var STEP_PG = {missusa97:['Miss USA','1997'], teen97:['Miss Teen USA','1997'], jane98:['Miss Teen USA','1998'], sullivan:['Miss USA','2000'], dixon:['Miss USA','2001'], odell04:['Miss USA','2004'], holvey:['Miss USA','2006']};
+var STEP_PG = {missusa97:['Miss USA','1997'], teen97:['Miss Teen USA','1997'], jane98:['Miss Teen USA','1998'], sullivan:['Miss USA','2000'], dixon:['Miss USA','2001'], odell04:['Miss USA','2004'], holvey:['Miss USA','2006'], teen07:['Miss Teen USA','2007'], teen09:['Miss Teen USA','2009'], teen11:['Miss Teen USA','2011'], teen14:['Miss Teen USA','2014'], teen15:['Miss Teen USA','2015']};
 // Every step at a pageant, contest or party with contestants gets a "Children at this event" section: a bar where the record gives numbers, and a plain statement where it does not.
 // elig: the ages allowed to enter (a bar of ages, not of people). unk: contestants counted but ages not reported.
 var CHILD = {
@@ -1107,7 +1107,12 @@ var CHILD = {
   keul:{unk:['?', 'contestants'], elig:[16, 22], who:'House Judiciary Democrats\' report', note:'The pageant Keul attended: open to 16- to 22-year-olds, by the report. Keul was 24. How many contestants were under 18 is not published.'},
   bahamas96:{unk:['?', 'contestants'], note:'No count or ages are published for 1996. The 1993 pageant was open to 16- to 22-year-olds (House Judiciary Democrats\' report); whether that held in 1996 is not reported. The one contestant named, Anna Malova, was about 25.'},
   teen97:{elig:[14, 19], who:'Miss Teen USA rules', note:'Some of the contestants who told BuzzFeed News Trump walked into their dressing room were 15. No list of the 1997 contestants\' ages is published.'},
-  jane98:{elig:[14, 19], who:'Miss Teen USA rules', note:'No list of the 1998 contestants\' ages is published.'}
+  jane98:{elig:[14, 19], who:'Miss Teen USA rules', note:'No list of the 1998 contestants\' ages is published.'},
+  teen07:{elig:[14, 19], who:'Miss Teen USA rules', note:'Ages from Wikipedia\'s 2007 contestant table.'},
+  teen09:{elig:[14, 19], who:'Miss Teen USA rules', note:'Ages from Wikipedia\'s 2009 contestant table.'},
+  teen11:{elig:[14, 19], who:'Miss Teen USA rules', note:'Ages from Wikipedia\'s 2011 contestant table.'},
+  teen14:{elig:[14, 19], who:'Miss Teen USA rules', note:'Ages from Wikipedia\'s 2014 contestant table. The winner is 17.'},
+  teen15:{elig:[14, 19], who:'Miss Teen USA rules', note:'Ages from Wikipedia\'s 2015 contestant table. The winner is 15.'}
 };
 function ageChart(e){
   var c = CHILD[e.id] || {}, pg = STEP_PG[e.id] && pageantOf(STEP_PG[e.id][0], STEP_PG[e.id][1]), body = '', unk = false;
