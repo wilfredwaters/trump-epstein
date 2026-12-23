@@ -1602,7 +1602,7 @@ function placeQuote(boxes){
     if(qy + qb.height > over.clientHeight - 30){ qy = Math.min(qy, over.clientHeight - 30 - qb.height); }   // parting stops at the map's foot
     if(qy < qw.y + 34){ qy = Math.max(8, qw.y - qd - qb.height); }
     quoteBox.style.left = Math.round(qx) + 'px'; quoteBox.style.top = Math.round(qy) + 'px';
-    leaders.push([qw.x, qw.y, Math.max(qx + 10, Math.min(qx + qb.width - 10, qw.x)), qy > qw.y ? qy : qy + qb.height]);
+    if(!openK()){ leaders.push([qw.x, qw.y, Math.max(qx + 10, Math.min(qx + qb.width - 10, qw.x)), qy > qw.y ? qy : qy + qb.height]); }   // parted: no leader, the cards frame the place (Wil, Dec 23, 2026)
     boxes.push([qx, qy, qx + qb.width, qy + qb.height]);
     return;
   }
@@ -1866,7 +1866,6 @@ function placeHead(boxes, r){
   if(NARROW.matches){ var tb = $('tools').getBoundingClientRect(), ob = over.getBoundingClientRect(); x = Math.max(8, (W - bw) / 2); y = tb.bottom - ob.top + 6; }
   head.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
   boxes.push([x, y, x + bw, y + bh]);
-  if(!fin && !NARROW.matches && ok0 > 0 && w.y - (y + bh) > 30){ leaders.push([w.x, w.y - 8, Math.max(x + 10, Math.min(x + bw - 10, w.x)), y + bh]); }   // parted: a leader back to its place
 }
 // Tags near each line's end: the distance where it was felt or recorded, the toll at a hospital, the dead by country.
 var tags = {}, TAG_AT = 0.94;
