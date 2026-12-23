@@ -352,7 +352,7 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
   <ul><li>News reports from NBC, CBS, ABC, AP, CNN, CBC and Entertainment Tonight, embedded from YouTube without cookies. The View (2006) clip is ABC's broadcast uploaded by a YouTube user; the Fahrenheit 11/9 trailer and Jimmy Kimmel Live are opinion, labeled so. None plays during the story; each plays when pressed.</li></ul>
   <h3>Every step and its sources</h3>
   <table id="srcTable"></table>
-  <p>Imagery: Esri World Imagery (Esri, Maxar, Earthstar Geographics). Buildings: Overture Maps Foundation. Places: © OpenStreetMap contributors and Overture Maps. Pageant dates: Wikipedia. Videos: the broadcasters named under each. Built on CesiumJS.</p>
+  <p>Imagery: Esri World Imagery (Esri, Maxar, Earthstar Geographics). Places: © OpenStreetMap contributors and Overture Maps. Pageant dates: Wikipedia. Videos: the broadcasters named under each. Built on CesiumJS.</p>
   <p><button id="closeAbout" type="button">Close</button></p>
 </div></div>
 
@@ -605,7 +605,7 @@ E.forEach(function(e){
 });
 function stepAt(s){ for(var i = 0; i < spans.length; i++){ if(spans[i].s + spans[i].d > s){ return i; } } return E.length - 1; }
 var s = 0, cur = E.length - 1, playing = false;
-var off = {};                                      // layers and categories switched off
+var off = {buildings:true};                        // layers and categories switched off; no buildings (Wil, Dec 23, 2026: they add no meaning)
 function lastStep(){ return cur === E.length - 1; }
 // Seconds into the current step while it plays; Infinity when paused, so everything it draws is whole.
 var stepU = Infinity;
@@ -2255,7 +2255,8 @@ function mark(st){ return '<span class="mk" style="background:' + st.fill + ';bo
 function legend(){
   var nLine = {}, nTier = {};
   D.flows.forEach(function(f){ nLine[f.line] = (nLine[f.line] || 0) + 1; nTier[f.tier] = (nTier[f.tier] || 0) + 1; });
-  var h = '<label><input type="checkbox" data-layer="toll"' + (off.toll ? '' : ' checked') + '> <span class="mk" style="background:' + WARN + ';border-radius:50%"></span> ' + L('Trump\'s logged flights, counted at Mar-a-Lago') + '<span class="n">' + num(TLEGS.length) + '</span></label>'
+  // No entry for the gold counter of his flights: the map makes it plain (Wil, Dec 23, 2026).
+  var h = ''
     + '<label><input type="checkbox" data-layer="pageants"' + (off.pageants ? '' : ' checked') + '> <span class="mk" style="background:' + PINK + ';border:1.5px solid #000;border-radius:50%;box-sizing:border-box"></span><span class="mk" style="background:#ffb020;border:1.5px solid #000;border-radius:50%;box-sizing:border-box;margin-inline-start:-4px"></span> ' + L('Pageants he owned, as each is held: amber where girls under 18 compete (bright: count published), pink adults only') + '<span class="n">' + num(PAGE.length) + '</span></label>'
     + '<label><input type="checkbox" data-layer="quotes"' + (off.quotes ? '' : ' checked') + '> <span class="mk" style="background:' + GOLD + '"></span> ' + L('Quotes on the map') + '</label>'
     + '<label><input type="checkbox" data-layer="logs"' + (off.logs ? '' : ' checked') + '> <span class="sw" style="background:' + FLY_HUE + '"></span> ' + L('Logged flights (wider = more flights)') + '<span class="n">' + num(COUNTED.length) + '</span></label>'
@@ -2267,8 +2268,7 @@ function legend(){
     + '</div><div class="l" style="margin-top:6px">' + L('Markers') + '</div><div class="cats" style="margin-inline-start:0">'
     + [['trump', "Trump's properties"], ['property', "Epstein's homes"], ['pageant', 'Pageant and contest venues'], ['studio', 'TV and radio studios'], ['state', 'Government'], ['court', 'Courts and prosecutors'], ['jail', 'Jails and prisons'], ['press', 'Press'], ['airport', 'Airport'], ['place', 'Town (building not placed)']]
       .map(function(m){ return '<div style="font-size:12px">' + mark(NODE[m[0]]) + ' ' + L(m[1]) + '</div>'; }).join('')
-    + '</div>'
-    + '<label><input type="checkbox" data-layer="buildings"' + (off.buildings ? '' : ' checked') + '> ' + L('Buildings (Overture), close up') + '</label>';
+    + '</div>';
   $('key').innerHTML = h;
 }
 $('key').addEventListener('change', function(ev){ var l = ev.target.dataset.layer; if(l){ off[l] = !ev.target.checked; refresh(); if(l === 'logs'){ openLogs(E[cur]); drawLogs(1); } } });
