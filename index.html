@@ -1487,7 +1487,7 @@ function placeHead(boxes, r){
   var p = show && P[e.place], at = p && C.Cartesian3.fromDegrees(p.lon, p.lat), w = at && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
   // Phones: only the end summary; each step's headline is already under the map.
   // Phones at the end: the cards take the small map; the summary is in the card below.
-  if(!w || NARROW.matches || !fin && rider.style.display === 'block'){ head.style.display = 'none'; head.dataset.i = ''; return; }
+  if(!w || NARROW.matches || !fin && (rider.style.display === 'block' || truth.style.display === 'block')){   // the post box has the corner; the caption under the map names the step head.style.display = 'none'; head.dataset.i = ''; return; }
   var key = fin ? 'end' : String(cur);
   if(head.dataset.i !== key){
     head.dataset.i = key;
@@ -1601,7 +1601,9 @@ over.appendChild(truth);
 var truthLine = null, TRUTH_HL = [438 / 579, 152 / 242];   // where the highlighted phrase ends in the picture
 function placeTruth(boxes){
   truthLine = null;
-  var e = E[cur], on = !ended && e.only === 'trump' && e.trip && !e.jet && !off.logs && hotEvent == null;
+  var e = E[cur], on = !ended && (e.only === 'trump' && e.trip || e.jet) && !off.logs && hotEvent == null;
+  var cap = e.jet ? L('Screenshot of his post; highlight added. Seven months later his campaign flies him on this jet, owned by Epstein\'s companies until 2021.') : L('Screenshot of his post; highlight added. The pilot\'s log lists him on the flight the arrow follows.');
+  var sm = truth.querySelector('small'); if(sm.textContent !== cap){ sm.textContent = cap; }
   // The plane while it flies; once the step's flights are drawn (or paused on the step), the middle of its last line.
   var at = on && (plane.billboard.show ? plane.position.getValue(viewer.clock.currentTime) : lastLegMid(e));
   var w = at && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);

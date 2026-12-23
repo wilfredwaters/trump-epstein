@@ -290,7 +290,8 @@ ev(id='brunel', gift="https://www.wsj.com/us-news/epstein-accomplice-brunel-evid
  media="video|5GfmHmKUcHk|NBC News (February 2022).")
 
 ev(id='jet', read="https://leadstories.com/hoax-alert/2024/08/fact-check-trump-did-fly-on-plane-previously-owned-by-epstein.html|Lead Stories (August 2024)", date='2024-08-10', shown='August 10, 2024', kind='travel', place='bzn', title="On Epstein's old jet",
- text="Trump's own plane has a mechanical problem on the way to a rally in Bozeman, Montana. His campaign charters a Gulfstream, N550GP, and he flies on it to fundraisers in Jackson Hole and Aspen, then to Denver. The Miami Herald traces it to Epstein, whose companies owned it, as N212JE, until 2021. The campaign says it did not know. The tracks come from the plane's own position reports.",
+ text="Trump's own plane has a mechanical problem on the way to a rally in Bozeman, Montana. His campaign charters a Gulfstream, N550GP, and he flies on it to fundraisers in Jackson Hole and Aspen, then to Denver. The Miami Herald traces it to Epstein, whose companies owned it, as N212JE, until 2021. The campaign says it did not know. Seven months earlier, on January 9, 2024, Trump had posted: 'I was never on Epstein's Plane.' The tracks come from the plane's own position reports.",
+ quote="I was never on Epstein's Plane, or at his 'stupid' Island.|Trump, Truth Social, January 9, 2024, seven months before this flight",
  sources=S("adsb.lol position archive (Aug 10, 2024)|https://github.com/adsblol/globe_history_2024/releases/tag/v2024.08.10-planes-readsb-prod-0", "Lead Stories (Aug 2024)|https://leadstories.com/hoax-alert/2024/08/fact-check-trump-did-fly-on-plane-previously-owned-by-epstein.html", "Snopes (Aug 2024)|https://www.snopes.com/fact-check/trump-campaign-jeffrey-epstein-plane/"),
  logs='jet',
  media="video|4kJ9QoG2wzk|The Independent (August 12, 2024): Trump flies on the jet Epstein once owned.")
