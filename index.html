@@ -175,11 +175,12 @@ a{color:#8fc1ff}
 #card .vlab{font-size:12px;color:#9aa0a6;margin:0 0 8px}
 .ab{margin:8px 0 12px;font-size:12px}
 /* While a plane flies Trump in the log: his 2024 post saying he never was on it, in the map's top left, pointing at the plane. */
-#truth{position:absolute;left:0;top:0;pointer-events:none;width:330px;background:#fff;border:3px solid #ff3b30;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.6);display:none;animation:headIn .5s ease-out}
+#truth{position:absolute;left:0;top:0;pointer-events:auto;width:330px;background:#fff;border:3px solid #ff3b30;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.6);display:none;animation:headIn .5s ease-out}
 #truth img{display:block;width:100%;border-radius:3px 3px 0 0}
+#truth a{color:inherit;text-decoration:none;display:block}#truth .ph{display:block;padding:4px 8px 6px;font:800 22px/1.15 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#e00000;background:#fff}#truth p u{text-underline-offset:2px}#truth a:hover p u{color:#ffe1dd}
 #truth p{margin:0;padding:4px 7px 5px;background:#ff3b30;color:#fff;font:700 12px/1.25 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif}
 #truth p small{display:block;font-weight:500;font-size:10.5px;opacity:.9}
-@media (max-width:620px){#truth{width:160px;border-width:2px}#truth p{font-size:10px;padding:2px 5px}#truth p small{display:none}}
+@media (max-width:620px){#truth{width:170px;border-width:2px}#truth .ph{font-size:14px;padding:2px 5px 3px}#truth p{font-size:10px;padding:2px 5px}#truth p small{display:none}}
 /* The end: a card at each place of the 10 contests with girls, the share of contestants under 18 at each. */
 .kc{position:absolute;left:0;top:0;pointer-events:none;width:184px;box-sizing:border-box;background:rgba(10,12,15,.9);border:1px solid #ffb020;border-left:4px solid #ffb020;border-radius:4px;padding:4px 7px;color:#e8eaed;font:12px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif}
 .kc>b{display:block;color:#ffb020;font-size:13px}.kc>s{display:block;text-decoration:none;color:#9aa0a6;font-size:11px;margin-bottom:2px}
@@ -1594,7 +1595,8 @@ var CREDIT_PX = 24;                                // the imagery credit under t
 // with the phrase "I was never on Epstein's Plane" highlighted, and a red pointer runs from it to the plane as it flies.
 var truth = document.createElement('div');
 truth.id = 'truth';
-truth.innerHTML = '<img src="media/truth-2024-01-09-hl.png" alt="' + esc(L('Donald J. Trump on Truth Social: "…Also, I was never on Epstein\'s Plane, or at his \'stupid\' Island…"')) + '"><p>' + esc(L('Trump, Truth Social, January 9, 2024')) + '<small>' + esc(L('Screenshot of his post; highlight added. The pilot\'s log lists him on the flight the arrow follows.')) + '</small></p>';
+truth.innerHTML = '<a href="https://truthsocial.com/@realDonaldTrump/posts/111727606183781019" target="_blank" rel="noopener" title="' + esc(L('Open the post on Truth Social')) + '"><img src="media/truth-2024-01-09-hl.png" alt="' + esc(L('Donald J. Trump on Truth Social: "…Also, I was never on Epstein\'s Plane, or at his \'stupid\' Island…"')) + '">'
+  + '<b class="ph">&ldquo;' + esc(L('I was never on Epstein\'s Plane')) + '&rdquo;</b><p><u>' + esc(L('Trump, Truth Social, January 9, 2024')) + ' &#8599;</u><small>' + esc(L('Screenshot of his post; highlight added. The pilot\'s log lists him on the flight the arrow follows.')) + '</small></p></a>';
 over.appendChild(truth);
 var truthLine = null, TRUTH_HL = [438 / 579, 152 / 242];   // where the highlighted phrase ends in the picture
 function placeTruth(boxes){
@@ -1603,7 +1605,7 @@ function placeTruth(boxes){
   var at = on && plane.position.getValue(viewer.clock.currentTime), w = at && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
   if(!w){ truth.style.display = 'none'; return; }
   truth.style.display = 'block';
-  if(!truth.size || truth.size[1] < 20){ truth.size = [truth.offsetWidth, truth.offsetHeight]; }
+  truth.size = [truth.offsetWidth, truth.offsetHeight];   // measured each frame: the picture may still be loading
   var mb = mapBounds(), x = mb[0] + EDGE_PX, y = EDGE_PX;
   if(NARROW.matches){ x = EDGE_PX; }
   truth.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
