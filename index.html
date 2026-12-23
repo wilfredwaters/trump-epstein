@@ -174,6 +174,7 @@ a{color:#8fc1ff}
 #langBtn:hover{background:#1557b0}
 #card .vlab{font-size:12px;color:#9aa0a6;margin:0 0 8px}
 .ab{margin:8px 0 12px;font-size:12px}
+.ab .how{margin:8px 0 0}.ab .how summary{cursor:pointer;color:#ffb020;font-weight:700}.ab ol.ages{columns:3;column-gap:12px;padding-inline-start:18px;margin:6px 0;font-size:11.5px}.ab ol.ages li{break-inside:avoid}.ab ol.ages a{color:#cfd3d8}.ab ol.ages li.u18 b{color:#ffb020}.ab ol.ages li.na b{color:#9aa0a6;font-weight:400}@media (max-width:620px){.ab ol.ages{columns:2}}
 /* While a plane flies Trump in the log: his 2024 post saying he never was on it, in the map's top left, pointing at the plane. */
 #truth{position:absolute;left:0;top:0;pointer-events:auto;width:330px;background:#fff;border:3px solid #ff3b30;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.6);display:none;animation:headIn .5s ease-out}
 #truth img{display:block;width:100%;border-radius:3px 3px 0 0}
@@ -181,10 +182,12 @@ a{color:#8fc1ff}
 #truth p{margin:0;padding:4px 7px 5px;background:#ff3b30;color:#fff;font:700 12px/1.25 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif}
 #truth p small{display:block;font-weight:500;font-size:10.5px;opacity:.9}
 @media (max-width:620px){#truth{width:170px;border-width:2px}#truth .ph{font-size:14px;padding:2px 5px 3px}#truth p{font-size:10px;padding:2px 5px}#truth p small{display:none}}
-/* The end: a card at each place of the 10 contests with girls, the share of contestants under 18 at each. */
+/* The end: a card at each place of the 22 contests with girls, the share of contestants under 18 at each. */
 .kc{position:absolute;left:0;top:0;pointer-events:none;width:184px;box-sizing:border-box;background:rgba(10,12,15,.9);border:1px solid #ffb020;border-left:4px solid #ffb020;border-radius:4px;padding:4px 7px;color:#e8eaed;font:12px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif}
 .kc>b{display:block;color:#ffb020;font-size:13px}.kc>s{display:block;text-decoration:none;color:#9aa0a6;font-size:11px;margin-bottom:2px}
-.kc .ab{margin:0}.kc .ab .row{margin:2px 0;gap:4px}.kc .ab .yr{width:30px;color:#e8eaed}.kc .ab .v{width:68px}.kc .ab .bar{min-width:30px;height:10px}
+.kc:not(.mx){width:236px;padding:2px 6px}.kc:not(.mx)>b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kc:not(.mx)>b s{display:inline;text-decoration:none;color:#9aa0a6;font-weight:400;font-size:11px}.kc:not(.mx) .ab .row{margin:1px 0}.kc:not(.mx) .ab .v{width:auto;white-space:nowrap}.kc:not(.mx) .ab .bar{flex:1}@media (min-width:701px){body.endwide:not(.no-right){--dock-right-at:calc(var(--dock-right) / 2)}body.endwide:not(.no-right) #right{width:calc(var(--dock-right) / 2)}}
+.phonly{display:none}@media (max-width:700px){.phonly{display:block}.phonly .pc1{margin:6px 0}.phonly .pc1>b s{color:#9aa0a6;font-weight:400;text-decoration:none}.phonly .pc2{position:static;width:auto;margin:8px 0;pointer-events:auto}}
+.kch{position:absolute;left:0;top:0;pointer-events:none;color:#ffb020;font:700 12px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;text-shadow:0 1px 2px #000,0 0 4px #000;display:none}.kc .ab{margin:0}.kc .ab .row{margin:2px 0;gap:4px}.kc .ab .yr{width:22px;color:#e8eaed}.kc .ab .v{width:68px}.kc .ab .bar{min-width:30px;height:10px}
 .kc .nt{color:#9aa0a6;font-size:10px;margin:1px 0 0}.kc.mx{border-color:#fff;border-left-color:#fff;width:200px}.kc.mx.from{width:160px}.kc.mx>b{color:#fff}.kc.mx q{display:block;font:italic 14px/1.25 Georgia,serif;color:#fff;margin:3px 0 0}.kc.mx cite{display:block;font-style:normal;font-size:10.5px;color:#9aa0a6;margin-bottom:2px}.kc.mx .nt{color:#e8eaed;font-size:11px}.kc>em{display:block;font-style:normal;font-weight:700;color:#e8eaed;font-size:11px;margin:1px 0 2px;line-height:1.2}
 @media (max-width:620px){.kc{width:auto;padding:1px 4px;font-size:10px;line-height:1.1}.kc>b{font-size:10px}.kc>s,.kc .ab .bar{display:none}.kc>em{font-size:9px;max-width:120px}.kc .nt{font-size:9px;max-width:120px}.kc .ab .row{margin:0;gap:3px}.kc .ab .yr{width:auto}.kc .ab .v{width:auto}}
 .ab h4{margin:10px 0 4px;font-size:12px;font-weight:600;color:#e8eaed}
@@ -302,7 +305,7 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
 <div id="side">
   <a class="esj" href="https://wilfredwaters.github.io/gis-for-equity/">&larr; Other ESJ Apps</a>
   <h1>Trump, Epstein and the Teen Pageants</h1>
-  <p class="sub">The 10 contests on record with girls in them, or open to girls under 18, that Donald Trump judged, hosted or owned, 1991–2015, each a chapter; around them, his logged flights with Jeffrey Epstein, 1993–97, what he said on camera about women, girls and his daughter, the women who accuse him and what courts found, and what happened to Epstein's associates. From court records, the flight logs, recordings and the press, every step sourced. Content warning: sexual abuse, including of minors; suicide.</p>
+  <p class="sub">The 22 contests on record with girls in them, or open to girls under 18, that Donald Trump judged, hosted or owned, 1991–2015, each a chapter; around them, his logged flights with Jeffrey Epstein, 1993–97, what he said on camera about women, girls and his daughter, the women who accuse him and what courts found, and what happened to Epstein's associates. From court records, the flight logs, recordings and the press, every step sourced. Content warning: sexual abuse, including of minors; suicide.</p>
   <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="legendPane" aria-selected="true">Legend</button><button type="button" role="tab" data-tab="tabPlaces" aria-selected="false">Places <span id="placesN"></span></button><button type="button" role="tab" data-tab="tabPeople" aria-selected="false">People</button></div>
   <div id="legendPane" class="tab" role="tabpanel">
     <div id="key" class="lay"></div>
@@ -318,8 +321,8 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
   <div class="ivid"><div class="ivw"><video id="introVid" muted playsinline preload="none" poster="media/siebold-tiktok-2025-12.jpg" src="media/siebold-tiktok-2025-12.mp4" title="Steve Siebold on TikTok, December 24, 2025"><track kind="captions" srclang="en" label="English" src="media/siebold-tiktok-2025-12.vtt" default></video>
     <button id="introSound" type="button">&#128266; Sound on, from the start</button></div>
   <div><p class="lbl">A TikTok video by Steve Siebold, an author and speaker who says he judged Trump's pageants, posted on his own account on December 24, 2025. <a href="https://www.tiktok.com/@speakerstevesiebold/video/7587471680574950711" target="_blank" rel="noopener">Watch the original on TikTok &#8599;</a>. It is also a stop in the story, December 2025. Captions: the transcript, timed by machine. His claim is not proven; this map checks it against the record.</p>
-  <p>He says the smoking gun is <b>Miss USA and Miss Teen USA</b>, the pageants Trump owned. This map follows the <b>10 contests on record with girls in them or open to girls under 18</b> that Trump judged, hosted or owned, from 1991 to 2015, each a chapter. Around them: <span class="big" id="introN"></span> flights the pilot's log lists him on with Jeffrey Epstein, 1993–97, what he said on camera about women, girls and his daughter, the women who accuse him, and what courts found.</p></div></div>
-  <h3 style="margin:8px 0 2px;font-size:15px">The 10 chapters</h3><ol id="introCh"></ol>
+  <p>He says the smoking gun is <b>Miss USA and Miss Teen USA</b>, the pageants Trump owned. This map follows the <b>22 contests on record with girls in them or open to girls under 18</b> that Trump judged, hosted or owned, from 1991 to 2015, each a chapter. Around them: <span class="big" id="introN"></span> flights the pilot's log lists him on with Jeffrey Epstein, 1993–97, what he said on camera about women, girls and his daughter, the women who accuse him, and what courts found.</p></div></div>
+  <h3 style="margin:8px 0 2px;font-size:15px">The 22 chapters</h3><ol id="introCh"></ol>
   <ul>
     <li><b>Quotes</b> appear on the map, each with who said it, where and when.</li>
     <li><b>Violet</b> arcs are logged flights; <b>dots</b> are the 56 pageants he owned, as each is held: <b>amber</b> where girls under 18 compete, pink where all are adults; mouse over one for the numbers; the <b>gold circle</b> at Mar-a-Lago counts his flights in the log.</li>
@@ -334,7 +337,7 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
   <ul>
     <li><b>Trump's flights</b>: the eight flights the pilot's logbook (trial exhibit 662-RR in US v. Maxwell) lists him on with Epstein, 1993–97, each read in the scan and matching ABC News's list and a federal prosecutor's email of January 2020. The log lists who flew; it says nothing of what happened. Trump wrote in 2024 that he was never on Epstein's plane (<a href="https://truthsocial.com/@realDonaldTrump/posts/111727606183781019" target="_blank" rel="noopener">his Truth Social post of January 9, 2024</a>; <a href="https://archive.ph/FK5Va" target="_blank" rel="noopener">archived</a>). While the plane flies him on the map, a screenshot of that post points at it.</li>
     <li><b>The contest and the pageants</b>: Look of the Year (1991–92), which he judged and sponsored, and the 56 Miss Universe, Miss USA and Miss Teen USA pageants he owned from October 1996 to September 2015, from Wikipedia's edition pages and tables. Each dot is at its venue, except Miss USA 1998 (Shreveport) and Miss Teen USA 1997 and 2002 (South Padre Island), shown at the town.</li>
-    <li><b>Children among contestants</b>: Miss USA and Miss Universe require contestants to be 18 or older; Miss Teen USA is for girls 14 to 19. Wikipedia lists every Miss Teen USA contestant's age for 2007, 2009, 2011, 2014 and 2015: 18 to 33 of 51 were under 18 (35 to 65 percent; no trend). Across his three pageants in those years, 128 of 847 contestants were under 18. For his other Miss Teen USA years no ages are published, and the count leaves them out. Look of the Year (1991–92): Elite's brochure said 14 to 24; every contestant The Guardian spoke to was 14 to 19.</li>
+    <li><b>Children among contestants</b>: Miss USA and Miss Universe require contestants to be 18 or older; Miss Teen USA is for girls 14 to 19. Wikipedia lists every Miss Teen USA contestant's age for 2007, 2009, 2011, 2014 and 2015. For his other 14 Miss Teen USA years (1997–2006, 2008, 2010, 2012, 2013) this map made its own count: each of the 51 state Miss Teen USA pages on Wikipedia lists its titleholders with their age at the national pageant (data/teen_state_ages.csv; each stop lists the count state by state with links). Where a state page leaves the age blank, or two titleholders of differing ages share a year, the contestant is left out of that year's count. Across the 19 years, 520 of the 943 contestants whose ages are listed were under 18, 18 to 34 a year. These are Wikipedia's figures, not official records. Look of the Year (1991–92): Elite's brochure said 14 to 24; every contestant The Guardian spoke to was 14 to 19.</li>
     <li><b>Where he was</b>: owning a pageant is not attending it. The record places him at Look of the Year 1991 and 1992, and, by contestants' accounts, at Miss USA 1997, 2000, 2001 and 2006 events and Miss Teen USA 1997. He judged Look of the Year; the pageants had guest judges.</li>
     <li><b>Days to the nearest flight</b>, shown on the steps of 1991 to 1998, count from the event's date to his nearest logged flight. Where the source gives only a month, the count is from the first of it and is marked approximate; where it gives only a year, no count is shown.</li>
     <li><b>His words</b>: only remarks on tape or in print, quoted as the outlet named under each quote transcribed them. Where transcripts differ, the step says so.</li>
@@ -639,8 +642,8 @@ var names = viewer.imageryLayers.addImageryProvider(new C.UrlTemplateImageryProv
 names.alpha = 0.85;
 
 var SITE = P[HOME], siteAt = C.Cartesian3.fromDegrees(SITE.lon, SITE.lat);
-// The end: the places of the 10 contests with girls, New York to Pasadena and the Bahamas; a phone's narrow map, farther out.
-var VIEWS = {end:{lon:-95, lat:33, km:4600, pitch:-90}, endPhone:{lon:-97, lat:32, km:6000, pitch:-90}};
+// The end: the places of the 22 contests with girls, New York to Pasadena and the Bahamas; a phone's narrow map, farther out.
+var VIEWS = {end:{lon:-90, lat:34, km:4300, pitch:-90}, endPhone:{lon:-97, lat:32, km:6000, pitch:-90}};
 function phoneView(v){ return v === VIEWS.end && NARROW.matches ? VIEWS.endPhone : v; }
 // Steps that need their own view.
 var STEP_VIEW = {fly93a:{lon:-77, lat:33.5, km:3000, pitch:-90}, fly93b:{lon:-77, lat:33.5, km:3000, pitch:-90}, fly94:{lon:-77.5, lat:34, km:3000, pitch:-90},
@@ -1112,14 +1115,14 @@ function pageantStack(g){   // every pageant held so far at this spot, latest fi
   return '<b>' + esc(here[0].venue || here[0].city) + '</b>: ' + esc(L('{n} of his pageants', {n:here.length})) + (kids ? ', <b class="k">' + esc(L('{k} with children counted', {k:kids})) + '</b>' : '')
     + '<div class="stk">' + here.map(function(x){
       return '<div class="' + (x.kids ? 'kid' : x.kids == null ? 'unk' : '') + '"><b' + (x.kids ? ' class="k"' : '') + '>' + esc(x.name + ' ' + x.date.slice(0, 4)) + '</b> '
-        + (x.kids == null ? esc(L('girls 14 to 19; ages not published')) : x.kids ? esc(L('{k} of {n} under 18', {k:x.kids, n:x.n})) : esc(L('adults only')))
+        + (x.kids == null ? esc(L('girls 14 to 19; ages not published')) : x.kids ? esc(L('{k} of {n} under 18', {k:x.kids, n:x.n}) + (x.name === 'Miss Teen USA' && x.n < 51 ? ' ' + L('(ages listed for {n} of 51)', {n:x.n}) : '')) : esc(L('adults only')))
         + (x.kids ? '<div class="ab">' + ageRow('', x.kids, x.n) + '</div>' : '') + '</div>';
     }).join('') + '</div>';
 }
 function pageantTip(g){
   return '<b>' + esc(g.name) + ' ' + esc(g.date.slice(0, 4)) + '</b><br>' + esc(g.date.length === 10 ? DAYF.format(day(g.date)) : L('date given by year only')) + '<br>'
     + esc((g.venue ? g.venue + ', ' : '') + g.city + ', ' + g.country) + (g.placed === 'town' ? '<br><span class="lbl">' + L('Shown at the town: venue not placed') + '</span>' : '')
-    + '<br>' + (g.kids == null ? L('{n} contestants, aged 14 to 19; ages not published', {n:g.n}) : g.kids ? L('{k} of {n} contestants under 18', {k:g.kids, n:g.n}) : L('{n} contestants, all 18 or older', {n:g.n}))
+    + '<br>' + (g.kids == null ? L('{n} contestants, aged 14 to 19; ages not published', {n:g.n}) : g.kids ? L('{k} of {n} contestants under 18', {k:g.kids, n:g.n}) + (g.name === 'Miss Teen USA' && g.n < 51 ? ' ' + L('(ages listed for {n} of 51)', {n:g.n}) : '') + '<br><span class="lbl">' + L('Ages: Wikipedia\'s contestant and state-titleholder tables') + '</span>' : L('{n} contestants, all 18 or older', {n:g.n}))
     + '<div class="ab">' + ageRow('', g.kids, g.n) + '</div>';
 }
 // Children and adults among contestants: amber under 18, gray 18 or older, striped where no ages are published.
@@ -1138,7 +1141,7 @@ function ageKey(unk){
     + (unk ? '<span class="sw" style="background:repeating-linear-gradient(45deg,#5f6368 0 3px,#3c4043 3px 6px)"></span>' + L('ages not published') : '') + '</p>';
 }
 function pageantOf(name, year){ return PAGE.filter(function(g){ return g.name === name && g.date.slice(0, 4) === year; })[0]; }
-var STEP_PG = {missusa97:['Miss USA','1997'], teen97:['Miss Teen USA','1997'], jane98:['Miss Teen USA','1998'], sullivan:['Miss USA','2000'], dixon:['Miss USA','2001'], odell04:['Miss USA','2004'], holvey:['Miss USA','2006'], teen07:['Miss Teen USA','2007'], teen09:['Miss Teen USA','2009'], teen11:['Miss Teen USA','2011'], teen14:['Miss Teen USA','2014'], teen15:['Miss Teen USA','2015']};
+var STEP_PG = {missusa97:['Miss USA','1997'], teen97:['Miss Teen USA','1997'], jane98:['Miss Teen USA','1998'], sullivan:['Miss USA','2000'], dixon:['Miss USA','2001'], odell04:['Miss USA','2004'], holvey:['Miss USA','2006'], teen07:['Miss Teen USA','2007'], teen99:['Miss Teen USA','1999'], teen00:['Miss Teen USA','2000'], teen01:['Miss Teen USA','2001'], teen02:['Miss Teen USA','2002'], teen03:['Miss Teen USA','2003'], teen04:['Miss Teen USA','2004'], teen05:['Miss Teen USA','2005'], teen06:['Miss Teen USA','2006'], teen08:['Miss Teen USA','2008'], teen10:['Miss Teen USA','2010'], teen12:['Miss Teen USA','2012'], teen13:['Miss Teen USA','2013'], teen09:['Miss Teen USA','2009'], teen11:['Miss Teen USA','2011'], teen14:['Miss Teen USA','2014'], teen15:['Miss Teen USA','2015']};
 // Every step at a pageant, contest or party with contestants gets a "Children at this event" section: a bar where the record gives numbers, and a plain statement where it does not.
 // elig: the ages allowed to enter (a bar of ages, not of people). unk: contestants counted but ages not reported.
 var CHILD = {
@@ -1151,14 +1154,37 @@ var CHILD = {
   american:{unk:['?', 'contestants'], elig:[16, 22], who:'House Judiciary Democrats\' report', note:'How many contestants there were, and how old, is not published; the report notes some were older than 22. One it names, Terezie from Czechoslovakia, was 18.'},
   keul:{unk:['?', 'contestants'], elig:[16, 22], who:'House Judiciary Democrats\' report', note:'The pageant Keul attended: open to 16- to 22-year-olds, by the report. Keul was 23, by her account to PunchUp. How many contestants were under 18 is not published.'},
   bahamas96:{unk:['?', 'contestants'], note:'No count or ages are published for 1996. The 1993 pageant was open to 16- to 22-year-olds (House Judiciary Democrats\' report); whether that held in 1996 is not reported. The one contestant named, Anna Malova, was about 25.'},
-  teen97:{elig:[14, 19], who:'Miss Teen USA rules', note:'Some of the contestants who told BuzzFeed News Trump walked into their dressing room were 15. No list of the 1997 contestants\' ages is published.'},
-  jane98:{elig:[14, 19], who:'Miss Teen USA rules', note:'No list of the 1998 contestants\' ages is published.'},
+  teen97:{elig:[14, 19], who:'Miss Teen USA rules', note:'Some of the contestants who told BuzzFeed News Trump walked into their dressing room were 15. Ages: this map\'s count from the 51 state Miss Teen USA pages on Wikipedia (below).'},
+  jane98:{elig:[14, 19], who:'Miss Teen USA rules', note:'Ages: this map\'s count from the 51 state Miss Teen USA pages on Wikipedia (below).'},
   teen07:{elig:[14, 19], who:'Miss Teen USA rules', note:'Ages from Wikipedia\'s 2007 contestant table.'},
+  teen99:{elig:[14, 19], who:'Miss Teen USA rules', note:'Ages: this map\'s count from the 51 state Miss Teen USA pages on Wikipedia (below).'},
+  teen00:{elig:[14, 19], who:'Miss Teen USA rules', note:'Ages: this map\'s count from the 51 state Miss Teen USA pages on Wikipedia (below).'},
+  teen01:{elig:[14, 19], who:'Miss Teen USA rules', note:'Ages: this map\'s count from the 51 state Miss Teen USA pages on Wikipedia (below).'},
+  teen02:{elig:[14, 19], who:'Miss Teen USA rules', note:'Ages: this map\'s count from the 51 state Miss Teen USA pages on Wikipedia (below).'},
+  teen03:{elig:[14, 19], who:'Miss Teen USA rules', note:'Ages: this map\'s count from the 51 state Miss Teen USA pages on Wikipedia (below).'},
+  teen04:{elig:[14, 19], who:'Miss Teen USA rules', note:'Ages: this map\'s count from the 51 state Miss Teen USA pages on Wikipedia (below).'},
+  teen05:{elig:[14, 19], who:'Miss Teen USA rules', note:'Ages: this map\'s count from the 51 state Miss Teen USA pages on Wikipedia (below).'},
+  teen06:{elig:[14, 19], who:'Miss Teen USA rules', note:'Ages: this map\'s count from the 51 state Miss Teen USA pages on Wikipedia (below).'},
+  teen08:{elig:[14, 19], who:'Miss Teen USA rules', note:'Ages: this map\'s count from the 51 state Miss Teen USA pages on Wikipedia (below).'},
+  teen10:{elig:[14, 19], who:'Miss Teen USA rules', note:'Ages: this map\'s count from the 51 state Miss Teen USA pages on Wikipedia (below).'},
+  teen12:{elig:[14, 19], who:'Miss Teen USA rules', note:'Ages: this map\'s count from the 51 state Miss Teen USA pages on Wikipedia (below).'},
+  teen13:{elig:[14, 19], who:'Miss Teen USA rules', note:'Ages: this map\'s count from the 51 state Miss Teen USA pages on Wikipedia (below).'},
   teen09:{elig:[14, 19], who:'Miss Teen USA rules', note:'Ages from Wikipedia\'s 2009 contestant table.'},
   teen11:{elig:[14, 19], who:'Miss Teen USA rules', note:'Ages from Wikipedia\'s 2011 contestant table.'},
   teen14:{elig:[14, 19], who:'Miss Teen USA rules', note:'Ages from Wikipedia\'s 2014 contestant table. The winner is 17.'},
   teen15:{elig:[14, 19], who:'Miss Teen USA rules', note:'Ages from Wikipedia\'s 2015 contestant table. The winner is 15.'}
 };
+// This map's own count for a Miss Teen USA year without a published age table: state by state, each with its Wikipedia page.
+function countHow(e){
+  var y = STEP_PG[e.id] && STEP_PG[e.id][0] === 'Miss Teen USA' && STEP_PG[e.id][1], rows = y && D.teenAges && D.teenAges[y];
+  if(!rows || ['2007', '2009', '2011', '2014', '2015'].indexOf(y) >= 0){ return ''; }
+  function kid(a){ return a !== '?' && a.split('/').every(function(x){ return +x < 18; }); }
+  function mixed(a){ var s = a.split('/').map(function(x){ return +x < 18; }); return s.indexOf(true) >= 0 && s.indexOf(false) >= 0; }
+  var k = rows.filter(function(r){ return kid(r[1]); }).length, out = rows.filter(function(r){ return r[1] === '?' || mixed(r[1]); }).length;
+  return '<details class="tr how"><summary>' + esc(L('How this count was made: the 51 state pages')) + '</summary>'
+    + '<p class="lbl">' + esc(L('No table gives every {y} contestant\'s age. Each state\'s Miss Teen USA page on Wikipedia lists its titleholders with their age at the national pageant; this map read all 51 (December 2026). Under 18: {k}. Left out, age blank or two titleholders of differing ages listed for the year: {o}. These are Wikipedia\'s figures, not official records.', {y:y, k:k, o:out})) + '</p>'
+    + '<ol class="ages">' + rows.map(function(r){ return '<li class="' + (kid(r[1]) ? 'u18' : r[1] === '?' || mixed(r[1]) ? 'na' : '') + '"><a href="' + esc(r[2]) + '" target="_blank" rel="noopener">' + esc(r[0]) + '</a> <b>' + esc(r[1] === '?' ? L('age blank') : r[1]) + '</b></li>'; }).join('') + '</ol></details>';
+}
 function ageChart(e){
   var c = CHILD[e.id] || {}, pg = STEP_PG[e.id] && pageantOf(STEP_PG[e.id][0], STEP_PG[e.id][1]), body = '', unk = false;
   if(pg){
@@ -1169,18 +1195,18 @@ function ageChart(e){
   if(c.unk){ unk = true; body += ageRow(L(c.unk[1]), null, c.unk[0] === '?' ? null : c.unk[0]) + kidLine(null, c.unk[0] === '?' ? null : c.unk[0], L(c.unk[1])); }
   if(c.elig){ body += '<p class="key">' + esc(L('Open to ages {a} to {b} ({who}).', {a:c.elig[0], b:c.elig[1], who:L(c.who)})) + '</p>'; }
   if(c.note){ body += '<p class="key">' + esc(L(c.note)) + '</p>'; }
-  if(body){ return '<div class="ab kids"><h3>' + L('Children at this event') + '</h3>' + body + ((pg || c.unk || c.kids) ? ageKey(unk) : '') + '</div>'; }
+  if(body){ return '<div class="ab kids"><h3>' + L('Children at this event') + '</h3>' + body + ((pg || c.unk || c.kids) ? ageKey(unk) : '') + countHow(e) + '</div>'; }
   if(e.id !== 'sold'){ return ''; }
   var teen = PAGE.filter(function(g){ return g.name === 'Miss Teen USA' && g.kids != null; }), yrs = teen.map(function(g){ return g.date.slice(0, 4); });
   var those = PAGE.filter(function(g){ return yrs.indexOf(g.date.slice(0, 4)) >= 0; });
   var kids = those.reduce(function(a, g){ return a + g.kids; }, 0), all = those.reduce(function(a, g){ return a + g.n; }, 0);
   var waf = PAGE.map(function(g){ return '<i class="' + (g.name !== 'Miss Teen USA' ? '' : g.kids == null ? 'unk' : 'kid') + '" title="' + esc(g.name + ' ' + g.date.slice(0, 4)) + '"></i>'; }).join('');
   var ep = ''; for(var i = 0; i < 60; i++){ ep += '<i class="' + (i === 0 ? 'ep' : i === 1 ? 'ep2' : '') + '"></i>'; }
-  return '<div class="ab kids"><h3>' + L('Children at these pageants') + '</h3><h4>' + L('Miss Teen USA: under 18, in the years ages are published') + '</h4>'
+  return '<div class="ab kids"><h3>' + L('Children at these pageants') + '</h3><h4>' + L('Miss Teen USA: under 18, where ages are listed') + '</h4>'
     + teen.map(function(g){ return ageRow(g.date.slice(0, 4), g.kids, g.n); }).join('')
-    + '<h4>' + L('All three of his pageants, those five years') + '</h4>' + ageRow(L('3 pageants'), kids, all) + kidLine(kids, all, L('contestants in 15 pageants')) + ageKey(false)
+    + '<h4>' + L('All three of his pageants, 1997–2015') + '</h4>' + ageRow(L('3 pageants'), kids, all) + kidLine(kids, all, L('contestants whose ages are known')) + ageKey(false)
     + '<h4>' + L('His {n} pageants: what is known of ages', {n:PAGE.length}) + '</h4><div class="waf">' + waf + '</div>'
-    + '<p class="key"><span class="sw" style="background:#5f6368;margin-left:0"></span>' + L('Miss USA, Miss Universe: all adults') + '<br><span class="sw" style="background:#ffb020;margin-left:0"></span>' + L('Miss Teen USA, ages published') + '<span class="sw" style="background:repeating-linear-gradient(45deg,#5f6368 0 3px,#3c4043 3px 6px)"></span>' + L('ages not published') + '</p>'
+    + '<p class="key"><span class="sw" style="background:#5f6368;margin-left:0"></span>' + L('Miss USA, Miss Universe: all adults') + '<br><span class="sw" style="background:#ffb020;margin-left:0"></span>' + L('Miss Teen USA, ages counted') + '<span class="sw" style="background:repeating-linear-gradient(45deg,#5f6368 0 3px,#3c4043 3px 6px)"></span>' + L('ages not published') + '</p>'
     + '<h4>' + L('Contests Trump judged, hosted or owned with Epstein on record as a judge') + '</h4><div class="waf">' + ep + '</div>'
     + '<p class="key"><span class="sw" style="background:#ff2d55;margin-left:0"></span>' + L('1993, by Houraney') + '<span class="sw" style="background:repeating-linear-gradient(45deg,#ff2d55 0 3px,#3c4043 3px 6px)"></span>' + L('1996, disputed as Trump\'s') + '<br>' + L('1 or 2 of about 60. For the rest the record does not say.') + '</p></div>';
 }
@@ -1420,7 +1446,7 @@ over.appendChild(head);
 // At the end the box holds the story's summary, in bold, over Beirut.
 var ended = true, arrived = false;   // arrived: the story has just played to its end
 function summary(){
-  return '<small>' + L('Back to Siebold: "the smoking gun is Miss USA and Miss Teen USA"') + '</small>' + L('10 contests with girls that Trump judged, hosted or owned. 128 of 847 contestants under 18 in the five years ages are published. Trump on site at 4 of the 10. No court has found a crime by him at any.');
+  return '<small>' + L('Back to Siebold: "the smoking gun is Miss USA and Miss Teen USA"') + '</small>' + L('22 contests with girls that Trump judged, hosted or owned. In his 19 Miss Teen USA pageants, 520 of the 943 contestants whose ages are listed were under 18. Trump on site at 4 of the 22. No court has found a crime by him at any.');
 }
 // The step's quote, on the map: bottom left, clear of the panels. On phones it is in the card.
 var QUOTE_AT = {bryan:'whitehouse'};   // quotes said at a place on the map: shown from it
@@ -1453,60 +1479,150 @@ function placeQuote(boxes){
   var o = over.getBoundingClientRect(), b = quoteBox.getBoundingClientRect();
   boxes.push([b.left - o.left, b.top - o.top, b.right - o.left, b.bottom - o.top]);
 }
-var CHAPTERS = ['lookyear', 'lookyear92', 'american', 'teen97', 'jane98', 'teen07', 'teen09', 'teen11', 'teen14', 'teen15'];
+// Every contest on record with girls under 18 in it, or open to them: a chapter each, in date order.
+var CHAPTERS = ['lookyear', 'lookyear92', 'american', 'teen97', 'jane98', 'teen99', 'teen00', 'teen01', 'teen02', 'teen03', 'teen04', 'teen05', 'teen06', 'teen07', 'teen08', 'teen09', 'teen10', 'teen11', 'teen12', 'teen13', 'teen14', 'teen15'];
 // The end: a card at each place where a chapter's share of children is on record, each contest's share of girls under 18 (amber).
 var KC_PLACE = {plaza:'The Plaza Hotel, New York', atlanticcity:'Atlantic City casino', spi:'South Padre Island, Texas', hirsch:'Shreveport, Louisiana', pasadena:'Pasadena, California', atlantis:'Atlantis, the Bahamas'};
 var KC_ORDER = ['atlantis', 'pasadena', 'plaza'];   // placed first: the biggest card, then the places at the map's edges
+// Placed in order: Maxwell's two cards (they must sit by her line), then Atlantis, the chapter venues, the rest by size.
+function kcRank(c){ return c.loose ? 1000 : c.k === '25.08505,-77.32259' ? 900 : c.k === '34.14385,-118.14427' || c.k === 'plaza' ? 800 : c.rows; }
 var KID_CARDS = (function(){
+  // One card per venue: every pageant there with a count of children, from his Miss Teen USA years (ages from
+  // Wikipedia's national contestant tables, or its state-titleholder tables), and Look of the Year 1992 at the Plaza.
   var by = {}, order = [];
-  CHAPTERS.forEach(function(id){
-    var e = byId[id], c = CHILD[id] || {}, pg = STEP_PG[id] && pageantOf(STEP_PG[id][0], STEP_PG[id][1]);
-    var row = {name:e.date.slice(0, 4), k:null, n:null, nt:''};
-    if(pg){ row.k = pg.kids; row.n = pg.n; }
-    else if(c.kids){ row.k = c.kids[0]; row.n = c.kids[1]; row.nt = L('Of the {n} who give their age on the broadcast; the rest of the field is not shown giving one.', {n:c.kids[1]}); }
-    if(row.k == null){ return; }   // a card only where a percentage is on record (Wil): no ?%
-    if(!by[e.place]){ by[e.place] = []; order.push(e.place); }
-    by[e.place].push(row);
-    by[e.place].contest = e.title.split(',')[0].replace(/ \d{4}$/, '');
+  function add(key, ll, contest, place, row){
+    if(!by[key]){ by[key] = {ll:ll, contest:contest, town:place, rows:[]}; order.push(key); }
+    by[key].rows.push(row);
+  }
+  var c92 = CHILD.lookyear92;
+  add('plaza', P.plaza, 'Look of the Year', L('New York, the Plaza'), {name:'1992', k:c92.kids[0], n:c92.kids[1], nt:L('Of the {n} who give their age on the broadcast.', {n:c92.kids[1]})});
+  PAGE.filter(function(g){ return g.name === 'Miss Teen USA' && g.kids && g.placed !== 'none'; }).sort(function(a, b){ return a.t - b.t; }).forEach(function(g){
+    var yr = g.date.slice(0, 4);
+    add(g.lat + ',' + g.lon, {lat:g.lat, lon:g.lon}, 'Miss Teen USA', g.city.replace(/,.*/, '') === 'Nassau' ? L('The Bahamas') : g.city.replace(/,.*/, ''),
+      {name:yr, k:g.kids, n:g.n, nt:''});   // a short count (23/45) means ages listed for 45 of 51; the pop-up says so
   });
   return order.map(function(k){
-    var el = document.createElement('div');
+    var c = by[k], el = document.createElement('div');
     el.className = 'kc';
-    el.innerHTML = '<b>' + esc(by[k].contest) + '</b><s>' + esc(KC_PLACE[k] || P[k].name) + '</s><em>' + esc(L('Children (under 18) among the contestants, per contest:')) + '</em><div class="ab">' + by[k].map(function(r){ return ageRow(r.name, r.k, r.n); }).join('')
-      + by[k].filter(function(r){ return r.nt; }).map(function(r){ return '<div class="nt">' + esc(r.nt) + '</div>'; }).join('') + '</div>';
+    // Compact: the town, the contest and its years, and one bar for all of them there (the per-year bars are on each stop).
+    var yrs = c.rows.map(function(r){ return r.name; }), kk = 0, nn = 0;
+    c.rows.forEach(function(r){ kk += r.k; nn += r.n; });
+    var run = yrs.every(function(y, i){ return !i || +y === +yrs[i - 1] + 1; });   // consecutive years as a range, else listed
+    var when = yrs.length === 1 ? yrs[0] : run ? yrs[0] + '–' + yrs[yrs.length - 1].slice(2) : yrs.map(function(y, i){ return i ? '’' + y.slice(2) : y; }).join(', ');
+    el.innerHTML = '<b>' + esc(c.town) + ' <s>' + esc(c.contest + ' ' + when) + '</s></b><div class="ab">' + ageRow(L('<18'), kk, nn) + '</div>'
+      + c.rows.filter(function(r){ return r.nt; }).map(function(r){ return '<div class="nt">' + esc(r.nt) + '</div>'; }).join('');
     el.style.display = 'none';
     over.appendChild(el);
-    return {k:k, el:el, rows:by[k].length};
-  }).sort(function(a, b){ return KC_ORDER.indexOf(a.k) - KC_ORDER.indexOf(b.k); }).concat([(function(){
-    // Maxwell's line, Tallahassee to the camp at Bryan: what Trump said of her, and what is reported of the camp.
+    return {k:k, ll:c.ll, el:el, rows:c.rows.length, first:+yrs[0]};
+  }).sort(function(a, b){ return kcRank(b) - kcRank(a); }).concat([(function(){
+    // Maxwell's move, Tallahassee to the camp at Bryan: one card, its leader on the middle of her line.
     var el = document.createElement('div');
     el.className = 'kc mx';
     el.innerHTML = '<b>' + esc(L('Maxwell, serving 20 years for sex trafficking')) + '</b>'
-      + '<q>' + esc(L('I just wish her well, frankly.')) + '</q><cite>' + esc(L('Trump, July 21, 2020')) + '</cite>'
-      + '<div class="nt">' + esc(L('Now at a minimum-security camp, which the prisons bureau\'s policy normally closes to sex offenders; a whistleblower says she gets \'concierge-style\' treatment there (NBC News).')) + '</div>';
+      + '<div class="nt">' + esc(L('Moved in August 2025 from FCI Tallahassee, a low-security, double-fenced prison, to a minimum-security camp at Bryan, Texas, normally closed to sex offenders. A whistleblower says she gets \'concierge-style\' treatment there (NBC News).')) + '</div>'
+      + '<q>' + esc(L('I just wish her well, frankly.')) + '</q><cite>' + esc(L('Trump, July 21, 2020, five years before the move')) + '</cite>';
     el.style.display = 'none';
     over.appendChild(el);
-    return {k:'bryan', el:el, rows:0, loose:true};   // may cover background dots: the map is crowded around Texas
-  })(), (function(){
-    var el = document.createElement('div');
-    el.className = 'kc mx from';
-    el.innerHTML = '<b>' + esc(L('Moved from: FCI Tallahassee')) + '</b><div class="nt">' + esc(L('A low-security prison, double-fenced: a step up from the camp.')) + '</div>';
-    el.style.display = 'none';
-    over.appendChild(el);
-    return {k:'tallahassee', el:el, rows:0, loose:true};
-  })()]);
+    return {k:'bryan', el:el, rows:0, loose:true, mid:legPts(P.tallahassee, P.bryan, BEND.bryan).pts[Math.round(STEPS / 2)]};
+  })()]).sort(function(a, b){ return kcRank(b) - kcRank(a); });
 })();
 var KC_DIST = [18, 50, 90, 140, 200, 260, 330, 400];
+// The venues' cards stack in one column at the map's left, under one heading, in the order of their places
+// top to bottom so the leaders don't cross; Maxwell's two cards then find room by her line.
+var kcHead = null;
+function stackKidCards(boxes, fin, mb){
+  if(!kcHead){ kcHead = document.createElement('div'); kcHead.className = 'kch'; kcHead.textContent = L('Children (under 18), share of contestants'); over.appendChild(kcHead); }
+  var list = KID_CARDS.filter(function(c){ return !c.loose; }).map(function(c){
+    var p = c.ll || P[c.k], at = C.Cartesian3.fromDegrees(p.lon, p.lat);
+    return {c:c, w:fin && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at)};
+  });
+  if(NARROW.matches){ list.forEach(function(o){ o.w = null; }); }   // phones: the list is in the panel under the map (backToVideo)
+  list.forEach(function(o){ o.c.el.style.display = o.w ? 'block' : 'none'; });
+  list = list.filter(function(o){ return o.w; }).sort(function(a, b){ return a.w.y - b.w.y; });
+  kcHead.style.display = list.length ? 'block' : 'none';
+  if(!list.length){ return; }
+  // At the right, over the Atlantic (most of the places are in the east, Wil, Dec 23, 2026): under the map's
+  // buttons, and stepping left of the arrow pad where the column reaches it.
+  var ob = over.getBoundingClientRect(), tb = $('tools').getBoundingClientRect(), nb = $('nav').getBoundingClientRect();
+  var bw0 = list[0].c.el.offsetWidth, right = mb[1] - EDGE_PX, y = tb.bottom - ob.top + 8, navTop = nb.top - ob.top - 6, navLeft = nb.left - ob.left - 8;
+  var hw = kcHead.offsetWidth, hh = kcHead.offsetHeight;
+  kcHead.style.transform = 'translate(' + Math.round(right - hw) + 'px,' + Math.round(y) + 'px)';
+  boxes.push([right - hw, y, right, y + hh]); y += hh + 3;
+  list.forEach(function(o){
+    var el = o.c.el, bw = el.offsetWidth, bh = el.offsetHeight, x = (y + bh > navTop ? Math.min(right, navLeft) : right) - bw;
+    el.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
+    boxes.push([x, y, x + bw, y + bh]);
+    o.to = [x, y + bh / 2];
+    y += bh + 4;
+  });
+  list.forEach(function(o){ leadAround(o.w.x, o.w.y, o.to[0], o.to[1], boxes, mb).forEach(function(s){ leaders.push(s); }); });
+}
+// A leader from a place to its card: straight if it crosses no drawn line, other place, leader or box; else
+// bent once, at the nearest corner that is clear, so it never runs over Maxwell's line or a prison's dot.
+function leadClear(s, ax, ay, boxes){
+  if(arcSegs.some(function(g){ return crosses([g[0], g[1]], [g[2], g[3]], [s[0], s[1]], [s[2], s[3]]); })){ return false; }
+  if(dotBoxes.some(function(d){ return Math.hypot(d[4] - ax, d[5] - ay) >= 18 && segHitsBox(s, d); })){ return false; }
+  if(leaders.some(function(l){ return leadsClash(l, s); })){ return false; }
+  return !boxes.some(function(o){ return segHitsBox(s, [o[0] + 1, o[1] + 1, o[2] - 1, o[3] - 1]); });
+}
+function leadAround(ax, ay, bx, by, boxes, mb){
+  var s = [ax, ay, bx, by];
+  if(leadClear(s, ax, ay, boxes)){ return [s]; }
+  var best = null, H = over.clientHeight;
+  for(var px = mb[0] + 12; px < bx; px += 16){
+    for(var py = 12; py < H - 12; py += 16){
+      var d = Math.hypot(px - ax, py - ay) + Math.hypot(bx - px, by - py);
+      if(best && d >= best[0]){ continue; }
+      var s1 = [ax, ay, px, py], s2 = [px, py, bx, by];
+      if(leadClear(s1, ax, ay, boxes) && leadClear(s2, ax, ay, boxes)){ best = [d, s1, s2]; }
+    }
+  }
+  return best ? [best[1], best[2]] : [s];
+}
 function placeKidCards(boxes){
-  var fin = ended && lastStep() && hotEvent == null && !off.pageants, mb = mapBounds();
+  var fin = ended && lastStep() && hotEvent == null && !off.pageants;
+  // The end: the story panel at half its width, for the map's cards (Wil, Dec 23, 2026).
+  if(document.body.classList.contains('endwide') !== !!fin){ document.body.classList.toggle('endwide', !!fin); }
+  var mb = mapBounds();
+  stackKidCards(boxes, fin, mb);
+  // Maxwell's two cards: a column at the left, over the Pacific and Mexico, standing on the summary box, each
+  // with a leader to its prison.
+  var mx = KID_CARDS.filter(function(c){ return c.loose && !NARROW.matches; });
+  mx.forEach(function(c){ c.el.style.display = fin ? 'block' : 'none'; });
+  var hb = head.style.display === 'block' && head.getBoundingClientRect(), obx = over.getBoundingClientRect();
+  var ry = (hb && hb.height ? hb.top - obx.top : over.clientHeight - CREDIT_PX) - 8 - mx.reduce(function(a, c){ return a + c.el.offsetHeight + 8; }, 0);
   KID_CARDS.forEach(function(c){
-    var p = P[c.k], at = C.Cartesian3.fromDegrees(p.lon, p.lat), w = fin && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
+    if(!c.loose || NARROW.matches){ return; }
+    var p = P[c.k], at = c.mid || C.Cartesian3.fromDegrees(p.lon, p.lat), w = fin && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
+    if(!w){ c.el.style.display = 'none'; return; }
+    c.el.style.display = 'block';
+    var bw = c.el.offsetWidth, bh = c.el.offsetHeight, x = mb[0] + EDGE_PX, y0 = ry + (bh + 8) * (mx.length - 1);
+    // The first spot, from the summary box up and from the left edge in, that covers no dot, line, leader or box.
+    var got = false;
+    for(var yy = y0; yy >= EDGE_PX && !got; yy -= 12){
+      for(var xx = mb[0] + EDGE_PX; xx + bw < w.x - 24 && !got; xx += 12){
+        var b = [xx - LAB_PAD, yy - LAB_PAD, xx + bw + LAB_PAD, yy + bh + LAB_PAD], ld = [w.x, w.y, xx + bw, Math.max(yy + 8, Math.min(yy + bh - 8, w.y))];
+        if(overlaps(b, boxes) || hitsArc(b) || dotBoxes.some(function(d){ return b[0] < d[2] && b[2] > d[0] && b[1] < d[3] && b[3] > d[1]; })
+          || leaders.some(function(l){ return segHitsBox(l, b) || leadsClash(l, ld); })){ continue; }
+        x = xx; ry = yy; got = true;
+      }
+    }
+    c.el.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(ry) + 'px)';
+    boxes.push([x, ry, x + bw, ry + bh]);
+    leaders.push([w.x, w.y, x + bw, Math.max(ry + 8, Math.min(ry + bh - 8, w.y))]);
+    ry += bh + 8;
+  });
+  KID_CARDS.forEach(function(c){
+    if(!c.loose || !NARROW.matches){ return; }
+    c.el.style.display = 'none'; return;   // phones: Maxwell's card is in the panel under the map
+    var p = c.ll || P[c.k], at = C.Cartesian3.fromDegrees(p.lon, p.lat), w = fin && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
     if(!w){ c.el.style.display = 'none'; return; }
     c.el.style.display = 'block';
     var bw = c.el.offsetWidth, bh = c.el.offsetHeight, spot = null;
     // Around the place, nearest first: right, left, below, above, then the corners; joined by a leader.
-    for(var n = 0; n < KC_DIST.length && !spot; n++){
-      var d = KC_DIST[n];
+    var dists = KC_DIST.concat([480, 560, 650, 750]);   // Maxwell's cards may stand farther off: the venue leaders take the middle
+    for(var n = 0; n < dists.length && !spot; n++){
+      var d = dists[n];
       var cand = [[w.x + d, w.y - bh / 2], [w.x - d - bw, w.y - bh / 2], [w.x - bw / 2, w.y + d], [w.x - bw / 2, w.y - d - bh],
                   [w.x + d, w.y + d * 0.6], [w.x + d, w.y - d * 0.6 - bh], [w.x - d - bw, w.y + d * 0.6], [w.x - d - bw, w.y - d * 0.6 - bh],
                   [w.x - d - bw, w.y + d], [w.x + d, w.y + d], [w.x - d - bw, w.y - d - bh], [w.x + d, w.y - d - bh], [w.x - bw * 0.8, w.y + d], [w.x - bw * 0.2, w.y + d]];
@@ -1529,6 +1645,7 @@ function placeHead(boxes, r){
   var p = show && P[e.place], at = p && C.Cartesian3.fromDegrees(p.lon, p.lat), w = at && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
   // Phones: only the end summary; each step's headline is already under the map.
   // Phones at the end: the cards take the small map; the summary is in the card below.
+  if(fin && !NARROW.matches){ head.style.display = 'none'; head.dataset.i = ''; return; }   // the end: the story panel has the summary (Wil, Dec 23, 2026)
   if(!w || NARROW.matches || !fin && (rider.style.display === 'block' || truth.style.display === 'block')){   /* the post box has the corner; the caption under the map names the step */ head.style.display = 'none'; head.dataset.i = ''; return; }
   var key = fin ? 'end' : String(cur);
   if(head.dataset.i !== key){
@@ -1809,7 +1926,7 @@ function stats(){
   var vals = [
     ['', trumpFlights(), L('flights the log lists Trump on with Epstein')],
     ['', pageantsHeld(), L('pageants held while he owned them')],
-    ['red', minorsSeen(), L('contestants under 18, in the years ages are published')],
+    ['red', minorsSeen(), L('contestants under 18, where ages are listed')],
     ['amber', steps('said'), L('of his remarks quoted here')],
     ['red', steps('accused'), L('allegations shown here; he denies all')],
     ['red', upTo(['2023-05-09', '2024-01-26']), L('jury verdicts against him (Carroll, civil)')],
@@ -1946,12 +2063,18 @@ function backToVideo(){
   return '<div class="back"><h3>' + L('Back to where we started') + '</h3>'
     + '<p class="lbl">' + L('Steve Siebold, TikTok, December 24, 2025: "The smoking gun is Miss USA and Miss Teen USA, the pageants which Donald Trump owned for years."') + '</p>'
     + '<h4>' + L('What the record shows') + '</h4><ul>'
-    + '<li>' + L('<b>Children were there.</b> 10 contests on record with girls in them, or open to girls under 18, that Trump judged, hosted or owned, 1991–2015. In the five Miss Teen USA years with published ages, 18 to 33 of 51 contestants were under 18: 128 of 847 across his three pageants those years.') + '</li>'
-    + '<li>' + L('<b>Trump was there</b> at 4 of the 10: Look of the Year 1991 and 1992; American Dream 1993, open to 16- to 22-year-olds, where he socialized with contestants (Boston Globe); and Miss Teen USA 1997, where contestants, some 15, say he walked into their dressing room. He denies it.') + '</li>'
+    + '<li>' + L('<b>Children were there.</b> 22 contests on record with girls in them, or open to girls under 18, that Trump judged, hosted or owned, 1991–2015. In his 19 Miss Teen USA pageants, 1997–2015, 18 to 34 contestants a year were under 18: 520 of the 943 whose ages are listed. Five years have published age tables; for the other 14 this map counted from Wikipedia\'s state Miss Teen USA pages.') + '</li>'
+    + '<li>' + L('<b>Trump was there</b> at 4 of the 22: Look of the Year 1991 and 1992; American Dream 1993, open to 16- to 22-year-olds, where he socialized with contestants (Boston Globe); and Miss Teen USA 1997, where contestants, some 15, say he walked into their dressing room. He denies it.') + '</li>'
     + '<li>' + L('<b>Epstein</b> is logged on 8 flights with Trump, 1993–97, and is on record as a judge only at the American Dream pageants of 1993 and, disputed, 1996, by Houraney\'s account.') + '</li>'
     + '<li>' + L('<b>Siebold\'s own claims</b>: nothing found confirms he was a judge. Of the two names he gives, Wikipedia lists neither Billy Bush nor Nancy O\'Dell as host of Miss Teen USA in the years with published hosts; both hosted Miss USA.') + '</li>'
     + '<li>' + L('<b>No court</b> has found a crime by Trump at any of these contests. He denies every allegation. One civil jury found him liable for sexual abuse, of an adult, in a case unrelated to the pageants.') + '</li>'
-    + '</ul></div>';
+    + '</ul>' + phoneCards() + '</div>';
+}
+// Phones: the end map is too small for the cards; the same venue bars and Maxwell's card, here.
+function phoneCards(){
+  return '<div class="phonly"><h4>' + L('Children (under 18), share of contestants') + '</h4><div class="ab">'
+    + KID_CARDS.filter(function(c){ return !c.loose; }).sort(function(a, b){ return a.first - b.first; }).map(function(c){ return '<div class="pc1">' + c.el.innerHTML + '</div>'; }).join('') + '</div>'
+    + KID_CARDS.filter(function(c){ return c.loose; }).map(function(c){ return '<div class="kc mx pc2">' + c.el.innerHTML + '</div>'; }).join('') + '</div>';
 }
 // The chapter the story is in, kept at the top of the right panel on every step.
 function chapterList(curC){   // every chapter, each a link to its step
@@ -2551,7 +2674,7 @@ function begin(){ stopIntroVid(); $('intro').style.display = 'none'; s = 0; cur 
 $('introPlay').onclick = begin;
 $('introClose').onclick = function(){ stopIntroVid(); $('intro').style.display = 'none'; };
 // For the tour (tour-steps.js) and checks: set the scene each step explains.
-window.APP = {viewer:viewer, tab:showTab, pinPlace:pinPlace, outline:function(){ return outlineScreen; }, boxInRing:boxInRing,
+window.APP = {viewer:viewer, kc:function(){ return KID_CARDS; }, tab:showTab, pinPlace:pinPlace, outline:function(){ return outlineScreen; }, boxInRing:boxInRing,
   step:function(id){ setPlaying(false); unpin(); go(byId[id].i); },
   play:function(id){ unpin(); setFollow(true); s = spans[byId[id].i].s; cur = -1; setPlaying(true); enter(byId[id].i, true); },
   rate:function(r){ testRate = r; },

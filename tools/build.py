@@ -187,6 +187,13 @@ def people(ev):
     return out
 
 
+def teen_ages():
+    """Miss Teen USA state titleholders' ages at the national pageant, by year: this map's own count (Wikipedia state pages)."""
+    out = {}
+    for r in rows('teen_state_ages.csv'):
+        out.setdefault(r['year'], []).append([r['state'], r['age'], r['source']])
+    return out
+
 def pageants():
     # The pageants Trump owned, 1996-2015: [name, date (a day, or a year where the source gives only that), venue, city,
     # country, lat, lon, placed, contestants, under 18 (None: no ages published)]. Unplaced ones count but are not drawn.
@@ -289,7 +296,7 @@ def main():
     who = people(ev)
     jt = jet()
     body = json.dumps({'places': pl, 'events': ev, 'flows': fl, 'people': who, 'figures': fig, 'logs': lg, 'jet': jt, 'buildings': fp,
-                       'pageants': pageants()},
+                       'pageants': pageants(), 'teenAges': teen_ages()},
                       ensure_ascii=False, separators=(',', ':'))
     (ROOT / 'data.js').write_text('// Built by tools/build.py from data/. Do not edit.\nwindow.DATA = ' + body + ';\n', encoding='utf-8')
     print(f'{len(ev)} events, {len(fl)} flows, {sum(not l[5] for l in lg['legs'])} flights, {len(fp)} footprints, {len(body)//1024} KB')

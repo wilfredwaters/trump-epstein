@@ -105,3 +105,12 @@ python3 tests/test_build.py              # the build refuses bad rows
 - 2026-12-23: media/truth-2024-01-09.png is a screenshot of https://truthsocial.com/@realDonaldTrump/posts/111727606183781019 (shown as Jan 09, 2024, 8:19 PM; archive https://archive.ph/FK5Va), taken in Chrome. media/truth-2024-01-09-hl.png is the same with "I was never on Epstein's Plane" highlighted; the app shows it, labeled "highlight added", with a pointer to the plane on Trump's logged flights. Splash chapter entries styled as links.
 - 2026-12-23: Keul stop rewritten from PunchUp (Tom Latchem, June 29, 2026; archive.ph/t3pc0): her age set to 23 (her account there; was 24). Map quote: her line to NZZ as quoted by PunchUp. Narration step 11 updated.
 - 2026-12-23: bryan stop: "I just wish her well" (July 21, 2020) as map quote; whistleblower reports of concierge-style treatment at FPC Bryan (NBC News, Fox News, late 2025). End cards labelled as children per contest.
+
+## Miss Teen USA ages, 14 more years (December 23, 2026)
+
+- `data/teen_state_ages.csv`: for 1997–2006, 2008, 2010, 2012 and 2013, when Wikipedia has no national contestant table with ages, each of the 51 state "Miss <State> Teen USA" Wikipedia pages was read for the titleholder's age at the national pageant (the pages' Age column, footnoted "Age at the time of the Miss Teen USA pageant"). One row per state per year, with the page URL. `?` = age blank; `a/b` = two titleholders listed that year.
+- Counting rule: blank ages and years with two titleholders of differing ages (one under 18, one not) are left out; the denominator is the contestants with a listed age.
+- Result: 520 of 943 Miss Teen USA contestants with listed ages were under 18 across the 19 years (five years from the national tables, 14 from the state pages). Youngest 14: Nevada 1998, Idaho 2000, Kentucky 2012.
+- Limits: Wikipedia, not official records; ages are as the state pages give them. Each new stop shows the state-by-state list with links under "How this count was made".
+- Gathered with seven web-fetch passes; one pass skipped 2005 for nine states and was re-fetched.
+- New stops: teen99, teen00–teen06, teen08, teen10, teen12, teen13; new places palmsprings and rivercenter (coordinates as in pageants.csv).

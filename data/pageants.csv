@@ -36,22 +36,22 @@ Miss USA,2012-06-03,Planet Hollywood theater (The AXIS),"Paradise, Nevada",Unite
 Miss USA,2013-06-16,Planet Hollywood theater (The AXIS),"Paradise, Nevada",United States,36.11006,-115.17151,venue,51,0
 Miss USA,2014-06-08,River Center Arena,Baton Rouge,United States,30.44423,-91.19001,venue,51,0
 Miss USA,2015-07-12,River Center Arena,Baton Rouge,United States,30.44423,-91.19001,venue,51,0
-Miss Teen USA,1997-08-20,South Padre Island Convention Centre,South Padre Island,United States,26.10369,-97.16469,town,51,
-Miss Teen USA,1998-08-17,Hirsch Memorial Coliseum,Shreveport,United States,32.47676,-93.7894,venue,51,
-Miss Teen USA,1999-08-24,Hirsch Memorial Coliseum,Shreveport,United States,32.47676,-93.7894,venue,51,
-Miss Teen USA,2000-08-26,Hirsch Memorial Coliseum,Shreveport,United States,32.47676,-93.7894,venue,51,
-Miss Teen USA,2001-08-22,South Padre Island Convention Centre,South Padre Island,United States,26.10369,-97.16469,town,51,
-Miss Teen USA,2002-08-28,South Padre Island Convention Centre,South Padre Island,United States,26.10369,-97.16469,town,51,
-Miss Teen USA,2003-08-12,Palm Springs Convention Center,Palm Springs,United States,33.82585,-116.53797,venue,51,
-Miss Teen USA,2004-08-06,Palm Springs Convention Center,Palm Springs,United States,33.82585,-116.53797,venue,51,
-Miss Teen USA,2005-08-08,River Center,Baton Rouge,United States,30.44423,-91.19001,venue,51,
-Miss Teen USA,2006-08-15,Palm Springs Convention Center,Palm Springs,United States,33.82585,-116.53797,venue,51,
+Miss Teen USA,1997-08-20,South Padre Island Convention Centre,South Padre Island,United States,26.10369,-97.16469,town,45,23
+Miss Teen USA,1998-08-17,Hirsch Memorial Coliseum,Shreveport,United States,32.47676,-93.7894,venue,49,26
+Miss Teen USA,1999-08-24,Hirsch Memorial Coliseum,Shreveport,United States,32.47676,-93.7894,venue,45,22
+Miss Teen USA,2000-08-26,Hirsch Memorial Coliseum,Shreveport,United States,32.47676,-93.7894,venue,47,29
+Miss Teen USA,2001-08-22,South Padre Island Convention Centre,South Padre Island,United States,26.10369,-97.16469,town,47,27
+Miss Teen USA,2002-08-28,South Padre Island Convention Centre,South Padre Island,United States,26.10369,-97.16469,town,48,29
+Miss Teen USA,2003-08-12,Palm Springs Convention Center,Palm Springs,United States,33.82585,-116.53797,venue,51,25
+Miss Teen USA,2004-08-06,Palm Springs Convention Center,Palm Springs,United States,33.82585,-116.53797,venue,51,27
+Miss Teen USA,2005-08-08,River Center,Baton Rouge,United States,30.44423,-91.19001,venue,51,24
+Miss Teen USA,2006-08-15,Palm Springs Convention Center,Palm Springs,United States,33.82585,-116.53797,venue,51,28
 Miss Teen USA,2007-08-24,Pasadena Civic Auditorium,Pasadena,United States,34.14385,-118.14427,venue,51,33
-Miss Teen USA,2008-08-16,Atlantis Paradise Island,Nassau,Bahamas,25.08505,-77.32259,venue,51,
+Miss Teen USA,2008-08-16,Atlantis Paradise Island,Nassau,Bahamas,25.08505,-77.32259,venue,51,33
 Miss Teen USA,2009-07-31,Atlantis Paradise Island,Nassau,Bahamas,25.08505,-77.32259,venue,51,18
-Miss Teen USA,2010-07-24,Atlantis Paradise Island,Nassau,Bahamas,25.08505,-77.32259,venue,51,
+Miss Teen USA,2010-07-24,Atlantis Paradise Island,Nassau,Bahamas,25.08505,-77.32259,venue,51,32
 Miss Teen USA,2011-07-16,Atlantis Paradise Island,Nassau,Bahamas,25.08505,-77.32259,venue,51,28
-Miss Teen USA,2012-07-28,Atlantis Paradise Island,Nassau,Bahamas,25.08505,-77.32259,venue,51,
-Miss Teen USA,2013-08-10,Atlantis Paradise Island,Nassau,Bahamas,25.08505,-77.32259,venue,51,
+Miss Teen USA,2012-07-28,Atlantis Paradise Island,Nassau,Bahamas,25.08505,-77.32259,venue,50,34
+Miss Teen USA,2013-08-10,Atlantis Paradise Island,Nassau,Bahamas,25.08505,-77.32259,venue,51,33
 Miss Teen USA,2014-08-02,Atlantis Paradise Island,Nassau,Bahamas,25.08505,-77.32259,venue,51,31
 Miss Teen USA,2015-08-22,Atlantis Paradise Island,Nassau,Bahamas,25.08505,-77.32259,venue,51,18
