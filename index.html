@@ -609,7 +609,7 @@ function finishOf(e){
 }
 // A step whose places span the planet turns the globe once (s: seconds a turn; loop: keeps turning while paused there).
 // The sale: his 56 pageants in 12 countries, each venue labelled (Wil, Dec 23, 2026).
-var SPIN = {sold:{lon:-95, lat:30, km:12500, s:36, loop:true}}, SPIN_S = 6;   // lon: the turn starts squarely over the US (Wil, Dec 23, 2026)
+var SPIN = {sold:{lon:-95, lat:30, km:12500, s:36, loop:true}}, SPIN_S = 6;   // lon: the turn starts squarely over the US and goes east; STEP_VIEW.sold is the same view, so it never swings west first (Wil, Dec 23, 2026)
 function spinS(e){ return SPIN[e.id].s || SPIN_S; }
 E.forEach(function(e){
   var d = STEP_S + Math.min(READ_MAX_S, body(e).length / READ_CHARS_S);
@@ -719,7 +719,7 @@ function phoneView(v){ return v === VIEWS.end && NARROW.matches ? VIEWS.endPhone
 // Steps that need their own view.
 var STEP_VIEW = {bryan:{lon:-80, lat:33, km:3800, pitch:-90},   // room off New York for Epstein's 2011 email (Wil, Dec 23, 2026)
   jet:{lon:-110.4, lat:43.2, km:1500, pitch:-90}, fly93a:{lon:-77, lat:33.5, km:3000, pitch:-90}, fly93b:{lon:-77, lat:33.5, km:3000, pitch:-90}, fly94:{lon:-77.5, lat:34, km:3000, pitch:-90},
-  fly95:{lon:-77, lat:33.5, km:3000, pitch:-90}, fly97:{lon:-77, lat:33.5, km:3000, pitch:-90}, sold:{lon:-30, lat:22, km:17500, pitch:-90}, buys:{lon:-92, lat:30, km:7500, pitch:-90}};
+  fly95:{lon:-77, lat:33.5, km:3000, pitch:-90}, fly97:{lon:-77, lat:33.5, km:3000, pitch:-90}, sold:{lon:-95, lat:30, km:12500, pitch:-90}, buys:{lon:-92, lat:30, km:7500, pitch:-90}};
 var follow = true;
 function setFollow(on){ follow = on; $('follow').setAttribute('aria-pressed', on); }
 $('follow').onclick = function(){ setFollow(!follow); if(follow){ glideTo(restView(E[cur])); } };
