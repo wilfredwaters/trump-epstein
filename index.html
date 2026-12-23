@@ -1601,8 +1601,10 @@ over.appendChild(truth);
 var truthLine = null, TRUTH_HL = [438 / 579, 152 / 242];   // where the highlighted phrase ends in the picture
 function placeTruth(boxes){
   truthLine = null;
-  var e = E[cur], on = !ended && e.only === 'trump' && e.trip && !e.jet && !off.logs && plane.billboard.show && hotEvent == null;
-  var at = on && plane.position.getValue(viewer.clock.currentTime), w = at && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
+  var e = E[cur], on = !ended && e.only === 'trump' && e.trip && !e.jet && !off.logs && hotEvent == null;
+  // The plane while it flies; once the step's flights are drawn (or paused on the step), the middle of its last line.
+  var at = on && (plane.billboard.show ? plane.position.getValue(viewer.clock.currentTime) : lastLegMid(e));
+  var w = at && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
   if(!w){ truth.style.display = 'none'; return; }
   truth.style.display = 'block';
   truth.size = [truth.offsetWidth, truth.offsetHeight];   // measured each frame: the picture may still be loading
@@ -1613,6 +1615,16 @@ function placeTruth(boxes){
   // From under the phrase to just short of the plane.
   var ax = x + truth.size[0] * TRUTH_HL[0], ay = y + truth.size[1] - 2, dx = w.x - ax, dy = w.y - ay, d = Math.hypot(dx, dy);
   if(d > 40){ truthLine = [ax, ay, w.x - dx / d * 22, w.y - dy / d * 22]; }
+}
+function lastLegMid(e){
+  if(!fly1 || fly1.e !== e || !fly1.order.length){ return null; }
+  var o = fly1.order[fly1.order.length - 1], pts = o && o.r && o.r.pts;
+  if(!pts || pts.length < 2){ return null; }
+  // Halfway out: the point half as far from the start as the route's farthest point (a round trip's line comes back on itself).
+  var a = pts[0], far = 0, best = pts[0], gap = Infinity;
+  pts.forEach(function(p){ far = Math.max(far, C.Cartesian3.distance(p, a)); });
+  pts.forEach(function(p){ var g = Math.abs(C.Cartesian3.distance(p, a) - far / 2); if(g < gap){ gap = g; best = p; } });
+  return best;
 }
 function drawTruthLine(){
   if(!truthLine){ return; }
@@ -1879,10 +1891,11 @@ function guardScroll(){   // each new card: take focus back from any old frame, 
 }
 // A step's text. Text with ' || ' in it is a one-line lead, then the children chart, then the rest.
 function body(e){ return e.text.replace(' || ', ' '); }
-function storyText(e){
+function storyText(e, pics){
   var p = e.text.split(' || ');
-  if(p.length > 1){ return '<p class="lead1">' + esc(p[0]) + '</p>' + ageChart(e) + '<p>' + esc(p[1]) + '</p>' + giftCards(e); }
-  return '<p>' + esc(e.text) + '</p>' + giftCards(e) + ageChart(e);
+  pics = pics || '';
+  if(p.length > 1){ return '<p class="lead1">' + esc(p[0]) + '</p>' + ageChart(e) + '<p>' + esc(p[1]) + '</p>' + pics + giftCards(e); }
+  return '<p>' + esc(e.text) + '</p>' + pics + giftCards(e) + ageChart(e);
 }
 // The end of the story: back to the video it opened with, and what the record showed.
 function backToVideo(){
@@ -1924,14 +1937,16 @@ function card(){
   var e = E[cur], k = KIND[e.kind], closing = lastStep() && !quiet, key = closing ? 'closing' : [cur, ended, arrived, off.logs, pick].join();
   if((ended || closing) && key === cardKey){ return; }   // a redraw would restart the closing video
   cardKey = key;
-  var clips = e.media.map(function(m){ return media(m, closing); }).join('');
+  // Pictures (a document page, a photo) come straight after the text, ahead of the gift links; videos keep their place.
+  var pics = closing ? '' : e.media.filter(function(m){ return m.image; }).map(function(m){ return media(m, closing); }).join('');
+  var clips = e.media.filter(function(m){ return closing || !m.image; }).map(function(m){ return media(m, closing); }).join('');
   var lead = e.lead === 'transcript' && e.transcript;
   var tr = e.transcript ? '<details class="tr"' + (lead ? ' open' : '') + '><summary>' + L('Transcript') + '</summary><p class="lbl">' + esc(e.transcript[0]) + '</p>' + e.transcript.slice(1).map(function(x){ return '<p>' + esc(x) + '</p>'; }).join('') + '</details>' : '';
   $('card').innerHTML = '<div class="d">' + esc(when(e)) + '</div><h2><span class="k" style="background:' + k[1] + '">' + esc(k[0]) + '</span>' + esc(e.title) + '</h2>' + spineLine(e)
     + (lead ? tr + clips : '')
     + (e.quote && !lead ? '<blockquote class="qc">&ldquo;' + esc(e.quote[0]) + '&rdquo;<cite>' + esc(e.quote[1]) + '</cite></blockquote>' : '')
     + (lastStep() ? backToVideo() : '')
-    + (closing && !lead ? clips : '') + storyText(e) + nearFlight(e) + helpLine(e)
+    + (closing && !lead ? clips : '') + storyText(e, pics) + nearFlight(e) + helpLine(e)
     + chips(e) + (closing || lead ? '' : clips)
     + (lead ? '' : tr)
     + (e.flows.length ? '<p class="lbl">' + e.flows.map(function(fl){ return '<span style="color:' + fl.hue + '">' + (fl.f.tier === 'unverified' ? '─' : '━') + '</span> ' + esc(fl.f.label); }).join('<br>') + '</p>' : '')
@@ -2475,7 +2490,7 @@ s = total; setDone(E.length, false); cur = E.length - 1; ended = true; refresh()
 fly(VIEWS.end, 0);
 // A #step link opens that step at once (and lets a headless check reach it); otherwise the intro, after a beat.
 var hashStep = byId[location.hash.slice(1)];
-if(hashStep){ go(hashStep.i); }
+if(hashStep){ setFollow(true); s = spans[hashStep.i].s; cur = -1; setPlaying(true); enter(hashStep.i, true); }   // a #step link plays from that step
 setTimeout(function(){
   if(hashStep){ return; }
   $('introN').textContent = num(TLEGS.length);
@@ -2496,6 +2511,7 @@ window.APP = {viewer:viewer, tab:showTab, pinPlace:pinPlace, outline:function(){
   step:function(id){ setPlaying(false); unpin(); go(byId[id].i); },
   play:function(id){ unpin(); setFollow(true); s = spans[byId[id].i].s; cur = -1; setPlaying(true); enter(byId[id].i, true); },
   rate:function(r){ testRate = r; },
+  truth:function(){ var e = E[cur]; return {line:truthLine, fly:!!fly1, same:!!fly1 && fly1.e === e, n:fly1 && fly1.order.length, mid:!!lastLegMid(e)}; },
   state:function(){ return {cur:E[cur].id, s:s, playing:playing, ended:ended}; },
   flow:function(id){ var e = byId[id]; setPlaying(false); go(e.i); if(e.flows[0]){ pinFlow(e.flows[0]); } },
   reset:function(){ setPlaying(false); unpin(); showTab('legendPane'); showTab('tabNow'); hushed = true; go(E.length - 1); hushed = false; ended = true; arrived = false; fly(VIEWS.end, 1); }};
