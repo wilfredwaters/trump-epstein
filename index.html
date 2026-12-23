@@ -195,7 +195,7 @@ a{color:#8fc1ff}
 #truth p small{display:block;font-weight:500;font-size:10.5px;opacity:.9}
 @media (max-width:620px){#truth{width:170px;border-width:2px}#truth .ph{font-size:14px;padding:2px 5px 3px}#truth p{font-size:10px;padding:2px 5px}#truth p small{display:none}}
 /* The end: a card at each place of the 22 contests with girls, the share of contestants under 18 at each. */
-.kc{transition:opacity .6s}.kc.mx q.ep{color:#fff}.kc .rq{transition:opacity .6s;margin-bottom:4px}.kc.mx.mini{width:auto;max-width:150px;padding:2px 5px}.kc.mx.mini q{font-size:12px;margin:0}.kc.mx.mini.rep q{font-size:13px}.kc.mx.mini cite{font-size:9.5px;margin:0}.kc.mx.mini>b{font-size:11px}.kc .yrs{color:#9aa0a6;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kc.mx.rep q{font:normal 800 17px/1.25 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#fff}.kc.rep{border-color:#ff5c5c;border-left-color:#ff5c5c}.kc{position:absolute;left:0;top:0;pointer-events:none;width:184px;box-sizing:border-box;background:rgba(10,12,15,.9);border:1px solid #ffb020;border-left:4px solid #ffb020;border-radius:4px;padding:4px 7px;color:#e8eaed;font:12px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif}
+.kc{transition:opacity .6s}.kc.mx q.ep{color:#fff}.kc .rq{transition:opacity .6s;margin-bottom:4px}.tat{color:#ff8a80;margin:4px 0}.tat b{color:#ff3b30}.tat.no{color:#9aa0a6}.ab .yr.tr{color:#ff3b30;font-weight:700}.kc .tat{font-size:11px;margin:2px 0 0}.head.fin .big{font:700 15px/1.1 Georgia,serif;color:#ff6b60;margin:6px 0 0}.head.fin .big b{font-size:34px}.head.fin .big.am{color:#ffb020}.head.fin .bl{font-size:12px;font-weight:400;color:#e8eaed;margin:2px 0 0}.head.fin .tn{color:#ff3b30;font-size:18px}.head.fin .kn{color:#ffb020;font-size:18px}.kc.mx.mini{width:auto;max-width:150px;padding:2px 5px}.kc.mx.mini q{font-size:12px;margin:0}.kc.mx.mini.rep q{font-size:13px}.kc.mx.mini cite{font-size:9.5px;margin:0}.kc.mx.mini>b{font-size:11px}.kc .yrs{color:#9aa0a6;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kc.mx.rep q{font:normal 800 17px/1.25 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#fff}.kc.rep{border-color:#ff5c5c;border-left-color:#ff5c5c}.kc{position:absolute;left:0;top:0;pointer-events:none;width:184px;box-sizing:border-box;background:rgba(10,12,15,.9);border:1px solid #ffb020;border-left:4px solid #ffb020;border-radius:4px;padding:4px 7px;color:#e8eaed;font:12px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif}
 .kc>b{display:block;color:#ffb020;font-size:13px}.kc>s{display:block;text-decoration:none;color:#9aa0a6;font-size:11px;margin-bottom:2px}
 .kc:not(.mx){width:236px;padding:2px 6px}.kc:not(.mx)>b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kc:not(.mx)>b s{display:inline;text-decoration:none;color:#9aa0a6;font-weight:400;font-size:11px}.kc:not(.mx) .ab .row{margin:1px 0}.kc:not(.mx) .ab .v{width:auto;white-space:nowrap}.kc:not(.mx) .ab .bar{flex:1}@media (min-width:701px){body.endwide:not(.no-right){--dock-right-at:calc(var(--dock-right) / 2)}body.endwide:not(.no-right) #right{width:calc(var(--dock-right) / 2)}}
 .phonly{display:none}@media (max-width:700px){.phonly{display:block}.phonly .pc1{margin:6px 0}.phonly .pc1>b s{color:#9aa0a6;font-weight:400;text-decoration:none}.phonly .pc2{position:static;width:auto;margin:8px 0;pointer-events:auto}}
@@ -1206,6 +1206,27 @@ function pageantTip(g){
 }
 // Children and adults among contestants: amber under 18, gray 18 or older, striped where no ages are published.
 function pct(k, n){ var p = 100 * k / n; return (p > 0 && p < 1 ? '<1' : Math.round(p)) + '%'; }
+// Where the record places Trump at a contest with girls: marked on every card and summary of children (Wil, Dec 23, 2026).
+var TRUMP_AT = {
+  lookyear:'Judge and host: at events with the contestants, and in the front row at the final (The Guardian).',
+  lookyear92:'Host: contestants say they were told to dance for him on a yacht (The Guardian).',
+  american:'Host: he socialized with the contestants (Boston Globe).',
+  teen97:'Contestants, some 15, say he walked into their dressing room (BuzzFeed News). He denies it.'};
+function trumpAt(id){
+  if(TRUMP_AT[id]){ return '<p class="tat"><b>' + esc(L('Trump there.')) + '</b> ' + esc(L(TRUMP_AT[id])) + '</p>'; }
+  return CHAPTERS.indexOf(id) >= 0 ? '<p class="tat no">' + esc(L('No record found places Trump there.')) + '</p>' : '';
+}
+function trumpYears(ids){ return ids.filter(function(id){ return TRUMP_AT[id]; }).map(function(id){ return (SUB[id] || byId[id]).date.slice(0, 4); }); }
+// Across the 22 contests with girls: children where ages are listed, and where Trump was.
+function kidTotals(){
+  var k = 0, n = 0, c = 0;
+  CHAPTERS.forEach(function(id){
+    var pg = STEP_PG[id] && pageantOf(STEP_PG[id][0], STEP_PG[id][1]), ch = CHILD[id] || {};
+    var kk = pg ? pg.kids : ch.kids ? ch.kids[0] : null, nn = pg ? pg.n : ch.kids ? ch.kids[1] : null;
+    if(kk != null && nn){ k += kk; n += nn; c++; }
+  });
+  return {k:k, n:n, c:c, all:CHAPTERS.length, t:Object.keys(TRUMP_AT).length, avg:Math.round(k / c)};
+}
 // A pageant's tooltip: name and year, then the share of children (Wil, Dec 23, 2026). 'Title|detail'.
 function pgTip(g){
   var t = g.name + ' ' + g.date.slice(0, 4) + ', ' + g.city.replace(/,.*/, '');
@@ -1281,14 +1302,15 @@ function ageChart(e){
   if(c.unk){ unk = true; body += ageRow(L(c.unk[1]), null, c.unk[0] === '?' ? null : c.unk[0]) + kidLine(null, c.unk[0] === '?' ? null : c.unk[0], L(c.unk[1])); }
   if(c.elig){ body += '<p class="key">' + esc(L('Open to ages {a} to {b} ({who}).', {a:c.elig[0], b:c.elig[1], who:L(c.who)})) + '</p>'; }
   if(c.note){ body += '<p class="key">' + esc(L(c.note)) + '</p>'; }
-  if(body){ return '<div class="ab kids"><h3>' + L('Children at this event') + '</h3>' + body + ((pg || c.unk || c.kids) ? ageKey(unk) : '') + countHow(e) + '</div>'; }
+  if(body){ return '<div class="ab kids"><h3>' + L('Children at this event') + '</h3>' + trumpAt(e.id) + body + ((pg || c.unk || c.kids) ? ageKey(unk) : '') + countHow(e) + '</div>'; }
   if(e.id !== 'sold'){ return ''; }
   var teen = PAGE.filter(function(g){ return g.name === 'Miss Teen USA' && g.kids != null; }), yrs = teen.map(function(g){ return g.date.slice(0, 4); });
   var those = PAGE.filter(function(g){ return yrs.indexOf(g.date.slice(0, 4)) >= 0; });
   var kids = those.reduce(function(a, g){ return a + g.kids; }, 0), all = those.reduce(function(a, g){ return a + g.n; }, 0);
   var waf = PAGE.map(function(g){ return '<i class="' + (g.name !== 'Miss Teen USA' ? '' : g.kids == null ? 'unk' : 'kid') + '" data-tip="' + esc(pgTip(g)) + '"></i>'; }).join('');
   var ep = ''; for(var i = 0; i < 60; i++){ ep += '<i class="' + (i === 0 ? 'ep' : i === 1 ? 'ep2' : '') + '" data-tip="' + esc(i === 0 ? L('American Dream 1993|Epstein a judge, by George Houraney; Trump hosted it') : i === 1 ? L('American Dream 1996, the Bahamas|Epstein a judge, by Houraney; whether it was Trump\'s is disputed') : L('One of about 60 contests Trump judged, hosted or owned|The record does not say whether Epstein judged')) + '"></i>'; }
-  return '<div class="ab kids"><h3>' + L('Children at these pageants') + '</h3><h4>' + L('Miss Teen USA: under 18, where ages are listed') + '</h4>'
+  return '<div class="ab kids"><h3>' + L('Children at these pageants') + '</h3>'
+    + '<p class="tat"><b>' + esc(L('Trump there:')) + '</b> ' + esc(L('of his 19 Miss Teen USA pageants, the record places him at one, 1997, by contestants\' accounts. He denies them.')) + '</p><h4>' + L('Miss Teen USA: under 18, where ages are listed') + '</h4>'
     + teen.map(function(g){ return ageRow(g.date.slice(0, 4), g.kids, g.n); }).join('')
     + '<h4>' + L('All three of his pageants, 1997–2015') + '</h4>' + ageRow(L('3 pageants'), kids, all) + kidLine(kids, all, L('contestants whose ages are known')) + ageKey(false)
     + '<h4>' + L('His {n} pageants: what is known of ages', {n:PAGE.length}) + '</h4><div class="waf">' + waf + '</div>'
@@ -1543,8 +1565,13 @@ over.appendChild(head);
 // The headline sits above its place, kept on screen; the labels then avoid it.
 // At the end the box holds the story's summary, in bold, over Beirut.
 var ended = true, arrived = false;   // arrived: the story has just played to its end
-function summary(){
-  return '<small>' + L('Back to Siebold: "the smoking gun is Miss USA and Miss Teen USA"') + '</small>' + L('22 contests with girls that Trump judged, hosted or owned. In his 19 Miss Teen USA pageants, 520 of the 943 contestants whose ages are listed were under 18. Trump on site at 4 of the 22. No court has found a crime by him at any.');
+function summary(small){
+  var t = kidTotals();
+  if(small){ return '<b class="tn">' + t.t + '</b> ' + esc(L('of {a} contests with girls place Trump there', {a:t.all})) + ' · <b class="kn">' + pct(t.k, t.n) + '</b> ' + esc(L('children')); }
+  return '<small>' + L('Back to Siebold: "the smoking gun is Miss USA and Miss Teen USA"') + '</small>'
+    + '<div class="big"><b>' + t.t + '</b> ' + esc(L('of {a}', {a:t.all})) + '</div><div class="bl">' + esc(L('contests with girls where the record places Trump: Look of the Year 1991 and 1992, American Dream 1993, Miss Teen USA 1997 (he denies the 1997 accounts).')) + '</div>'
+    + '<div class="big am"><b>' + pct(t.k, t.n) + '</b> ' + esc(L('children')) + '</div><div class="bl">' + esc(L('{k} of the {n} contestants whose ages are listed were under 18, in {c} of the {a} contests: about {v} children a contest.', {k:num(t.k), n:num(t.n), c:t.c, a:t.all, v:t.avg})) + '</div>'
+    + '<small class="ft">' + esc(L('No court has found a crime by him at any.')) + '</small>';
 }
 // The step's quote, on the map: under the step's place, where the eye already is (Wil, Dec 23, 2026), joined by a
 // short leader; bottom left only when the step draws lines or flights, or the place is off screen. On phones it is in the card.
@@ -1573,12 +1600,18 @@ function grpRows(e){
     var k = pg ? pg.kids : c.kids ? c.kids[0] : null, n = pg ? pg.n : c.kids ? c.kids[1] : c.unk && c.unk[0] !== '?' ? +c.unk[0] : null;
     var key = [s.date.slice(0, 4), k, n].join();
     if(seen[key]){ return ''; } seen[key] = 1;
-    return ageRow(s.date.slice(0, 4), k, n);
+    var row = ageRow(s.date.slice(0, 4), k, n);
+    return TRUMP_AT[s.id] ? row.replace('<span class="yr">', '<span class="yr tr" title="' + esc(L('Trump there')) + '">') : row;
   }).join('');
+}
+function grpTrump(e){
+  var ids = e.sub.map(function(s){ return s.id; }), y = trumpYears(ids);
+  if(!ids.some(function(id){ return CHAPTERS.indexOf(id) >= 0; })){ return ''; }
+  return y.length ? '<p class="tat"><b>' + esc(L('Trump there:')) + '</b> ' + esc(y.join(', ')) + '</p>' : '<p class="tat no">' + esc(L('No record found places Trump at these.')) + '</p>';
 }
 function grpUnk(e){ return e.sub.some(function(s){ var pg = STEP_PG[s.id] && pageantOf(STEP_PG[s.id][0], STEP_PG[s.id][1]); return pg ? pg.kids == null : !(CHILD[s.id] || {}).kids; }); }
 function grpCard(e){
-  return '<b class="qh">' + esc(e.title) + '</b><div class="gown">' + esc(L(e.own)) + '</div><div class="ab">' + grpRows(e) + '</div>'
+  return '<b class="qh">' + esc(e.title) + '</b><div class="gown">' + esc(L(e.own)) + '</div><div class="ab">' + grpRows(e) + '</div>' + grpTrump(e)
     + '<cite>' + esc(L('Children (under 18), share of contestants. Each event in full in the panel.')) + '</cite>';
 }
 // Optional headline over a quote, when the words alone hide who it is about (Wil, Dec 23, 2026).
@@ -1630,11 +1663,11 @@ var KID_CARDS = (function(){
     by[key].rows.push(row);
   }
   var c92 = CHILD.lookyear92;
-  add('plaza', P.plaza, 'Look of the Year', L('New York, the Plaza'), {name:'1992', k:c92.kids[0], n:c92.kids[1], nt:L('Of the {n} who give their age on the broadcast.', {n:c92.kids[1]})});
+  add('plaza', P.plaza, 'Look of the Year', L('New York, the Plaza'), {name:'1992', id:'lookyear92', k:c92.kids[0], n:c92.kids[1], nt:L('Of the {n} who give their age on the broadcast.', {n:c92.kids[1]})});
   PAGE.filter(function(g){ return g.name === 'Miss Teen USA' && g.kids && g.placed !== 'none'; }).sort(function(a, b){ return a.t - b.t; }).forEach(function(g){
     var yr = g.date.slice(0, 4);
     add(g.lat + ',' + g.lon, {lat:g.lat, lon:g.lon}, 'Miss Teen USA', g.city.replace(/,.*/, '') === 'Nassau' ? L('The Bahamas') : g.city.replace(/,.*/, ''),
-      {name:yr, k:g.kids, n:g.n, nt:''});   // a short count (23/45) means ages listed for 45 of 51; the pop-up says so
+      {name:yr, id:Object.keys(STEP_PG).filter(function(id){ return STEP_PG[id][0] === 'Miss Teen USA' && STEP_PG[id][1] === yr; })[0], k:g.kids, n:g.n, nt:''});   // a short count (23/45) means ages listed for 45 of 51; the pop-up says so
   });
   return order.map(function(k){
     var c = by[k], el = document.createElement('div');
@@ -1647,7 +1680,8 @@ var KID_CARDS = (function(){
     // How many pageants there (Wil, Dec 23, 2026).
     var cnt = c.rows.length === 1 ? L('1 pageant') : L('{n} pageants', {n:c.rows.length});
     el.innerHTML = '<b>' + esc(c.town) + ' <s>' + esc(cnt) + '</s></b><div class="yrs">' + esc(c.contest + ' ' + when) + '</div><div class="ab">' + ageRow(L('<18'), kk, nn) + '</div>'
-      + c.rows.filter(function(r){ return r.nt; }).map(function(r){ return '<div class="nt">' + esc(r.nt) + '</div>'; }).join('');
+      + c.rows.filter(function(r){ return r.nt; }).map(function(r){ return '<div class="nt">' + esc(r.nt) + '</div>'; }).join('')
+      + (trumpYears(c.rows.map(function(r){ return r.id; })).length ? '<div class="tat"><b>' + esc(L('Trump there:')) + '</b> ' + esc(trumpYears(c.rows.map(function(r){ return r.id; })).join(', ')) + '</div>' : '');
     el.style.display = 'none';
     over.appendChild(el);
     return {k:k, ll:c.ll, el:el, rows:c.rows.length, first:+yrs[0]};
@@ -1708,7 +1742,7 @@ function stackKidCards(boxes, fin, mb){
   if(!kcHead){ kcHead = document.createElement('div'); kcHead.className = 'kch'; kcHead.textContent = L('Children (under 18), share of contestants'); over.appendChild(kcHead); }
   var list = KID_CARDS.filter(function(c){ return !c.loose; }).map(function(c){
     var p = c.ll || P[c.k], at = C.Cartesian3.fromDegrees(p.lon, p.lat);
-    return {c:c, ll:p, w:fin && !NARROW.matches && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at)};   // phones: the list is in the panel under the map (backToVideo)
+    return {c:c, ll:p, w:false};   // the end: one summary card instead of a card per venue (Wil, Dec 23, 2026); the venues' bars stay in the panel   // phones: the list is in the panel under the map (backToVideo)
   });
   list.forEach(function(o){ o.c.el.style.display = o.w ? 'block' : 'none'; });
   kcHead.style.display = 'none';
@@ -1836,12 +1870,12 @@ function placeHead(boxes, r){
   var p = show && P[e.place], at = p && C.Cartesian3.fromDegrees(p.lon, p.lat), w = at && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
   // Phones: only the end summary; each step's headline is already under the map.
   // Phones at the end: the cards take the small map; the summary is in the card below.
-  if(fin && !NARROW.matches || !fin && E[cur] && SPIN[E[cur].id]){ head.style.display = 'none'; head.dataset.i = ''; return; }   // the globe's turn: the caption under the map names it   // the end: the story panel has the summary (Wil, Dec 23, 2026)
-  if(!w || NARROW.matches || !fin && (rider.style.display === 'block' || truth.style.display === 'block')){   /* the post box has the corner; the caption under the map names the step */ head.style.display = 'none'; head.dataset.i = ''; return; }
-  var key = fin ? 'end' : String(cur);
+  if(!fin && E[cur] && SPIN[E[cur].id]){ head.style.display = 'none'; head.dataset.i = ''; return; }   // the end: one summary card on the map, Trump's attendance first (Wil, Dec 23, 2026)   // the globe's turn: the caption under the map names it   // the end: the story panel has the summary (Wil, Dec 23, 2026)
+  if(!fin && (!w || NARROW.matches) || !fin && (rider.style.display === 'block' || truth.style.display === 'block')){   /* the post box has the corner; the caption under the map names the step */ head.style.display = 'none'; head.dataset.i = ''; return; }
+  var key = fin ? 'end' + (NARROW.matches ? 's' : '') : String(cur);
   if(head.dataset.i !== key){
     head.dataset.i = key;
-    head.innerHTML = fin ? summary() : '<small>' + esc(when(e)) + '</small>' + esc(e.title);
+    head.innerHTML = fin ? summary(NARROW.matches) : '<small>' + esc(when(e)) + '</small>' + esc(e.title);
     head.classList.toggle('fin', fin);
     head.style.display = 'block';
     head.size = [head.offsetWidth, head.offsetHeight];
@@ -1850,7 +1884,7 @@ function placeHead(boxes, r){
   var bw = head.size[0], bh = head.size[1], W = over.clientWidth, mb = mapBounds();
   var hd = (e.place === HOME ? r : 8) + 14, ok0 = openK();
   if(!fin){ hd += Math.max(0, openPx(mb) / 2 - hd) * ok0; }
-  var x = Math.max(mb[0] + 8, Math.min(mb[1] - bw - 8, w.x - bw / 2)), y = Math.max(8, w.y - hd - bh);
+  var x = w ? Math.max(mb[0] + 8, Math.min(mb[1] - bw - 8, w.x - bw / 2)) : 0, y = w ? Math.max(8, w.y - hd - bh) : 0;
   // Always just above the place the map centers on, close up too: the eye stays there (Wil, Dec 23, 2026).
   // Slid along that row, nearest first, off any other place's dot it would cover (MCC beside the Capitol).
   if(!fin && !NARROW.matches){
@@ -1863,7 +1897,7 @@ function placeHead(boxes, r){
     }
   }
   if(fin){ x = mb[0] + EDGE_PX; y = over.clientHeight - bh - CREDIT_PX - 4; }   // the end: bottom left, so the cards keep the places
-  if(NARROW.matches){ var tb = $('tools').getBoundingClientRect(), ob = over.getBoundingClientRect(); x = Math.max(8, (W - bw) / 2); y = tb.bottom - ob.top + 6; }
+  if(NARROW.matches && !fin){ var tb = $('tools').getBoundingClientRect(), ob = over.getBoundingClientRect(); x = Math.max(8, (W - bw) / 2); y = tb.bottom - ob.top + 6; }
   head.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
   boxes.push([x, y, x + bw, y + bh]);
 }
@@ -2215,10 +2249,11 @@ function stats(){
     ['', trumpFlights(), L('flights the log lists Trump on with Epstein')],
     ['', pageantsHeld(), L('pageants held while he owned them')],
     ['red', minorsSeen(), L('contestants under 18, where ages are listed')],
+    ['red', upTo(Object.keys(TRUMP_AT).map(function(id){ return (SUB[id] || byId[id]).date; })), L('contests with girls where the record places Trump')],
     ['amber', steps('said'), L('of his remarks quoted here')],
     ['red', steps('accused'), L('allegations shown here; he denies all')],
     ['red', upTo(['2023-05-09', '2024-01-26']), L('jury verdicts against him (Carroll, civil)')],
-    ['blue', upTo(['2008-06-30', '2021-12-29']), L("convictions in Epstein's circle (Epstein, Maxwell)")]].filter(function(v, n){ return n !== 6; });
+    ['blue', upTo(['2008-06-30', '2021-12-29']), L("convictions in Epstein's circle (Epstein, Maxwell)")]].filter(function(v, n){ return n !== 7; });
   $('stats').innerHTML = vals.map(function(v, n){
     var ch = shown[n] != null && shown[n] !== v[1];
     var t = v[1] % 1 ? v[1].toFixed(1) : num(v[1]);
@@ -2374,7 +2409,8 @@ function backToVideo(){
     + '<p class="lbl">' + L('Steve Siebold, TikTok, December 24, 2025: "The smoking gun is Miss USA and Miss Teen USA, the pageants which Donald Trump owned for years."') + '</p>'
     + '<h4>' + L('What the record shows') + '</h4><ul>'
     + '<li>' + L('<b>Children were there.</b> 22 contests on record with girls in them, or open to girls under 18, that Trump judged, hosted or owned, 1991–2015. In his 19 Miss Teen USA pageants, 1997–2015, 18 to 34 contestants a year were under 18: 520 of the 943 whose ages are listed. Five years have published age tables; for the other 14 this map counted from Wikipedia\'s state Miss Teen USA pages.') + '</li>'
-    + '<li>' + L('<b>Trump was there</b> at 4 of the 22: Look of the Year 1991 and 1992; American Dream 1993, open to 16- to 22-year-olds, where he socialized with contestants (Boston Globe); and Miss Teen USA 1997, where contestants, some 15, say he walked into their dressing room. He denies it.') + '</li>'
+    + '<li>' + esc(L('Across the {c} contests whose ages are on record: {k} of {n} contestants under 18 ({p}), about {v} children a contest.', {c:kidTotals().c, k:num(kidTotals().k), n:num(kidTotals().n), p:pct(kidTotals().k, kidTotals().n), v:kidTotals().avg})) + '</li>'
+    + '<li class="tat">' + L('<b>Trump was there</b> at 4 of the 22: Look of the Year 1991 and 1992; American Dream 1993, open to 16- to 22-year-olds, where he socialized with contestants (Boston Globe); and Miss Teen USA 1997, where contestants, some 15, say he walked into their dressing room. He denies it.') + '</li>'
     + '<li>' + L('<b>Epstein</b> is logged on 8 flights with Trump, 1993–97, and is on record as a judge only at the American Dream pageants of 1993 and, disputed, 1996, by Houraney\'s account.') + '</li>'
     + '<li>' + L('<b>Siebold\'s own claims</b>: nothing found confirms he was a judge. Of the two names he gives, Wikipedia lists neither Billy Bush nor Nancy O\'Dell as host of Miss Teen USA in the years with published hosts; both hosted Miss USA.') + '</li>'
     + '<li>' + L('<b>No court</b> has found a crime by Trump at any of these contests. He denies every allegation. One civil jury found him liable for sexual abuse, of an adult, in a case unrelated to the pageants.') + '</li>'
@@ -2419,7 +2455,7 @@ $('chapbar').addEventListener('mouseleave', function(){ delete $('chapbar').data
 function grpPanel(e, k){
   $('card').innerHTML = '<div class="d">' + esc(when(e)) + '</div><h2><span class="k" style="background:' + k[1] + '">' + esc(k[0]) + '</span>' + esc(e.title) + '</h2>' + spineLine(e)
     + '<p>' + rich(e.text) + '</p>'
-    + '<div class="ab kids gsum"><h3>' + L('Children at these events') + '</h3><p class="gown">' + esc(L(e.own)) + '</p>' + grpRows(e) + ageKey(grpUnk(e)) + '</div>'
+    + '<div class="ab kids gsum"><h3>' + L('Children at these events') + '</h3><p class="gown">' + esc(L(e.own)) + '</p>' + grpTrump(e) + grpRows(e) + ageKey(grpUnk(e)) + '</div>'
     + '<nav class="gnav">' + e.sub.map(function(s){ return '<a href="#sub-' + s.id + '" data-sub="' + s.id + '">' + esc(s.date.slice(0, 4)) + '</a>'; }).join('') + '</nav>'
     + e.sub.map(function(s){
       var pics = s.media.filter(function(m){ return m.image; }).map(function(m){ return media(m, false); }).join('');
@@ -2833,6 +2869,9 @@ function narrWaiting(){
 function narrClock(i){
   var e = E[i];
   if(!playing || !e || !e.narr || narr.key == null || !narrBusy() || narr.el.readyState < 3 || narr.el.seeking){ return null; }
+  var now = performance.now();   // a voice that says it plays but doesn't move (a blocked or interrupted player) stops leading after a second
+  if(narr.el.currentTime !== narr.lastT){ narr.lastT = narr.el.currentTime; narr.lastMove = now; }
+  if(now - (narr.lastMove || 0) > 1000){ return null; }
   var t = NARR_LEAD_S;
   for(var k = 0; k < e.narr.length; k++){ if(e.narr[k][0] === narr.key){ return t + narr.el.currentTime; } t += e.narr[k][1]; }
   return null;
@@ -2840,11 +2879,11 @@ function narrClock(i){
 function narrTick(i, u, rate){
   var w = playing ? narrAt(i, u) : null;
   if(!w){ if(narrBusy()){ narr.el.pause(); } if(!playing || !E[i].narr.length || u > NARR_LEAD_S){ narrDone(); } return; }
-  if(narr.key !== w[0]){ narr.key = w[0]; narr.el.src = 'media/narration/' + w[0] + '.m4a'; narr.el.currentTime = w[1]; }
+  if(narr.key !== w[0]){ narr.lastMove = performance.now(); narr.key = w[0]; narr.el.src = 'media/narration/' + w[0] + '.m4a'; narr.el.currentTime = w[1]; }
   if(narr.el.playbackRate !== rate){ narr.el.playbackRate = rate; }
   var now = performance.now();   // drifted, or resumed after a seek: one seek at a time, never while loading
-  if(Math.abs(narr.el.currentTime - w[1]) > 0.75 && narr.el.readyState >= 3 && !narr.el.seeking && now - narr.seekAt > 1500){ narr.seekAt = now; narr.el.currentTime = w[1]; }
-  if(narr.el.paused){ var pr = narr.el.play(); if(pr && pr.catch){ pr.catch(function(){}); } }
+  if(Math.abs(narr.el.currentTime - w[1]) > 0.75 && narr.el.readyState >= 3 && !narr.el.seeking && now - narr.seekAt > 1500){ narr.seekAt = now; narr.el.currentTime = w[1]; narr.lastT = narr.el.currentTime; }   // our own seek is not the voice moving
+  if(narr.el.paused){ narr.lastMove = performance.now(); var pr = narr.el.play(); if(pr && pr.catch){ pr.catch(function(){}); } }
 }
 narr.el.addEventListener('ended', function(){ if(!narrAt(cur, stepU + 0.3)){ narrDone(); } });
 
