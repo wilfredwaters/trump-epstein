@@ -166,7 +166,7 @@ a{color:#8fc1ff}
 /* Videos and pictures under a step's text. */
 #card .vid{position:relative;width:100%;aspect-ratio:16/9;margin:6px 0 4px;background:#000}
 #card .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-#card .gifts{margin:10px 0 0}#card a.gift{display:inline-block;margin:0 6px 6px 0;padding:6px 10px;border:1px solid #5f6368;border-radius:4px;color:#e8eaed;text-decoration:none;font-size:13px}#card a.gift:hover{border-color:#e8eaed}#card h3.rdh{font-size:13px;margin:14px 0 2px;color:#e8eaed}#card .doc{width:100%;height:70vh;margin:6px 0 4px;background:#fff}#card .doc iframe{width:100%;height:100%;border:0}
+#card .gifts{margin:14px 0 12px}#card .gifts h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#ffb020;margin:0 0 6px}#card a.gift{display:block;margin:0 0 8px;padding:10px 12px 10px 14px;background:#f6f3ea;border-left:5px solid #ffb020;border-radius:3px;color:#121212;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.4);transition:transform .12s}#card a.gift:hover,#card a.gift:focus{transform:translateX(3px);background:#fff}#card a.gift .mast{display:block;font:700 13px/1.2 Georgia,'Times New Roman',serif;letter-spacing:.02em;color:#333}#card a.gift .ghl{display:block;font:700 17px/1.25 Georgia,'Times New Roman',serif;margin:3px 0 5px;color:#121212}#card a.gift .meta{display:block;font-size:12px;color:#555}#card a.gift .free{display:inline-block;background:#121212;color:#ffb020;font-weight:700;font-size:11px;padding:1px 6px;border-radius:2px;margin-right:6px;letter-spacing:.04em}#card h3.rdh{font-size:13px;margin:14px 0 2px;color:#e8eaed}#card .doc{width:100%;height:70vh;margin:6px 0 4px;background:#fff}#card .doc iframe{width:100%;height:100%;border:0}
 #big{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.92);display:none;overflow:auto;cursor:zoom-out}#big img{display:block;max-width:none;width:min(1400px,100%);margin:0 auto}#big button{position:fixed;top:10px;right:14px;font-size:18px}
 #card .pic{display:block;margin:6px 0 4px}#card .pic img{display:block;max-width:100%;max-height:70vh;height:auto;margin:0 auto;background:#111}
 #langBtn{float:right;width:max-content;justify-self:end;margin:0 0 6px 10px;padding:6px 14px 6px 11px;min-height:36px;font:700 15px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#fff;background:#1a73e8;border:2px solid #fff;border-radius:999px;box-shadow:0 0 0 3px rgba(26,115,232,.45),0 2px 8px rgba(0,0,0,.4);cursor:pointer;opacity:1}
@@ -1668,6 +1668,23 @@ document.addEventListener('click', function(ev){
   b.querySelector('img').src = a.dataset.big; b.querySelector('img').alt = a.querySelector('img').alt; b.style.display = 'block'; b.querySelector('button').focus();
 });
 document.addEventListener('keydown', function(ev){ if(ev.key === 'Escape' && $('big')){ $('big').style.display = 'none'; } });
+// NYT and WSJ gift links (Wil's subscriptions): free to read, open in a new tab, so they get a card of their own.
+var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function giftCards(e){
+  if(!e.gift || !e.gift.length){ return ''; }
+  var day = function(g){ var m = g.label.match(/\(([^)]*\d{4})\)/), d = g.url.match(/\/(\d{4})\/(\d{2})\/(\d{2})\//); return m ? Date.parse(m[1]) : d ? Date.UTC(+d[1], +d[2] - 1, +d[3]) : 0; };
+  var gs = e.gift.slice().sort(function(a, b){ return day(a) - day(b); });   // oldest first: the original story leads
+  return '<div class="gifts"><h3>' + L('Read the reporting free') + '</h3>' + gs.map(function(g){
+    var wsj = /wsj\.com/.test(g.url), mast = wsj ? 'The Wall Street Journal' : 'The New York Times';
+    var hl = g.label.replace(/\s*\(gift link\)\s*$/i, '').replace(/^Read (the )?(The )?(New York Times|Wall Street Journal)\s*/i, '');
+    var yr = (hl.match(/^\(([^)]*\d{4})\)/) || [])[1]; hl = hl.replace(/^\([^)]*\d{4}\)\s*/, '').replace(/^:\s*/, '');
+    hl = hl.charAt(0).toUpperCase() + hl.slice(1);
+    var d = g.url.match(/\/(\d{4})\/(\d{2})\/(\d{2})\//), when = '';
+    if(yr){ when = yr; } else if(d){ when = MONTHS[+d[2] - 1] + ' ' + (+d[3]) + ', ' + d[1]; }
+    return '<a class="gift" href="' + esc(g.url) + '" target="_blank" rel="noopener"><span class="mast">' + mast + (when ? ' &middot; ' + esc(when) : '') + '</span>'
+      + '<span class="ghl">' + esc(hl) + '</span><span class="meta"><span class="free">' + L('FREE') + '</span>' + L('Gift link, no subscription needed. Opens in a new tab') + ' &#8599;</span></a>';
+  }).join('') + '</div>';
+}
 function card(){
   var e = E[cur], k = KIND[e.kind], closing = lastStep() && !quiet, key = closing ? 'closing' : [cur, ended, arrived, off.logs, pick].join();
   if((ended || closing) && key === cardKey){ return; }   // a redraw would restart the closing video
@@ -1678,12 +1695,11 @@ function card(){
   $('card').innerHTML = '<div class="d">' + esc(when(e)) + '</div><h2><span class="k" style="background:' + k[1] + '">' + esc(k[0]) + '</span>' + esc(e.title) + '</h2>'
     + (lead ? tr + clips : '')
     + (e.quote && !lead ? '<blockquote class="qc">&ldquo;' + esc(e.quote[0]) + '&rdquo;<cite>' + esc(e.quote[1]) + '</cite></blockquote>' : '')
-    + (closing && !lead ? clips : '') + '<p>' + esc(e.text) + '</p>' + ageChart(e) + nearFlight(e) + helpLine(e)
+    + (closing && !lead ? clips : '') + '<p>' + esc(e.text) + '</p>' + giftCards(e) + ageChart(e) + nearFlight(e) + helpLine(e)
     + chips(e) + (closing || lead ? '' : clips)
     + (lead ? '' : tr)
     + (e.flows.length ? '<p class="lbl">' + e.flows.map(function(fl){ return '<span style="color:' + fl.hue + '">' + (fl.f.tier === 'unverified' ? '─' : '━') + '</span> ' + esc(fl.f.label); }).join('<br>') + '</p>' : '')
     + '<ol class="src">' + e.sources.map(function(x){ return '<li><a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a></li>'; }).join('') + '</ol>'
-    + (e.gift ? '<p class="gifts">' + e.gift.map(function(g){ return '<a class="gift" href="' + esc(g.url) + '" target="_blank" rel="noopener">' + esc(g.label) + ' &#8599;</a>'; }).join('') + '</p>' : '')
     + (e.read ? '<h3 class="rdh">' + L('Read the coverage') + '</h3>' + media(e.read, false) : '')
     + '<p class="lbl">' + L('Step {n} of {all}', {n:cur + 1, all:E.length}) + '</p>';
   $('caption').innerHTML = '<span class="d">' + esc(when(e)) + '</span>' + esc(e.title) + (e.legs && !off.logs ? '<span class="lbl" id="tick"></span>' : '');
