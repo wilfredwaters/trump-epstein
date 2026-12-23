@@ -1550,6 +1550,18 @@ function summary(){
 // short leader; bottom left only when the step draws lines or flights, or the place is off screen. On phones it is in the card.
 var QUOTE_AT = {bryan:'whitehouse'};
 var QUOTE_CARDS = {};   // steps whose quotes are cards by their places instead of the quote box   // quotes said at a place on the map: shown from it
+// Desktop: the headline and the quote hug the step's place while the camera flies in, then part vertically, opening
+// a square of map round the place as high as the cards are wide, so its name and surroundings show (Wil, Dec 23, 2026).
+var OPEN_AFTER_S = 2.4, OPEN_S = 0.7, openFrom = -1e9;
+function openK(){
+  if(NARROW.matches || ended){ return 0; }
+  var now = performance.now();
+  // Not while the camera still flies in: parting starts 0.3 s after it arrives, at the soonest.
+  if(glide || viewer.camera._currentFlight){ openFrom = Math.max(openFrom, now - (OPEN_AFTER_S - 0.3) * 1000); }
+  var t = ((now - openFrom) / 1000 - OPEN_AFTER_S) / OPEN_S;
+  return t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
+}
+function openPx(mb){ return Math.round(Math.min(340, (mb[1] - mb[0]) * 0.6)); }   // the square's side: the cards' width
 var quoteBox = document.createElement('div');
 quoteBox.id = 'quote';
 $('map').appendChild(quoteBox);
@@ -1585,8 +1597,10 @@ function placeQuote(boxes){
   var qk = QUOTE_AT[e.id] || (!e.flows.length && !e.trip && e.place), qp = qk && P[qk], qa = qp && C.Cartesian3.fromDegrees(qp.lon, qp.lat), qw = qa && seen(qa) && C.SceneTransforms.worldToWindowCoordinates(scene, qa);
   if(qw){
     quoteBox.style.maxWidth = Math.round(Math.min(340, (mb[1] - mb[0]) * 0.6)) + 'px'; quoteBox.style.bottom = 'auto';
-    var qb = quoteBox.getBoundingClientRect(), qx = Math.max(mb[0] + 8, Math.min(mb[1] - qb.width - 8, qw.x - qb.width / 2)), qy = qw.y + 34;
-    if(qy + qb.height > over.clientHeight - 30){ qy = Math.max(8, qw.y - 34 - qb.height); }
+    var qb = quoteBox.getBoundingClientRect(), qx = Math.max(mb[0] + 8, Math.min(mb[1] - qb.width - 8, qw.x - qb.width / 2));
+    var qd = 34 + Math.max(0, openPx(mb) / 2 - 34) * openK(), qy = qw.y + qd;
+    if(qy + qb.height > over.clientHeight - 30){ qy = Math.min(qy, over.clientHeight - 30 - qb.height); }   // parting stops at the map's foot
+    if(qy < qw.y + 34){ qy = Math.max(8, qw.y - qd - qb.height); }
     quoteBox.style.left = Math.round(qx) + 'px'; quoteBox.style.top = Math.round(qy) + 'px';
     leaders.push([qw.x, qw.y, Math.max(qx + 10, Math.min(qx + qb.width - 10, qw.x)), qy > qw.y ? qy : qy + qb.height]);
     boxes.push([qx, qy, qx + qb.width, qy + qb.height]);
@@ -1834,7 +1848,9 @@ function placeHead(boxes, r){
   }
   head.style.display = 'block';
   var bw = head.size[0], bh = head.size[1], W = over.clientWidth, mb = mapBounds();
-  var x = Math.max(mb[0] + 8, Math.min(mb[1] - bw - 8, w.x - bw / 2)), y = Math.max(8, w.y - (e.place === HOME ? r : 8) - 14 - bh);
+  var hd = (e.place === HOME ? r : 8) + 14, ok0 = openK();
+  if(!fin){ hd += Math.max(0, openPx(mb) / 2 - hd) * ok0; }
+  var x = Math.max(mb[0] + 8, Math.min(mb[1] - bw - 8, w.x - bw / 2)), y = Math.max(8, w.y - hd - bh);
   // Always just above the place the map centers on, close up too: the eye stays there (Wil, Dec 23, 2026).
   // Slid along that row, nearest first, off any other place's dot it would cover (MCC beside the Capitol).
   if(!fin && !NARROW.matches){
@@ -1850,6 +1866,7 @@ function placeHead(boxes, r){
   if(NARROW.matches){ var tb = $('tools').getBoundingClientRect(), ob = over.getBoundingClientRect(); x = Math.max(8, (W - bw) / 2); y = tb.bottom - ob.top + 6; }
   head.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
   boxes.push([x, y, x + bw, y + bh]);
+  if(!fin && !NARROW.matches && ok0 > 0 && w.y - (y + bh) > 30){ leaders.push([w.x, w.y - 8, Math.max(x + 10, Math.min(x + bw - 10, w.x)), y + bh]); }   // parted: a leader back to its place
 }
 // Tags near each line's end: the distance where it was felt or recorded, the toll at a hospital, the dead by country.
 var tags = {}, TAG_AT = 0.94;
@@ -2868,6 +2885,7 @@ function enter(i, animate){
   cur = i;
   stepU = animate && playing ? 0 : Infinity;
   if(i !== was || animate){
+    openFrom = performance.now();
     setDone(i, animate && playing);
     if(follow){ glideTo(E[i].stages && playing ? stageView(E[i], 0) : viewOf(E[i], E[i].split && playing)); }
     if(!E[i].roster){ pulse(E[i].place); } else { hlFrom = -1e9; }   // a step of people has no one place
