@@ -28,7 +28,7 @@ def add_line(name, line):
 
 ok = run(lambda d: None)
 assert ok.returncode == 0, ok.stderr
-assert '70 events' in ok.stdout, ok.stdout
+assert '59 events' in ok.stdout, ok.stdout
 
 bad = run(add_line('flows.csv', 'spa,maralago>nowhereland,record,network,"nowhere",'))
 assert bad.returncode != 0 and 'bad legs' in bad.stderr, bad.stderr
@@ -60,5 +60,8 @@ assert answer.returncode != 0 and 'no answer' in answer.stderr, answer.stderr
 
 page = run(add_line('scans.csv', '2001-01-01,1,TEB,PBI,79,2.4'))
 assert page.returncode != 0 and 'no such flight' in page.stderr, page.stderr
+
+group = run(add_line('events.csv', 'zz,2026-12-31,,files,doj,T,X,A|https://example.org,,,,,,,,,nogroup'))
+assert group.returncode != 0 and 'unknown group' in group.stderr, group.stderr
 
 print('build tests pass')

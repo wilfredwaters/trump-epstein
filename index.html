@@ -11,6 +11,7 @@
 <script src="i18n.js"></script>
 <script src="dock.js"></script>
 <script src="data.js"></script>
+<script src="narration.js"></script>
 <script src="tour.js" defer></script>
 <script src="tour-steps.js" defer></script>
 <script src="search.js" defer></script>
@@ -38,6 +39,7 @@ a{color:#8fc1ff}
 #tools button{width:100%;padding:6px 4px}
 #follow[aria-pressed="true"]{background:var(--gold);color:#111;border-color:var(--gold)}
 #nav{position:absolute;right:10px;bottom:34px;z-index:5;display:grid;grid-template-columns:repeat(3,34px);gap:3px}
+#baseMenu{position:absolute;right:10px;bottom:34px;z-index:6;background:rgba(20,23,28,.97);border:1px solid #3a4048;border-radius:4px;padding:4px;max-height:70%;overflow:auto;font:12px/1.3 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif}#baseMenu button{display:block;width:100%;text-align:left;background:none;border:0;color:#e8eaed;padding:4px 10px;border-radius:3px;cursor:pointer;white-space:nowrap}#baseMenu button:hover{background:#2a2f36}#baseMenu button[aria-checked=true]{color:#ffb020;font-weight:700}#baseMenu small{color:#9aa0a6;font-weight:400}
 #nav button{width:34px;height:34px;padding:0;font-size:16px;line-height:1;background:rgba(35,39,45,.92)}
 #note{position:absolute;top:10px;right:142px;z-index:6;max-width:280px;background:#fff;color:#222;padding:8px 10px;border-radius:6px;font-size:13px}
 #note[hidden]{display:none}
@@ -117,12 +119,21 @@ a{color:#8fc1ff}
 #detIn .it p{margin:2px 0}
 #about,#intro{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.66);display:none;align-items:center;justify-content:center;padding:16px}
 #quote{position:absolute;left:0;bottom:14px;z-index:4;max-width:440px;box-sizing:border-box;background:rgba(17,19,22,.9);border-left:4px solid var(--gold);border-radius:4px;padding:10px 14px;font:italic 18px/1.35 Georgia,'Times New Roman',serif;color:#fff;pointer-events:none}
+#quote .qh,.qc .qh{display:block;font:bold 15px/1.25 sans-serif;color:var(--gold);text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
 #quote cite,.qc cite{display:block;font:normal 12px/1.3 sans-serif;color:var(--muted);margin-top:6px}
 .qc{display:none;margin:8px 0;padding:6px 10px;border-left:4px solid var(--gold);font:italic 16px/1.35 Georgia,'Times New Roman',serif}
 .near{color:#d7c4ff}
 .tr{margin:8px 0;padding:6px 10px;border:1px solid var(--line);border-radius:6px}.tr summary{cursor:pointer;font-weight:700}.tr p{margin:6px 0}
 .ttv{background:#000;border-radius:6px;margin-top:8px;text-align:center}.ttv video{display:block;margin:0 auto;width:100%;max-width:360px;max-height:70vh;aspect-ratio:9/16;background:#000}.tt{background:#000;border:1px solid var(--line);border-radius:6px;padding:12px;margin-top:8px}.ttgo{display:inline-block;text-decoration:none;font-size:15px;padding:8px 14px;background:#fe2c55;color:#fff;border:0;border-radius:6px;font-weight:700}
 @media (max-width:700px){#quote{display:none!important}.qc{display:block}}
+#quote .q2,.qc .q2{margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.25);font:normal 800 21px/1.25 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#fff}.qc .q2{font-size:18px}
+/* The sale's globe: a label at each venue. Amber where girls under 18 competed. */
+.vlab{position:absolute;left:0;top:0;pointer-events:none;background:rgba(10,12,15,.88);border-left:3px solid #ff5ad1;border-radius:3px;padding:2px 5px;color:#e8eaed;font:10.5px/1.25 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;white-space:nowrap}
+.vlab b{color:#fff}.vlab i{font-style:normal;color:#9aa0a6}.vlab em{font-style:normal;font-weight:700;color:#ffb020}.vlab.kid{border-left-color:#ffb020}
+/* A folded stop: one card on the map, each event's share of children and who owned it; each event in turn in the panel. */
+#quote.grp{font:13px/1.3 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;min-width:280px}#quote.grp .ab{margin:4px 0 0}#quote.grp .ab .yr,#card .gsum .yr{width:40px;color:#e8eaed}#quote.grp .ab .v{width:76px}
+.gown{font-weight:700;color:#fff;margin:0 0 6px}#card .gsum{border:1px solid #ffb020;border-radius:6px;padding:8px 10px}#card .gnav{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 10px}#card .gnav a{padding:1px 7px;border:1px solid #5f6368;border-radius:3px;color:#e8eaed;font-size:12px;text-decoration:none}#card .gnav a:hover{border-color:#ffb020;color:#ffb020}
+#card section.sub{border-top:2px solid #ffb020;margin:16px 0 0;padding:10px 0 0}#card section.sub h3.subh{margin:2px 0 6px;font-size:17px;color:#fff}.qc.qs{display:block}
 #about .box{background:var(--bg);border:1px solid var(--line);max-width:760px;max-height:85vh;overflow:auto;border-radius:10px;padding:18px 22px}
 #about h2{font:700 20px Georgia,'Times New Roman',serif;margin:0 0 8px}#about h3{font-size:15px;margin:16px 0 4px}
 #about table{border-collapse:collapse;font-size:12px;margin:4px 0 8px}
@@ -173,7 +184,7 @@ a{color:#8fc1ff}
 #langBtn{float:right;width:max-content;justify-self:end;margin:0 0 6px 10px;padding:6px 14px 6px 11px;min-height:36px;font:700 15px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#fff;background:#1a73e8;border:2px solid #fff;border-radius:999px;box-shadow:0 0 0 3px rgba(26,115,232,.45),0 2px 8px rgba(0,0,0,.4);cursor:pointer;opacity:1}
 #langBtn::before{content:'\1F310\00A0'}
 #langBtn:hover{background:#1557b0}
-#card .vlab{font-size:12px;color:#9aa0a6;margin:0 0 8px}
+.mlab{font-size:12px;color:#9aa0a6;margin:0 0 8px}
 .ab{margin:8px 0 12px;font-size:12px}
 .ab .how{margin:8px 0 0}.ab .how summary{cursor:pointer;color:#ffb020;font-weight:700}.ab ol.ages{columns:3;column-gap:12px;padding-inline-start:18px;margin:6px 0;font-size:11.5px}.ab ol.ages li{break-inside:avoid}.ab ol.ages a{color:#cfd3d8}.ab ol.ages li.u18 b{color:#ffb020}.ab ol.ages li.na b{color:#9aa0a6;font-weight:400}@media (max-width:620px){.ab ol.ages{columns:2}}
 /* While a plane flies Trump in the log: his 2024 post saying he never was on it, in the map's top left, pointing at the plane. */
@@ -184,7 +195,7 @@ a{color:#8fc1ff}
 #truth p small{display:block;font-weight:500;font-size:10.5px;opacity:.9}
 @media (max-width:620px){#truth{width:170px;border-width:2px}#truth .ph{font-size:14px;padding:2px 5px 3px}#truth p{font-size:10px;padding:2px 5px}#truth p small{display:none}}
 /* The end: a card at each place of the 22 contests with girls, the share of contestants under 18 at each. */
-.kc{position:absolute;left:0;top:0;pointer-events:none;width:184px;box-sizing:border-box;background:rgba(10,12,15,.9);border:1px solid #ffb020;border-left:4px solid #ffb020;border-radius:4px;padding:4px 7px;color:#e8eaed;font:12px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif}
+.kc{transition:opacity .6s}.kc.mx q.ep{color:#fff}.kc .rq{transition:opacity .6s;margin-bottom:4px}.kc .yrs{color:#9aa0a6;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kc.mx.rep q{font:normal 800 17px/1.25 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#fff}.kc.rep{border-color:#ff5c5c;border-left-color:#ff5c5c}.kc{position:absolute;left:0;top:0;pointer-events:none;width:184px;box-sizing:border-box;background:rgba(10,12,15,.9);border:1px solid #ffb020;border-left:4px solid #ffb020;border-radius:4px;padding:4px 7px;color:#e8eaed;font:12px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif}
 .kc>b{display:block;color:#ffb020;font-size:13px}.kc>s{display:block;text-decoration:none;color:#9aa0a6;font-size:11px;margin-bottom:2px}
 .kc:not(.mx){width:236px;padding:2px 6px}.kc:not(.mx)>b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kc:not(.mx)>b s{display:inline;text-decoration:none;color:#9aa0a6;font-weight:400;font-size:11px}.kc:not(.mx) .ab .row{margin:1px 0}.kc:not(.mx) .ab .v{width:auto;white-space:nowrap}.kc:not(.mx) .ab .bar{flex:1}@media (min-width:701px){body.endwide:not(.no-right){--dock-right-at:calc(var(--dock-right) / 2)}body.endwide:not(.no-right) #right{width:calc(var(--dock-right) / 2)}}
 .phonly{display:none}@media (max-width:700px){.phonly{display:block}.phonly .pc1{margin:6px 0}.phonly .pc1>b s{color:#9aa0a6;font-weight:400;text-decoration:none}.phonly .pc2{position:static;width:auto;margin:8px 0;pointer-events:auto}}
@@ -273,8 +284,9 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
     <button type="button" data-nav="left" title="Turn left" aria-label="Turn left">&#8634;</button><button type="button" data-nav="up" title="Pan north" aria-label="Pan up">&#9650;</button><button type="button" data-nav="right" title="Turn right" aria-label="Turn right">&#8635;</button>
     <button type="button" data-nav="west" title="Pan left" aria-label="Pan left">&#9664;</button><button type="button" data-nav="north" title="North up, look down" aria-label="North up">N</button><button type="button" data-nav="east" title="Pan right" aria-label="Pan right">&#9654;</button>
     <button type="button" data-nav="in" title="Zoom in" aria-label="Zoom in">+</button><button type="button" data-nav="down" title="Pan south" aria-label="Pan down">&#9660;</button><button type="button" data-nav="out" title="Zoom out" aria-label="Zoom out">&minus;</button>
-    <button type="button" data-nav="tiltup" title="Tilt toward the horizon" aria-label="Tilt up">&#8599;</button><span></span><button type="button" data-nav="tiltdown" title="Look straight down" aria-label="Tilt down">&#8601;</button>
+    <button type="button" data-nav="tiltup" title="Tilt toward the horizon" aria-label="Tilt up">&#8599;</button><button type="button" id="baseBtn" title="Basemap" aria-label="Choose the basemap" aria-haspopup="true" aria-expanded="false">&#9638;</button><button type="button" data-nav="tiltdown" title="Look straight down" aria-label="Tilt down">&#8601;</button>
   </div>
+  <div id="baseMenu" role="menu" aria-label="Basemap" hidden></div>
   <div id="note" role="status" hidden></div>
 </div>
 <div id="tip" hidden></div>
@@ -352,7 +364,7 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
   <ul><li>News reports from NBC, CBS, ABC, AP, CNN, CBC and Entertainment Tonight, embedded from YouTube without cookies. The View (2006) clip is ABC's broadcast uploaded by a YouTube user; the Fahrenheit 11/9 trailer and Jimmy Kimmel Live are opinion, labeled so. None plays during the story; each plays when pressed.</li></ul>
   <h3>Every step and its sources</h3>
   <table id="srcTable"></table>
-  <p>Imagery: Esri World Imagery (Esri, Maxar, Earthstar Geographics). Places: © OpenStreetMap contributors and Overture Maps. Pageant dates: Wikipedia. Videos: the broadcasters named under each. Built on CesiumJS.</p>
+  <p>Basemap: Esri World Topographic (Esri, HERE, Garmin, FAO, NOAA, USGS, © OpenStreetMap contributors) unless another is picked with the map's basemap button; each credits its sources on the map. Places: © OpenStreetMap contributors and Overture Maps. Pageant dates: Wikipedia. Videos: the broadcasters named under each. Built on CesiumJS.</p>
   <p><button id="closeAbout" type="button">Close</button></p>
 </div></div>
 
@@ -373,6 +385,9 @@ var FINISH_SHARE = 0.08, CLUSTER_SHARE = 0.35;
 // Lines converging on one place from very different distances draw near to far, in stages.
 var STAGE_RATIO = 2.5;
 var GLIDE_S = 2.2, DRAW_S = 2.2;                   // the camera's turn, then the lines draw
+// Her move's step, seconds in while playing (paused: all shown). Same order as the end's END_SEQ (Wil, Dec 23, 2026):
+// Trump's words on arrival, the prison she left, her line drawn, the camp, Epstein's 2011 email, her reply.
+var STEP_EMAILS = {bryan:{tallahassee:1.2, bryan:GLIDE_S + DRAW_S + 0.2, mcc:GLIDE_S + DRAW_S + 2.2, reply:GLIDE_S + DRAW_S + 4.8, hold:10}};
 var ROUTE_DRAW_S = 4;                              // a voyage draws slower: it is a journey
 var ARC_RISE = 0.16, STEPS = 64, LANE = 0.08;      // arc height and side-by-side spacing, both shares of a leg's length
 var ROUTE_H = 120, ROUTE_PTS = 220;                // sea and rail routes: flat, just above the ground; points along each
@@ -390,7 +405,7 @@ var NEAR_KM = 60, NEAR_FIT = 3.2, NEAR_MIN_KM = 5;   // near steps (within the c
 var PORT_KM = 3;                                    // a lone place this close to the hangar is seen close up and tilted
 var RED = '#ff3b30', GRAY = '#9aa0a6', WARN = '#ffb703';
 // One color per meaning, as lines.
-var LINE = {network:[L("Epstein's network"), '#ff5c5c'], custody:[L('Arrests and transfers'), '#ffffff']};
+var LINE = {network:[L("Epstein's network"), '#ff5c5c'], custody:[L('Arrests and transfers'), '#38b6ff']};
 var TIER = {record:[L('On the record (thick line)'), 'solid'], reported:[L("A survivor's account (thin, paler line)"), 'thin'], unverified:[L('Unconfirmed (thin, paler line)'), 'thin']};
 var PINK = '#ff5ad1';
 var KIND = {epjudge:[L('Contest Epstein judged'), '#ff2d55'], pageant:[L('Pageants and contests'), PINK], said:[L('His own words'), '#ffd166'], accused:[L('An allegation, denied'), '#ff8a3d'],
@@ -416,6 +431,9 @@ var P = D.places, E = D.events;
 E.forEach(function(e, i){ e.i = i; e.t = day(e.date); e.flows = []; });
 var byId = {};
 E.forEach(function(e){ byId[e.id] = e; });
+// A folded stop's members (consecutive events at one place), by id; byId sends their ids to the stop.
+var SUB = {};
+E.forEach(function(e){ (e.sub || []).forEach(function(s){ s.t = day(s.date); s.flows = []; s.stop = e; SUB[s.id] = s; byId[s.id] = byId[s.id] || e; }); });
 // The span of his logged flights, and of his pageants.
 var FIRST = byId.fly93a, ARREST = byId.fly97, JAILED = byId.buys, FREED = byId.sold;
 Object.keys(P).forEach(function(k){ P[k].key = k; });
@@ -540,6 +558,9 @@ E.forEach(function(e){
 // The step that flies a person's flights, for the step of their field.
 function homeStep(f){ return byId[f.step] || shownIn.get(LEGS.filter(aboard(f.key))[0]); }
 var spans = [], total = 0;
+// Narration clips by step: the opening before the first; seconds from narration.js. Played only in play mode.
+var NARR = window.NARRATION || {}, NARR_LEAD_S = 0.6, NARR_TAIL_S = 1.2;
+function narrClips(e){ return (e.i === 0 && NARR.opening ? ['opening'] : []).concat(NARR[e.id] ? [e.id] : []).map(function(k){ return [k, NARR[k]]; }); }
 function kmBetween(a, b){ return new C.EllipsoidGeodesic(C.Cartographic.fromDegrees(P[a].lon, P[a].lat), C.Cartographic.fromDegrees(P[b].lon, P[b].lat)).surfaceDistance / 1000; }
 function farKm(e, k){ return kmBetween(e.place, k); }
 // A flow is "late" when it leaves the step's own region: near lines draw close up first,
@@ -586,8 +607,10 @@ function finishOf(e){
   ends.forEach(function(x){ ks[x.legs[x.legs.length - 2]] = 1; ks[x.legs[x.legs.length - 1]] = 1; });
   return {keys:Object.keys(ks), to:ends[0].legs[ends[0].legs.length - 1]};
 }
-// No step's places span the planet, so no globe turn (SPIN) is needed; the code stays for a step that does.
-var SPIN = {}, SPIN_S = 6;
+// A step whose places span the planet turns the globe once (s: seconds a turn; loop: keeps turning while paused there).
+// The sale: his 56 pageants in 12 countries, each venue labelled (Wil, Dec 23, 2026).
+var SPIN = {sold:{lon:-95, lat:30, km:12500, s:36, loop:true}}, SPIN_S = 6;   // lon: the turn starts squarely over the US (Wil, Dec 23, 2026)
+function spinS(e){ return SPIN[e.id].s || SPIN_S; }
 E.forEach(function(e){
   var d = STEP_S + Math.min(READ_MAX_S, body(e).length / READ_CHARS_S);
   e.split = splits(e);
@@ -600,7 +623,12 @@ E.forEach(function(e){
   if(D.flows.some(function(f){ return f.event === e.id && f.tag; })){ d += TAG_HOLD_S; }
   if(e.legs){ d = Math.max(d, GLIDE_S + e.flyS + HOLD_MIN_S); }
   d = Math.max(d, GLIDE_S + HOLD_MIN_S);
-  if(SPIN[e.id]){ e.spinAt = GLIDE_S + DRAW_S; d = Math.max(d, e.spinAt + GLIDE_S + SPIN_S); }   // lines drawn, then one turn
+  if(e.quote2){ d += 7; }
+  if(STEP_EMAILS[e.id]){ d += STEP_EMAILS[e.id].hold; }   // the 2011 emails fade in on her move too: time to read them
+  if(SPIN[e.id]){ e.spinAt = GLIDE_S + DRAW_S; d = Math.max(d, e.spinAt + GLIDE_S + spinS(e)); }   // lines drawn, then one turn
+  // Narration (Wil, Dec 23, 2026): a step lasts at least its spoken clips, so the voice never runs into the next.
+  e.narr = narrClips(e);
+  if(e.narr.length){ d = Math.max(d, NARR_LEAD_S + e.narr.reduce(function(a, c){ return a + c[1]; }, 0) + NARR_TAIL_S); }
   spans.push({s:total, d:d}); total += d;
 });
 function stepAt(s){ for(var i = 0; i < spans.length; i++){ if(spans[i].s + spans[i].d > s){ return i; } } return E.length - 1; }
@@ -617,12 +645,12 @@ C.Ion.defaultAccessToken = undefined;
 var PHONE = matchMedia('(pointer:coarse)').matches || Math.min(screen.width, screen.height) <= 820;
 var FOOT_KM = PHONE ? 5 : 12, FOOT_DROP_KM = PHONE ? 15 : 40;   // footprints show below this camera range; dropped above that
 var viewer = new C.Viewer('map', {
-  baseLayer:new C.ImageryLayer(new C.UrlTemplateImageryProvider({url:'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?blankTile=false', maximumLevel:19,
-    credit:new C.Credit(L('Imagery: Esri, Maxar, Earthstar Geographics'), true)})),
+  baseLayer:false,   // the basemap is added below, from BASEMAPS
   animation:false, timeline:false, baseLayerPicker:false, geocoder:false, homeButton:false, sceneModePicker:false,
   navigationHelpButton:false, fullscreenButton:false, infoBox:false, selectionIndicator:false,
   msaaSamples:PHONE ? 1 : 4});   // 4x multisampling costs phones memory they lack
 if(PHONE){ viewer.scene.globe.maximumScreenSpaceError = 3; viewer.scene.globe.tileCacheSize = 40; }
+else { viewer.scene.globe.maximumScreenSpaceError = 1.33; }   // finer tiles: the maps' names and roads stay sharp (Wil, Dec 23, 2026)
 var scene = viewer.scene;
 scene.globe.showGroundAtmosphere = false;
 scene.fog.enabled = false;
@@ -634,15 +662,63 @@ hand.maximumMovementRatio = MOVE_RATIO;
 hand.minimumTrackBallHeight = Infinity;            // dragging pans the ground at every height
 hand.tiltEventTypes = [C.CameraEventType.RIGHT_DRAG].concat(hand.tiltEventTypes);
 // Place names; hidden when the camera is low, where their tiles would blow up into a blur.
-var names = viewer.imageryLayers.addImageryProvider(new C.UrlTemplateImageryProvider({url:'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', maximumLevel:13}));
-names.alpha = 0.85;
+var names = {show:false};   // the basemaps carry their own names: no overlay
+// Basemaps: Esri World Topographic by default (Wil, Dec 23, 2026: a map, not imagery; roads, towns and borders give
+// context). The square under the down arrow switches; the choice is kept in this browser. All need no key.
+var ESRI = 'https://services.arcgisonline.com/ArcGIS/rest/services/';
+var BASEMAPS = [
+  ['topo', 'Esri World Topographic', ESRI + 'World_Topo_Map/MapServer/tile/{z}/{y}/{x}', 19, 'Esri, HERE, Garmin, FAO, NOAA, USGS, © OpenStreetMap contributors'],
+  ['street', 'Esri World Street Map', ESRI + 'World_Street_Map/MapServer/tile/{z}/{y}/{x}', 19, 'Esri, HERE, Garmin, USGS, © OpenStreetMap contributors'],
+  ['natgeo', 'Esri National Geographic', ESRI + 'NatGeo_World_Map/MapServer/tile/{z}/{y}/{x}', 16, 'National Geographic, Esri, Garmin, HERE, UNEP-WCMC, USGS, NASA, ESA, METI, NRCAN, GEBCO, NOAA, iPC'],
+  ['light', 'Esri Light Gray Canvas', ESRI + 'Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', 16, 'Esri, HERE, Garmin, © OpenStreetMap contributors'],
+  ['dark', 'Esri Dark Gray Canvas', ESRI + 'Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', 16, 'Esri, HERE, Garmin, © OpenStreetMap contributors'],
+  ['terrain', 'Esri World Terrain', ESRI + 'World_Terrain_Base/MapServer/tile/{z}/{y}/{x}', 13, 'Esri, USGS, NOAA'],
+  ['ocean', 'Esri Ocean', ESRI + 'Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}', 13, 'Esri, Garmin, GEBCO, NOAA NGDC'],
+  ['hybrid', 'Esri Imagery Hybrid (with labels)', ESRI + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', 19, 'Esri, Maxar, Earthstar Geographics, HERE, Garmin, © OpenStreetMap contributors',
+    [ESRI + 'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', ESRI + 'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}']],
+  ['imagery', 'Esri World Imagery', ESRI + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', 19, 'Esri, Maxar, Earthstar Geographics'],
+  ['osm', 'OpenStreetMap', 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', 19, '© OpenStreetMap contributors'],
+  ['otm', 'OpenTopoMap', 'https://tile.opentopomap.org/{z}/{x}/{y}.png', 17, '© OpenStreetMap contributors, SRTM; style © OpenTopoMap (CC-BY-SA)'],
+  ['usgs', 'USGS Topo (US only)', 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}', 16, 'USGS The National Map']
+];
+var baseLayer = null, baseId = null, baseOver = [];
+function setBasemap(id){
+  var b = BASEMAPS.filter(function(m){ return m[0] === id; })[0] || BASEMAPS[0];
+  if(baseLayer){ viewer.imageryLayers.remove(baseLayer, true); }
+  baseOver.forEach(function(l){ viewer.imageryLayers.remove(l, true); });
+  baseLayer = viewer.imageryLayers.addImageryProvider(new C.UrlTemplateImageryProvider({url:b[2], maximumLevel:b[3],
+    credit:new C.Credit(L('Basemap: {s}', {s:b[4]}), true)}), 0);
+  // A hybrid's roads and names: just over the imagery, under everything the app draws.
+  baseOver = (b[5] || []).map(function(u, i){ return viewer.imageryLayers.addImageryProvider(new C.UrlTemplateImageryProvider({url:u, maximumLevel:19}), 1 + i); });   // full depth: capped at 13 its labels blurred (Wil)
+  baseId = b[0];
+  try { localStorage.setItem('te-basemap', baseId); } catch(e){}
+  if($('baseMenu')){ $('baseMenu').querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-checked', x.dataset.base === baseId); }); }
+  scene.requestRender && scene.requestRender();
+}
+setBasemap((function(){ try { return localStorage.getItem('te-basemap'); } catch(e){ return null; } })() || 'topo');
+(function(){
+  var menu = $('baseMenu'), btn = $('baseBtn');
+  menu.innerHTML = BASEMAPS.map(function(m){ return '<button type="button" role="menuitemradio" data-base="' + m[0] + '" aria-checked="' + (m[0] === baseId) + '">' + esc(L(m[1])) + '</button>'; }).join('');
+  function shut(){ menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+  btn.addEventListener('click', function(ev){
+    ev.stopPropagation();
+    if(!menu.hidden){ shut(); return; }
+    menu.hidden = false; btn.setAttribute('aria-expanded', 'true');   // shown first: a hidden menu has no offsetParent to measure from
+    var nb = $('nav').getBoundingClientRect(), ob = menu.offsetParent.getBoundingClientRect();
+    menu.style.right = (ob.right - nb.left + 6) + 'px'; menu.style.bottom = (ob.bottom - nb.bottom) + 'px';
+  });
+  menu.addEventListener('click', function(ev){ var b = ev.target.closest('[data-base]'); if(b){ setBasemap(b.dataset.base); shut(); } });
+  document.addEventListener('click', function(ev){ if(!menu.hidden && !menu.contains(ev.target) && ev.target !== btn){ shut(); } });
+  document.addEventListener('keydown', function(ev){ if(ev.key === 'Escape' && !menu.hidden){ shut(); btn.focus(); } });
+})();
 
 var SITE = P[HOME], siteAt = C.Cartesian3.fromDegrees(SITE.lon, SITE.lat);
 // The end: the places of the 22 contests with girls, New York to Pasadena and the Bahamas; a phone's narrow map, farther out.
 var VIEWS = {end:{lon:-90, lat:34, km:4300, pitch:-90}, endPhone:{lon:-97, lat:32, km:6000, pitch:-90}};
 function phoneView(v){ return v === VIEWS.end && NARROW.matches ? VIEWS.endPhone : v; }
 // Steps that need their own view.
-var STEP_VIEW = {jet:{lon:-110.4, lat:43.2, km:1500, pitch:-90}, fly93a:{lon:-77, lat:33.5, km:3000, pitch:-90}, fly93b:{lon:-77, lat:33.5, km:3000, pitch:-90}, fly94:{lon:-77.5, lat:34, km:3000, pitch:-90},
+var STEP_VIEW = {bryan:{lon:-80, lat:33, km:3800, pitch:-90},   // room off New York for Epstein's 2011 email (Wil, Dec 23, 2026)
+  jet:{lon:-110.4, lat:43.2, km:1500, pitch:-90}, fly93a:{lon:-77, lat:33.5, km:3000, pitch:-90}, fly93b:{lon:-77, lat:33.5, km:3000, pitch:-90}, fly94:{lon:-77.5, lat:34, km:3000, pitch:-90},
   fly95:{lon:-77, lat:33.5, km:3000, pitch:-90}, fly97:{lon:-77, lat:33.5, km:3000, pitch:-90}, sold:{lon:-30, lat:22, km:17500, pitch:-90}, buys:{lon:-92, lat:30, km:7500, pitch:-90}};
 var follow = true;
 function setFollow(on){ follow = on; $('follow').setAttribute('aria-pressed', on); }
@@ -1130,9 +1206,16 @@ function pageantTip(g){
 }
 // Children and adults among contestants: amber under 18, gray 18 or older, striped where no ages are published.
 function pct(k, n){ var p = 100 * k / n; return (p > 0 && p < 1 ? '<1' : Math.round(p)) + '%'; }
+// A pageant's tooltip: name and year, then the share of children (Wil, Dec 23, 2026). 'Title|detail'.
+function pgTip(g){
+  var t = g.name + ' ' + g.date.slice(0, 4) + ', ' + g.city.replace(/,.*/, '');
+  if(g.kids == null){ return t + '|' + L('Children: not published') + (g.n ? ' (' + L('{n} contestants', {n:g.n}) + ')' : ''); }
+  if(!g.kids && g.name !== 'Miss Teen USA'){ return t + '|' + L('Children: 0%. Contestants must be 18 or older.'); }
+  return t + '|' + L('Children: {p} ({k} of {n} contestants under 18)', {p:pct(g.kids, g.n), k:num(g.kids), n:num(g.n)});
+}
 function ageRow(label, k, n){   // a bar of contestants: amber the children (under 18), gray the adults
   var unk = k == null || n == null;
-  return '<div class="row"><span class="yr">' + esc(label) + '</span><span class="bar' + (unk ? ' unk' : '') + '" role="img" aria-label="' + esc(unk ? L('number of children not published') : L('{k} children of {n} contestants, {p}', {k:k, n:n, p:pct(k, n)})) + '">'
+  return '<div class="row" data-tip="' + esc(label + '|' + (unk ? L('Children: not published') + (n == null ? '' : ' (' + L('{n} contestants', {n:n}) + ')') : L('Children: {p} ({k} of {n} under 18)', {p:pct(k, n), k:num(k), n:num(n)}))) + '"><span class="yr">' + esc(label) + '</span><span class="bar' + (unk ? ' unk' : '') + '" role="img" aria-label="' + esc(unk ? L('number of children not published') : L('{k} children of {n} contestants, {p}', {k:k, n:n, p:pct(k, n)})) + '">'
     + (unk ? '' : '<span class="kid" style="width:' + (100 * k / n).toFixed(1) + '%"></span>') + '</span><span class="v"><b class="pc">' + (unk ? '?%' : pct(k, n)) + '</b> ' + (unk ? (n == null ? '' : esc(L('of {n}', {n:n}))) : num(k) + '/' + num(n)) + '</span></div>';
 }
 function kidLine(k, n, what){   // the count in words under a single bar
@@ -1203,8 +1286,8 @@ function ageChart(e){
   var teen = PAGE.filter(function(g){ return g.name === 'Miss Teen USA' && g.kids != null; }), yrs = teen.map(function(g){ return g.date.slice(0, 4); });
   var those = PAGE.filter(function(g){ return yrs.indexOf(g.date.slice(0, 4)) >= 0; });
   var kids = those.reduce(function(a, g){ return a + g.kids; }, 0), all = those.reduce(function(a, g){ return a + g.n; }, 0);
-  var waf = PAGE.map(function(g){ return '<i class="' + (g.name !== 'Miss Teen USA' ? '' : g.kids == null ? 'unk' : 'kid') + '" title="' + esc(g.name + ' ' + g.date.slice(0, 4)) + '"></i>'; }).join('');
-  var ep = ''; for(var i = 0; i < 60; i++){ ep += '<i class="' + (i === 0 ? 'ep' : i === 1 ? 'ep2' : '') + '"></i>'; }
+  var waf = PAGE.map(function(g){ return '<i class="' + (g.name !== 'Miss Teen USA' ? '' : g.kids == null ? 'unk' : 'kid') + '" data-tip="' + esc(pgTip(g)) + '"></i>'; }).join('');
+  var ep = ''; for(var i = 0; i < 60; i++){ ep += '<i class="' + (i === 0 ? 'ep' : i === 1 ? 'ep2' : '') + '" data-tip="' + esc(i === 0 ? L('American Dream 1993|Epstein a judge, by George Houraney; Trump hosted it') : i === 1 ? L('American Dream 1996, the Bahamas|Epstein a judge, by Houraney; whether it was Trump\'s is disputed') : L('One of about 60 contests Trump judged, hosted or owned|The record does not say whether Epstein judged')) + '"></i>'; }
   return '<div class="ab kids"><h3>' + L('Children at these pageants') + '</h3><h4>' + L('Miss Teen USA: under 18, where ages are listed') + '</h4>'
     + teen.map(function(g){ return ageRow(g.date.slice(0, 4), g.kids, g.n); }).join('')
     + '<h4>' + L('All three of his pageants, 1997–2015') + '</h4>' + ageRow(L('3 pageants'), kids, all) + kidLine(kids, all, L('contestants whose ages are known')) + ageKey(false)
@@ -1249,6 +1332,7 @@ function nowT(){
 // Days from a step's date to the story's date, never past the arrest.
 function daysIn(from){ return from && cur >= from.i ? Math.max(0, Math.floor((Math.min(nowT(), ARREST.t) - from.t) / DAY_MS)) : 0; }
 var labels = {};
+var NO_LABEL = {};   // steps whose own place goes unnamed: the headline says it
 function label(k){
   if(!labels[k]){
     var el = document.createElement('div');
@@ -1264,7 +1348,7 @@ function labelled(){
   var focus = hotEvent != null ? hotEvent : cur;
   if(ended && lastStep() && hotEvent == null){ return on; }
   var ev = E[focus];
-  if(!ev.legs){ on[ev.place] = true; }          // a flight step names its airports instead
+  if(!ev.legs && !NO_LABEL[ev.id]){ on[ev.place] = true; }          // a flight step names its airports instead
   if(ev.legs && off.logs){ return on; }
   // One thread lit: only its airports keep their names.
   (ev.also || []).forEach(function(k){ if(!(pick && fly1 && fly1.on && k.indexOf('air:') === 0 && !fly1.on[k.split(':')[2]])){ on[k] = true; } });
@@ -1312,9 +1396,10 @@ function projectArcs(){
   // A trip's flights count as lines; hundreds of routes would leave no room for any label.
   if(fly1 && fly1.e.trip){ Object.keys(fly1.by).forEach(function(k){ var q = fly1.by[k]; if(q.line.show){ addSegs(q.pts, q.pts.length - 1, 2); } }); }
   flows.forEach(function(fl){
-    if(!(fl.on() && lit(fl.ev) && fl.done > 0)){ return; }
+    // fl.full: the end keeps her whole line's room from its first frame, so no card or leader moves as it draws.
+    if(!(fl.on() && lit(fl.ev) && (fl.done > 0 || fl.full))){ return; }
     fl.legs.forEach(function(leg){
-      var sh = leg.shown();
+      var sh = fl.full ? 1 : leg.shown();
       if(sh <= 0){ return; }
       addSegs(leg.pts, Math.round(sh * leg.n), Math.max(1, Math.floor(leg.n / 48)));
     });
@@ -1463,16 +1548,36 @@ function summary(){
 }
 // The step's quote, on the map: under the step's place, where the eye already is (Wil, Dec 23, 2026), joined by a
 // short leader; bottom left only when the step draws lines or flights, or the place is off screen. On phones it is in the card.
-var QUOTE_AT = {bryan:'whitehouse'};   // quotes said at a place on the map: shown from it
+var QUOTE_AT = {bryan:'whitehouse'};
+var QUOTE_CARDS = {};   // steps whose quotes are cards by their places instead of the quote box   // quotes said at a place on the map: shown from it
 var quoteBox = document.createElement('div');
 quoteBox.id = 'quote';
 $('map').appendChild(quoteBox);
+// A folded stop: each event's share of children (under 18), one bar a year.
+function grpRows(e){
+  var seen = {};   // one event told by two steps (Mar-a-Lago, 1993): one bar
+  return e.sub.map(function(s){
+    var pg = STEP_PG[s.id] && pageantOf(STEP_PG[s.id][0], STEP_PG[s.id][1]), c = CHILD[s.id] || {};
+    var k = pg ? pg.kids : c.kids ? c.kids[0] : null, n = pg ? pg.n : c.kids ? c.kids[1] : c.unk && c.unk[0] !== '?' ? +c.unk[0] : null;
+    var key = [s.date.slice(0, 4), k, n].join();
+    if(seen[key]){ return ''; } seen[key] = 1;
+    return ageRow(s.date.slice(0, 4), k, n);
+  }).join('');
+}
+function grpUnk(e){ return e.sub.some(function(s){ var pg = STEP_PG[s.id] && pageantOf(STEP_PG[s.id][0], STEP_PG[s.id][1]); return pg ? pg.kids == null : !(CHILD[s.id] || {}).kids; }); }
+function grpCard(e){
+  return '<b class="qh">' + esc(e.title) + '</b><div class="gown">' + esc(L(e.own)) + '</div><div class="ab">' + grpRows(e) + '</div>'
+    + '<cite>' + esc(L('Children (under 18), share of contestants. Each event in full in the panel.')) + '</cite>';
+}
+// Optional headline over a quote, when the words alone hide who it is about (Wil, Dec 23, 2026).
+function qhead(e){ return e.quote[2] ? '<b class="qh">' + esc(e.quote[2]) + '</b>' : ''; }
 function placeQuote(boxes){
-  var e = E[cur], q = !ended && e && e.quote && !off.quotes && hotEvent == null && !(e.jet && truth.style.display === 'block');   // the jet: the post box has the same words
+  var e = E[cur], q = !ended && e && !QUOTE_CARDS[e.id] && (e.sub || (e.quote && !off.quotes)) && hotEvent == null && !(e.jet && truth.style.display === 'block');   // the jet: the post box has the same words
   if(!q || NARROW.matches){ quoteBox.style.display = 'none'; return; }
   if(quoteBox.dataset.i !== String(cur)){
     quoteBox.dataset.i = String(cur);
-    quoteBox.innerHTML = '&ldquo;' + esc(e.quote[0]) + '&rdquo;<cite>' + esc(e.quote[1]) + '</cite>';
+    quoteBox.className = e.sub ? 'grp' : '';
+    quoteBox.innerHTML = e.sub ? grpCard(e) : qhead(e) + '&ldquo;' + esc(e.quote[0]) + '&rdquo;<cite>' + esc(e.quote[1]) + '</cite>' + quote2(e);
   }
   var mb = mapBounds();
   quoteBox.style.display = 'block';
@@ -1500,6 +1605,8 @@ var KC_PLACE = {plaza:'The Plaza Hotel, New York', atlanticcity:'Atlantic City c
 var KC_ORDER = ['atlantis', 'pasadena', 'plaza'];   // placed first: the biggest card, then the places at the map's edges
 // Placed in order: Maxwell's two cards (they must sit by her line), then Atlantis, the chapter venues, the rest by size.
 function kcRank(c){ return c.loose ? 1000 : c.k === '25.08505,-77.32259' ? 900 : c.k === '34.14385,-118.14427' || c.k === 'plaza' ? 800 : c.rows; }
+var QUOTE_TRUMP = '<q>' + esc(L('I just wish her well, frankly.')) + '</q><cite>' + esc(L('Trump, White House briefing, July 21, 2020, on Maxwell: five years before her move')) + '</cite>';
+var QUOTE_EPSTEIN = '<q class="ep">' + esc(L('I want you to realize that that dog that hasn\'t barked is trump.')) + '</q><cite>' + esc(L('Epstein to Maxwell, email, April 2, 2011. He died in 2019 at MCC New York, awaiting trial.')) + '</cite>';
 var KID_CARDS = (function(){
   // One card per venue: every pageant there with a count of children, from his Miss Teen USA years (ages from
   // Wikipedia's national contestant tables, or its state-titleholder tables), and Look of the Year 1992 at the Plaza.
@@ -1523,71 +1630,93 @@ var KID_CARDS = (function(){
     c.rows.forEach(function(r){ kk += r.k; nn += r.n; });
     var run = yrs.every(function(y, i){ return !i || +y === +yrs[i - 1] + 1; });   // consecutive years as a range, else listed
     var when = yrs.length === 1 ? yrs[0] : run ? yrs[0] + '–' + yrs[yrs.length - 1].slice(2) : yrs.map(function(y, i){ return i ? '’' + y.slice(2) : y; }).join(', ');
-    el.innerHTML = '<b>' + esc(c.town) + ' <s>' + esc(c.contest + ' ' + when) + '</s></b><div class="ab">' + ageRow(L('<18'), kk, nn) + '</div>'
+    // How many pageants there (Wil, Dec 23, 2026).
+    var cnt = c.rows.length === 1 ? L('1 pageant') : L('{n} pageants', {n:c.rows.length});
+    el.innerHTML = '<b>' + esc(c.town) + ' <s>' + esc(cnt) + '</s></b><div class="yrs">' + esc(c.contest + ' ' + when) + '</div><div class="ab">' + ageRow(L('<18'), kk, nn) + '</div>'
       + c.rows.filter(function(r){ return r.nt; }).map(function(r){ return '<div class="nt">' + esc(r.nt) + '</div>'; }).join('');
     el.style.display = 'none';
     over.appendChild(el);
     return {k:k, ll:c.ll, el:el, rows:c.rows.length, first:+yrs[0]};
-  }).sort(function(a, b){ return kcRank(b) - kcRank(a); }).concat([(function(){
-    // Maxwell's move, Tallahassee to the camp at Bryan, its leader on the middle of her line; shown on her step too.
-    var el = document.createElement('div');
-    el.className = 'kc mx';
-    el.innerHTML = '<b>' + esc(L('Maxwell, serving 20 years for sex trafficking')) + '</b>'
-      + '<div class="nt">' + esc(L('Moved in August 2025 from FCI Tallahassee, a low-security prison with a double fence, to a minimum-security camp at Bryan, Texas, normally closed to sex offenders.')) + ' <strong class="red">' + esc(L('A whistleblower says she gets \'concierge-style\' treatment there (NBC News).')) + '</strong></div>';
-    el.style.display = 'none';
-    over.appendChild(el);
-    return {k:'bryan', el:el, rows:0, loose:true, mid:legPts(P.tallahassee, P.bryan, BEND.bryan).pts[Math.round(STEPS / 2)]};
-  })(), (function(){
-    // What Trump said of her, from the White House: the end only (on her step the map's quote box says it).
-    var el = document.createElement('div');
-    el.className = 'kc mx';
-    el.innerHTML = '<q>' + esc(L('I just wish her well, frankly.')) + '</q><cite>' + esc(L('Trump, White House briefing, July 21, 2020: five years before the move')) + '</cite>';
-    el.style.display = 'none';
-    over.appendChild(el);
-    return {k:'whitehouse', el:el, rows:0, loose:true};
-  })()].concat([
-    // Her step only: one short card at each end of her line (Wil, Dec 23, 2026).
-    ['tallahassee', 'From: FCI Tallahassee', 'A low-security prison with a double fence. Maxwell was held here until August 2025.'],
-    ['bryan', 'To: FPC Bryan, Texas', 'A minimum-security camp, normally closed to sex offenders (NBC News).', 'A whistleblower says she gets \'concierge-style\' treatment here (NBC News).']
+  }).sort(function(a, b){ return kcRank(b) - kcRank(a); }).concat([
+    // Maxwell: a card by each prison she has been in, and Trump's words by the White House, where he said them
+    // (Wil, Dec 23, 2026). pref: where on the map the card would rather sit, near its place; red: two phrases only.
+    ['tallahassee', 'From: FCI Tallahassee, Florida', 'Maxwell, serving 20 years for sex trafficking, was held here until August 2025: a low-security prison with a double fence.', '', [32.9, -83.2]],
+    ['bryan', 'To: FPC Bryan, Texas', 'A minimum-security camp, <red>normally closed to sex offenders.</red> (NBC News) A whistleblower says <red>she gets \'concierge-style\' treatment there</red> (NBC News).', '', [28.8, -104.5]],
+    ['whitehouse', '', '', 'q', [34.6, -71.0]],
+    // The 2011 emails, at the end only (Wil, Dec 23, 2026): Epstein's from MCC New York, where he died in 2019, a card
+    // of its own; Maxwell's reply at the top of the Bryan card, the camp she is in now.
+    ['mcc', '', '', 'ep', [44.0, -66.0]]
   ].map(function(r){
     var el = document.createElement('div');
     el.className = 'kc mx';
-    el.innerHTML = '<b>' + esc(L(r[1])) + '</b><div class="nt">' + esc(L(r[2])) + (r[3] ? ' <strong class="red">' + esc(L(r[3])) + '</strong>' : '') + '</div>';
+    el.innerHTML = r[3] === 'q' ? QUOTE_TRUMP : r[3] === 'ep' ? QUOTE_EPSTEIN
+      : '<b>' + esc(L(r[1])) + '</b><div class="nt">' + esc(L(r[2])).replace(/&lt;red&gt;(.*?)&lt;\/red&gt;/g, '<strong class="red">$1</strong>') + '</div>';
     el.style.display = 'none';
     over.appendChild(el);
-    return {k:r[0], el:el, rows:0, loose:true, step:'bryan', only:true};
-  }))).sort(function(a, b){ return kcRank(b) - kcRank(a); });
+    return {k:r[0], el:el, rows:0, loose:true, pref:r[4], seq:r[3] === 'ep' ? 'epstein' : r[0], endOnly:!!r[3], step:r[3] ? null : 'bryan', body:el.innerHTML};   // the prisons' cards show on her step too
+  })).sort(function(a, b){ return kcRank(b) - kcRank(a); });
 })();
 var KC_DIST = [18, 50, 90, 140, 200, 260, 330, 400];
 // The venues' cards stack in one column at the map's left, under one heading, in the order of their places
 // top to bottom so the leaders don't cross; Maxwell's two cards then find room by her line.
 var kcHead = null;
+// The venues' cards sit in groups near their places, over sea or open ground (Wil, Dec 23, 2026): California's
+// over Mexico, Texas and Louisiana's over the Gulf, the Plaza's and the Bahamas' over the Atlantic. Each group stacks
+// north to south so its leaders don't cross, and takes the nearest clear spot to its anchor.
+var KC_GROUPS = [
+  {name:'east', at:[40.6, -64.5], has:function(ll){ return ll.lat > 38; }},
+  {name:'bahamas', at:[26.8, -70.8], has:function(ll){ return ll.lon > -80 && ll.lat < 28; }},
+  {name:'gulf', at:[25.0, -89.0], has:function(ll){ return ll.lon > -100 && ll.lon < -88; }},
+  {name:'west', at:[41.5, -110.5], has:function(ll){ return ll.lon < -110; }}
+];
+function screenOf(lat, lon){ var at = C.Cartesian3.fromDegrees(lon, lat); return seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at); }
+function nearSpots(px, py, bw, bh, mb, ok){   // the first clear top-left spot, rings out from (px, py)
+  var H = over.clientHeight;
+  for(var rr = 0; rr <= 420; rr += 12){
+    var steps = rr ? Math.ceil(2 * Math.PI * rr / 12) : 1;
+    for(var i = 0; i < steps; i++){
+      var x = Math.round(px + rr * Math.cos(2 * Math.PI * i / steps) - bw / 2), y = Math.round(py + rr * Math.sin(2 * Math.PI * i / steps) - bh / 2);
+      if(x < mb[0] + EDGE_PX || x + bw > mb[1] - EDGE_PX || y < EDGE_PX || y + bh > H - CREDIT_PX - 6){ continue; }
+      if(ok([x, y, x + bw, y + bh])){ return [x, y]; }
+    }
+  }
+  return null;
+}
+var KC_GAP = 10;                                   // the end's cards keep this clear of buttons and of each other (Wil, Dec 23, 2026)
+function grow(b){ return [b[0] - KC_GAP, b[1] - KC_GAP, b[2] + KC_GAP, b[3] + KC_GAP]; }
+function coversDot(b){ return dotBoxes.some(function(d){ return b[0] < d[2] && b[2] > d[0] && b[1] < d[3] && b[3] > d[1]; }); }
 function stackKidCards(boxes, fin, mb){
   if(!kcHead){ kcHead = document.createElement('div'); kcHead.className = 'kch'; kcHead.textContent = L('Children (under 18), share of contestants'); over.appendChild(kcHead); }
   var list = KID_CARDS.filter(function(c){ return !c.loose; }).map(function(c){
     var p = c.ll || P[c.k], at = C.Cartesian3.fromDegrees(p.lon, p.lat);
-    return {c:c, w:fin && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at)};
+    return {c:c, ll:p, w:fin && !NARROW.matches && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at)};   // phones: the list is in the panel under the map (backToVideo)
   });
-  if(NARROW.matches){ list.forEach(function(o){ o.w = null; }); }   // phones: the list is in the panel under the map (backToVideo)
   list.forEach(function(o){ o.c.el.style.display = o.w ? 'block' : 'none'; });
-  list = list.filter(function(o){ return o.w; }).sort(function(a, b){ return a.w.y - b.w.y; });
-  kcHead.style.display = list.length ? 'block' : 'none';
-  if(!list.length){ return; }
-  // At the right, over the Atlantic (most of the places are in the east, Wil, Dec 23, 2026): under the map's
-  // buttons, and stepping left of the arrow pad where the column reaches it.
-  var ob = over.getBoundingClientRect(), tb = $('tools').getBoundingClientRect(), nb = $('nav').getBoundingClientRect();
-  var bw0 = list[0].c.el.offsetWidth, right = mb[1] - EDGE_PX, y = tb.bottom - ob.top + 8, navTop = nb.top - ob.top - 6, navLeft = nb.left - ob.left - 8;
-  var hw = kcHead.offsetWidth, hh = kcHead.offsetHeight;
-  kcHead.style.transform = 'translate(' + Math.round(right - hw) + 'px,' + Math.round(y) + 'px)';
-  boxes.push([right - hw, y, right, y + hh]); y += hh + 3;
-  list.forEach(function(o){
-    var el = o.c.el, bw = el.offsetWidth, bh = el.offsetHeight, x = (y + bh > navTop ? Math.min(right, navLeft) : right) - bw;
-    el.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
-    boxes.push([x, y, x + bw, y + bh]);
-    o.to = [x, y + bh / 2];
-    y += bh + 4;
+  kcHead.style.display = 'none';
+  var headDone = false;
+  KC_GROUPS.forEach(function(g){
+    var mine = list.filter(function(o){ return o.w && g.has(o.ll); }).sort(function(a, b){ return a.w.y - b.w.y; });
+    var aw = screenOf(g.at[0], g.at[1]);
+    if(!mine.length){ return; }
+    if(!headDone && g.name === 'gulf'){ kcHead.style.display = 'block'; }   // shown before it is measured
+    var hh = !headDone && g.name === 'gulf' ? kcHead.offsetHeight + 3 : 0;   // the heading once, over the biggest group
+    var bw = Math.max.apply(null, mine.map(function(o){ return o.c.el.offsetWidth; })), bh = hh;
+    mine.forEach(function(o){ bh += o.c.el.offsetHeight + 4; });
+    var px = aw ? aw.x : mine[0].w.x, py = aw ? aw.y : mine[0].w.y;
+    var spot = nearSpots(px, py, bw, bh, mb, function(b){ return !overlaps(grow(b), boxes) && !coversDot(b); })
+      || nearSpots(px, py, bw, bh, mb, function(b){ return !overlaps(grow(b), boxes); });
+    if(!spot){ mine.forEach(function(o){ o.c.el.style.display = 'none'; }); if(hh){ kcHead.style.display = 'none'; } return; }
+    var x = spot[0], y = spot[1];
+    if(hh){ kcHead.style.display = 'block'; kcHead.style.transform = 'translate(' + x + 'px,' + y + 'px)'; boxes.push([x, y, x + kcHead.offsetWidth, y + hh]); y += hh; headDone = true; }
+    mine.forEach(function(o){
+      var el = o.c.el, ch = el.offsetHeight;
+      el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      boxes.push([x, y, x + bw, y + ch]);
+      o.to = [o.w.x < x + bw / 2 ? x : x + bw, y + ch / 2];   // the near side
+      y += ch + 4;
+    });
+    mine.forEach(function(o){ leadAround(o.w.x, o.w.y, o.to[0], o.to[1], boxes, mb).forEach(function(sg){ leaders.push(sg); }); });
   });
-  list.forEach(function(o){ leadAround(o.w.x, o.w.y, o.to[0], o.to[1], boxes, mb).forEach(function(s){ leaders.push(s); }); });
 }
 // A leader from a place to its card: straight if it crosses no drawn line, other place, leader or box; else
 // bent once, at the nearest corner that is clear, so it never runs over Maxwell's line or a prison's dot.
@@ -1611,32 +1740,58 @@ function leadAround(ax, ay, bx, by, boxes, mb){
   }
   return best ? [best[1], best[2]] : [s];
 }
+var endSeq = null, END_SEQ = {whitehouse:0.8, tallahassee:3, line:4.6, draw:2.4, bryan:7.2, epstein:10.5, reply:13, turn:8};
 function placeKidCards(boxes){
-  var fin = ended && lastStep() && hotEvent == null && !off.pageants;
+  // Not hotEvent: pointing at a line must not change the layout, or the map resizes under the pointer (Wil, Dec 23, 2026).
+  var fin = ended && lastStep() && !off.pageants;
   // The end: the story panel at half its width, for the map's cards (Wil, Dec 23, 2026).
   if(document.body.classList.contains('endwide') !== !!fin){ document.body.classList.toggle('endwide', !!fin); }
   var mb = mapBounds();
-  stackKidCards(boxes, fin, mb);
   // Maxwell's cards (her move; Trump's words): each at the first clear spot from the bottom left, a leader to
   // its place; nothing under them, no leader crossed. Her move's card shows on her step too.
   var onStep = !ended && hotEvent == null && E[cur] && E[cur].id;
+  // The end replays her step (Wil, Dec 23, 2026): Trump's words, then the prison she left, her line drawn to the
+  // camp, then the camp. Seconds from the end screen's start; each card holds its place while hidden, so nothing moves.
+  var hid = $('intro') && $('intro').style.display === 'flex';   // the splash is up: wait for it to close
+  if(fin && endSeq == null && !hid){ endSeq = performance.now(); }
+  if(!fin){ endSeq = null; }
+  var es = !fin ? 99 : endSeq == null ? 0 : (performance.now() - endSeq) / 1000;
+  var mx = flows.filter(function(fl){ return fl.ev.id === 'bryan'; })[0];
+  if(mx){ mx.full = !!fin; }
+  if(mx && fin){ mx.done = Math.max(0, Math.min(1, (es - END_SEQ.line) / END_SEQ.draw)); }
   KID_CARDS.forEach(function(c){
     if(!c.loose || NARROW.matches){ return; }
-    var on = c.only ? onStep === c.step : fin;
-    var p = P[c.k], at = c.mid || C.Cartesian3.fromDegrees(p.lon, p.lat), w = on && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
+    var on = fin || (c.step && onStep === c.step);
+    var who = c.k;
+    var se = !fin && onStep && STEP_EMAILS[onStep];
+    if(c.endOnly && !fin){ on = !!(se && c.k === 'mcc'); }
+    if(c.k === 'bryan'){   // her reply heads the camp's card, at the end and on her step: its room kept, shown in turn
+      var withQ = fin || se ? '1' : '';
+      if(c.el.dataset.q !== withQ){
+        c.el.dataset.q = withQ;
+        c.el.classList.toggle('rep', !!withQ);
+        c.el.innerHTML = (withQ ? '<div class="rq"><q>' + esc(L('I have been thinking about that...')) + '</q><cite>' + esc(L('Maxwell, replying to Epstein\'s email, April 2, 2011')) + '</cite></div>' : '') + c.body;
+      }
+      var rq = c.el.querySelector('.rq');
+      if(rq){ rq.style.opacity = (fin ? es >= END_SEQ.reply : !se || stepU >= se.reply) ? 1 : 0; }
+    }
+    var p = P[who], at = C.Cartesian3.fromDegrees(p.lon, p.lat), w = on && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
     if(!w){ c.el.style.display = 'none'; return; }
     c.el.style.display = 'block';
     var bw = c.el.offsetWidth, bh = c.el.offsetHeight, H = over.clientHeight, spot = null, grid = [];
     for(var gy = H - CREDIT_PX - 8 - bh; gy >= EDGE_PX; gy -= 12){ for(var gx = mb[0] + EDGE_PX; gx + bw <= mb[1] - EDGE_PX; gx += 12){ grid.push([gx, gy]); } }
-    // Her step's cards: nearest their prison first. The end's: from the bottom left.
-    if(c.only){ grid.sort(function(a, b){ return Math.hypot(a[0] + bw / 2 - w.x, a[1] + bh / 2 - w.y) - Math.hypot(b[0] + bw / 2 - w.x, b[1] + bh / 2 - w.y); }); }
+    // Nearest first: at the end to the card's own spot near its place (pref), on her step to the prison.
+    var pw = fin && c.pref && screenOf(c.pref[0], c.pref[1]) || w;
+    grid.sort(function(a, b){ return Math.hypot(a[0] + bw / 2 - pw.x, a[1] + bh / 2 - pw.y) - Math.hypot(b[0] + bw / 2 - pw.x, b[1] + bh / 2 - pw.y); });
     for(var gi = 0; gi < grid.length && !spot; gi++){
       var xx = grid[gi][0], yy = grid[gi][1];
       {
-        var ex = xx + bw < w.x - 24 ? xx + bw : xx > w.x + 24 ? xx : null;
-        if(ex == null){ continue; }
-        var b = [xx - LAB_PAD, yy - LAB_PAD, xx + bw + LAB_PAD, yy + bh + LAB_PAD], ld = [w.x, w.y, ex, Math.max(yy + 8, Math.min(yy + bh - 8, w.y))];
-        if(overlaps(b, boxes) || hitsArc(b) || dotBoxes.some(function(d){ return b[0] < d[2] && b[2] > d[0] && b[1] < d[3] && b[3] > d[1]; })
+        // Beside the place.
+        var ex = xx + bw < w.x - 24 ? xx + bw : xx > w.x + 24 ? xx : null, ld;
+        if(ex != null){ ld = [w.x, w.y, ex, Math.max(yy + 8, Math.min(yy + bh - 8, w.y))]; }
+        else { continue; }
+        var b = [xx - LAB_PAD, yy - LAB_PAD, xx + bw + LAB_PAD, yy + bh + LAB_PAD];
+        if(overlaps(fin ? grow(b) : b, boxes) || hitsArc(b) || dotBoxes.some(function(d){ return b[0] < d[2] && b[2] > d[0] && b[1] < d[3] && b[3] > d[1]; })
           || leaders.some(function(l){ return segHitsBox(l, b) || leadsClash(l, ld); })
           || boxes.some(function(o){ return segHitsBox(ld, [o[0] + 1, o[1] + 1, o[2] - 1, o[3] - 1]); })
           || dotBoxes.some(function(d){ return Math.hypot(d[4] - w.x, d[5] - w.y) >= 18 && segHitsBox(ld, d); })
@@ -1647,8 +1802,12 @@ function placeKidCards(boxes){
     if(!spot){ c.el.style.display = 'none'; return; }
     c.el.style.transform = 'translate(' + Math.round(spot[0]) + 'px,' + Math.round(spot[1]) + 'px)';
     boxes.push([spot[0], spot[1], spot[0] + bw, spot[1] + bh]);
+    var shown = fin ? es >= END_SEQ[c.seq || c.k] : !se || se[c.k] == null || stepU >= se[c.k];
+    c.el.style.opacity = shown ? 1 : 0;
+    if(!shown){ spot[2].hidden = true; }   // its leader keeps the room, undrawn
     leaders.push(spot[2]);
   });
+  stackKidCards(boxes, fin, mb);   // after Maxwell's cards: the venues' groups and leaders go round them
   KID_CARDS.forEach(function(c){
     if(!c.loose || !NARROW.matches){ return; }
     c.el.style.display = 'none'; return;   // phones: Maxwell's card is in the panel under the map
@@ -1682,7 +1841,7 @@ function placeHead(boxes, r){
   var p = show && P[e.place], at = p && C.Cartesian3.fromDegrees(p.lon, p.lat), w = at && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
   // Phones: only the end summary; each step's headline is already under the map.
   // Phones at the end: the cards take the small map; the summary is in the card below.
-  if(fin && !NARROW.matches){ head.style.display = 'none'; head.dataset.i = ''; return; }   // the end: the story panel has the summary (Wil, Dec 23, 2026)
+  if(fin && !NARROW.matches || !fin && E[cur] && SPIN[E[cur].id]){ head.style.display = 'none'; head.dataset.i = ''; return; }   // the globe's turn: the caption under the map names it   // the end: the story panel has the summary (Wil, Dec 23, 2026)
   if(!w || NARROW.matches || !fin && (rider.style.display === 'block' || truth.style.display === 'block')){   /* the post box has the corner; the caption under the map names the step */ head.style.display = 'none'; head.dataset.i = ''; return; }
   var key = fin ? 'end' : String(cur);
   if(head.dataset.i !== key){
@@ -1695,8 +1854,17 @@ function placeHead(boxes, r){
   head.style.display = 'block';
   var bw = head.size[0], bh = head.size[1], W = over.clientWidth, mb = mapBounds();
   var x = Math.max(mb[0] + 8, Math.min(mb[1] - bw - 8, w.x - bw / 2)), y = Math.max(8, w.y - (e.place === HOME ? r : 8) - 14 - bh);
-  // Close up the box keeps off the place: top of the map.
-  if(viewer.camera.positionCartographic.height < 6000){ y = 12; }
+  // Always just above the place the map centers on, close up too: the eye stays there (Wil, Dec 23, 2026).
+  // Slid along that row, nearest first, off any other place's dot it would cover (MCC beside the Capitol).
+  if(!fin && !NARROW.matches){
+    var named = (e.also || []).map(function(k){ var q = P[k] && C.Cartesian3.fromDegrees(P[k].lon, P[k].lat); return q && seen(q) && C.SceneTransforms.worldToWindowCoordinates(scene, q); }).filter(Boolean);
+    var x0 = x, ok = function(xx){ return !named.some(function(q){ return q.x > xx - 8 && q.x < xx + bw + 8 && q.y > y - 8 && q.y < y + bh + 8; }); };   // the step's other places stay uncovered
+    for(var dx = 0; dx <= bw; dx += 12){
+      var l = Math.max(mb[0] + 8, x0 - dx), rr = Math.min(mb[1] - bw - 8, x0 + dx);
+      if(l <= w.x && l + bw >= w.x && ok(l)){ x = l; break; }
+      if(rr <= w.x && rr + bw >= w.x && ok(rr)){ x = rr; break; }
+    }
+  }
   if(fin){ x = mb[0] + EDGE_PX; y = over.clientHeight - bh - CREDIT_PX - 4; }   // the end: bottom left, so the cards keep the places
   if(NARROW.matches){ var tb = $('tools').getBoundingClientRect(), ob = over.getBoundingClientRect(); x = Math.max(8, (W - bw) / 2); y = tb.bottom - ob.top + 6; }
   head.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
@@ -1847,6 +2015,90 @@ function placeRider(boxes){
   rider.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
   boxes.push([x, y, x + rider.size[0], y + rider.size[1]]);
 }
+// The sale's globe: a label at every venue of his pageants, each pageant held there with its years, then children's
+// share or adults only (Wil, Dec 23, 2026). Miss Teen USA venues are placed first; a label with no room waits for the turn.
+var VENUES = (function(){
+  var by = {}, out = [];
+  PAGE.forEach(function(g){
+    if(g.placed === 'none'){ return; }
+    var k = g.lat + ',' + g.lon;
+    if(!by[k]){ by[k] = {lat:g.lat, lon:g.lon, city:g.city.replace(/,.*/, ''), country:g.country, list:[]}; out.push(by[k]); }
+    by[k].list.push(g);
+  });
+  out.forEach(function(v){
+    var names = {};
+    v.list.forEach(function(g){ (names[g.name] = names[g.name] || []).push(g); });
+    v.kids = v.list.some(function(g){ return g.kids; });
+    v.html = '<b>' + esc(v.city + (v.country === 'United States' ? '' : ', ' + v.country)) + '</b>' + Object.keys(names).map(function(n){
+      var gs = names[n].sort(function(a, b){ return a.t - b.t; }), yrs = gs.map(function(g){ return +g.date.slice(0, 4); });
+      var run = yrs.every(function(y, i){ return !i || y === yrs[i - 1] + 1; });
+      var when = yrs.length === 1 ? yrs[0] : run ? yrs[0] + '–' + String(yrs[yrs.length - 1]).slice(2) : yrs.map(function(y, i){ return i ? '’' + String(y).slice(2) : y; }).join(', ');
+      var kk = 0, nn = 0, unk = false; gs.forEach(function(g){ if(g.kids == null){ unk = true; } else { kk += g.kids; nn += g.n; } });
+      var what = n !== 'Miss Teen USA' ? '<i>' + esc(L('adults only (18+)')) + '</i>' : unk && !nn ? '<i>' + esc(L('ages not published')) + '</i>' : '<em>' + esc(L('children: {p}', {p:pct(kk, nn)})) + '</em>';
+      return '<div>' + esc(L(n) + ' ' + when) + ': ' + what + '</div>';
+    }).join('');
+    v.el = document.createElement('div');
+    v.el.className = 'vlab' + (v.kids ? ' kid' : '');
+    v.el.innerHTML = v.html;
+    v.el.style.display = 'none';
+    over.appendChild(v.el);
+    v.at = C.Cartesian3.fromDegrees(v.lon, v.lat);
+  });
+  return out.sort(function(a, b){ return (b.kids ? 1 : 0) - (a.kids ? 1 : 0); });
+})();
+// Adults-only venues get no label of their own, only the one key below, at one of them in view (Wil, Dec 23, 2026).
+var adultKey = (function(){ var el = document.createElement('div'); el.className = 'vlab'; el.innerHTML = '<b>' + esc(L('Adult pageant locations are in pink')) + '</b>'; el.style.display = 'none'; over.appendChild(el); return {el:el, at:null, kids:false, key:true}; })();
+var adultAt = null;   // the venue the key sits at, kept while it stays in view so it doesn't hop
+function placeVenues(boxes){
+  var on = !ended && E[cur] && E[cur].id === 'sold' && hotEvent == null && !off.pageants && !NARROW.matches, mb = mapBounds();
+  VENUES.forEach(function(v){ if(!v.kids){ v.el.style.display = 'none'; } });
+  var adults = VENUES.filter(function(v){ return !v.kids && on && seen(v.at) && onScreen(v.at); });
+  if(adults.indexOf(adultAt) < 0){ adultAt = adults[0] || null; }
+  adultKey.at = adultAt && adultAt.at;
+  // The children's venues: fixed slots in a column right of the globe, north to south, each with a leader to its
+  // dot; the labels hold still while the globe turns (Wil, Dec 23, 2026). Only the dots' ends move.
+  var kidV = VENUES.filter(function(v){ return v.kids; }).sort(function(p, q){ return q.lat - p.lat; });
+  var colX = mb[1] - EDGE_PX - 250, colY = 110;
+  kidV.forEach(function(v, i){
+    var w = on && v.at && seen(v.at) && C.SceneTransforms.worldToWindowCoordinates(scene, v.at);
+    if(!w){ v.el.style.display = 'none'; return; }
+    v.el.style.display = 'block';
+    var bh = v.el.offsetHeight, bw = v.el.offsetWidth, y = colY + i * (bh + 8);
+    v.el.style.transform = 'translate(' + Math.round(colX) + 'px,' + Math.round(y) + 'px)';
+    boxes.push([colX, y, colX + bw, y + bh]);
+    leaders.push([w.x, w.y, colX, y + bh / 2]);
+  });
+  (adultAt ? [adultKey] : []).forEach(function(v){
+    var w = on && v.at && seen(v.at) && C.SceneTransforms.worldToWindowCoordinates(scene, v.at);
+    if(!w){ v.el.style.display = 'none'; return; }
+    v.el.style.display = 'block';
+    var bw = v.el.offsetWidth, bh = v.el.offsetHeight, spot = null;
+    // A label keeps its side and distance from its dot while that spot stays clear, so it rides with the globe
+    // instead of hopping (Wil, Dec 23, 2026); it looks again only when blocked.
+    var tries = [];
+    if(v.keep){ tries.push(v.keep); }
+    for(var d0 = 10; d0 <= 260; d0 += 14){ for(var m0 = 0; m0 < 8; m0++){ tries.push([d0, m0]); } }
+    for(var ti = 0; ti < tries.length && !spot; ti++){
+      var d = tries[ti][0], m = tries[ti][1];
+      var cand = [[w.x + d, w.y - bh / 2], [w.x - d - bw, w.y - bh / 2], [w.x - bw / 2, w.y - d - bh], [w.x - bw / 2, w.y + d],
+                  [w.x + d, w.y - d - bh], [w.x - d - bw, w.y - d - bh], [w.x + d, w.y + d], [w.x - d - bw, w.y + d]];
+      {
+        var x = cand[m][0], y = cand[m][1], b = [x, y, x + bw, y + bh];
+        if(x < mb[0] + EDGE_PX || x + bw > mb[1] - EDGE_PX || y < EDGE_PX || y + bh > over.clientHeight - CREDIT_PX){ continue; }
+        var ex = Math.max(b[0], Math.min(b[2], w.x)), ey = Math.max(b[1], Math.min(b[3], w.y)), ld = [w.x, w.y, ex, ey];
+        if(overlaps(b, boxes) || dotBoxes.some(function(dd){ return Math.hypot(dd[4] - w.x, dd[5] - w.y) > 4 && b[0] < dd[2] && b[2] > dd[0] && b[1] < dd[3] && b[3] > dd[1]; })
+          || leaders.some(function(l){ return segHitsBox(l, b) || leadsClash(l, ld); }) || boxes.some(function(o){ return segHitsBox(ld, o); })){ continue; }
+        spot = [x, y, ld];
+        v.keep = tries[ti];
+      }
+    }
+    if(!spot){ v.keep = null; v.el.style.display = 'none'; return; }
+    v.el.style.transform = 'translate(' + Math.round(spot[0]) + 'px,' + Math.round(spot[1]) + 'px)';
+    boxes.push([spot[0], spot[1], spot[0] + bw, spot[1] + bh]);
+    if(Math.hypot(spot[2][2] - w.x, spot[2][3] - w.y) > 6){ leaders.push(spot[2]); }
+  });
+  if(!adultAt){ adultKey.el.style.display = 'none'; }
+}
 function placeOver(){
   leaders = [];
   projectOutline();
@@ -1860,13 +2112,13 @@ function placeOver(){
   }
   var shrink = Math.max(0.4, Math.min(1, TOLL_SCALE_M / viewer.camera.positionCartographic.height));
   var count = trumpFlights(), r = (TOLL_MIN + 4 * count) * shrink;
-  var phoneEnd = NARROW.matches && ended && lastStep() && hotEvent == null && !off.pageants;   // a phone's small map at the end: the cards' room
-  if(w && seen(siteAt) && !off.toll && cur >= FIRST.i && !E[cur].roster && !phoneEnd){
+  var phoneEnd = NARROW.matches && ended && lastStep() && !off.pageants;   // a phone's small map at the end: the cards' room
+  if(w && seen(siteAt) && !off.toll && cur >= FIRST.i && !E[cur].roster && !phoneEnd && !(SPIN[E[cur].id] && !ended)){   // the globe's turn: its labels take the room
     toll.style.display = 'block';
     toll.style.width = toll.style.height = 2 * r + 'px';
     toll.style.transform = 'translate(' + Math.round(w.x - r) + 'px,' + Math.round(w.y - r) + 'px)';
     toll.querySelector('b').textContent = num(count);
-    var cap = L('Logged flights with Epstein:');
+    var cap = L("Trump's flights with Epstein:");
     if(toll.querySelector('s').textContent !== cap){ toll.querySelector('s').textContent = cap; }
     var cw = toll.querySelector('s').offsetWidth / 2;
     boxes.push([w.x - Math.max(r, cw), w.y - r - 18, w.x + Math.max(r, cw), w.y + r]);
@@ -1879,6 +2131,7 @@ function placeOver(){
   placeRider(boxes);
   placeHead(boxes, r);
   placeKidCards(boxes);
+  placeVenues(boxes);
   placeTags(boxes);
   placeRings(boxes);
   var mb = mapBounds();
@@ -1912,7 +2165,7 @@ function placeOver(){
     if(row){ leaders.push([ws.x, ws.y, side > 0 ? spot[0] + LAB_PAD : spot[2] - LAB_PAD, (spot[1] + spot[3]) / 2]); }
     el.style.transform = 'translate(' + Math.round(spot[0] + LAB_PAD) + 'px,' + Math.round(spot[1] + LAB_PAD) + 'px)';
   });
-  drawLeaders(leaders);
+  drawLeaders(leaders.filter(function(l){ return !l.hidden; }));
   drawTruthLine();
   crosshair();
 }
@@ -1980,23 +2233,23 @@ function stats(){
 var YT_EMBED = 'https://www.youtube-nocookie.com/embed/', VIMEO_EMBED = 'https://player.vimeo.com/video/';
 function media(m, auto){
   if(m.tiktok && m.file){   // our copy of the post, downloaded Dec 23, 2026: plays here, never on its own
-    return '<div class="ttv"><video controls playsinline preload="none" poster="media/siebold-tiktok-2025-12.jpg" src="' + esc(m.file) + '" title="' + esc(m.label) + '"></video></div><div class="vlab">' + esc(m.label) + '. ' + L('A copy saved here; the original is') + ' <a href="' + esc(m.link) + '" target="_blank" rel="noopener">' + L('on TikTok') + ' &#8599;</a>.</div>';
+    return '<div class="ttv"><video controls playsinline preload="none" poster="media/siebold-tiktok-2025-12.jpg" src="' + esc(m.file) + '" title="' + esc(m.label) + '"></video></div><div class="mlab">' + esc(m.label) + '. ' + L('A copy saved here; the original is') + ' <a href="' + esc(m.link) + '" target="_blank" rel="noopener">' + L('on TikTok') + ' &#8599;</a>.</div>';
   }
   if(m.tiktok){   // TikTok's embedded player would not play it (tested Dec 22, 2026), and it sets cookies: link out instead
-    return '<div class="tt"><a class="ttgo" href="' + esc(m.link) + '" target="_blank" rel="noopener">&#9654; ' + L('Watch on TikTok') + '</a><p class="lbl">' + L('Opens TikTok in a new tab.') + '</p></div><div class="vlab">' + esc(m.label) + '</div>';
+    return '<div class="tt"><a class="ttgo" href="' + esc(m.link) + '" target="_blank" rel="noopener">&#9654; ' + L('Watch on TikTok') + '</a><p class="lbl">' + L('Opens TikTok in a new tab.') + '</p></div><div class="mlab">' + esc(m.label) + '</div>';
   }
   if(m.watch){   // its uploader does not allow it to play inside other pages
-    return '<div class="tt"><a class="ttgo" href="' + esc(m.watch) + '" target="_blank" rel="noopener">&#9654; ' + L('Watch on YouTube') + '</a><p class="lbl">' + L('Opens YouTube in a new tab: the uploader does not allow it to play here.') + '</p></div><div class="vlab">' + esc(m.label) + '</div>';
+    return '<div class="tt"><a class="ttgo" href="' + esc(m.watch) + '" target="_blank" rel="noopener">&#9654; ' + L('Watch on YouTube') + '</a><p class="lbl">' + L('Opens YouTube in a new tab: the uploader does not allow it to play here.') + '</p></div><div class="mlab">' + esc(m.label) + '</div>';
   }
   if(m.page){   // a document or article in a frame, so the reader stays here
     // inert until clicked: some news pages focus themselves on load, which scrolled the panel down to them
-    return '<div class="doc"><iframe inert src="' + esc(m.page) + '" title="' + esc(m.label) + '" loading="lazy" referrerpolicy="no-referrer"></iframe><button type="button" class="docgo">' + L('Click to read and scroll the article') + '</button></div><div class="vlab">' + esc(m.label) + '</div>';
+    return '<div class="doc"><iframe inert src="' + esc(m.page) + '" title="' + esc(m.label) + '" loading="lazy" referrerpolicy="no-referrer"></iframe><button type="button" class="docgo">' + L('Click to read and scroll the article') + '</button></div><div class="mlab">' + esc(m.label) + '</div>';
   }
   if(m.video || m.vimeo){
     var src = m.video ? YT_EMBED + m.video + '?rel=0' + (m.start ? '&start=' + m.start : '') + (auto ? '&autoplay=1&playsinline=1' : '') : VIMEO_EMBED + m.vimeo + '?dnt=1';
-    return '<div class="vid"><iframe ' + (auto ? 'data-' : '') + 'src="' + src + '" title="' + esc(m.label) + '" loading="' + (auto ? 'eager' : 'lazy') + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="vlab">' + esc(m.label) + '</div>';
+    return '<div class="vid"><iframe ' + (auto ? 'data-' : '') + 'src="' + src + '" title="' + esc(m.label) + '" loading="' + (auto ? 'eager' : 'lazy') + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="mlab">' + esc(m.label) + '</div>';
   }
-  return '<a class="pic" href="' + esc(m.link) + '" data-big="' + esc(m.link) + '"><img src="' + esc(m.image) + '" alt="' + esc(m.label) + '" loading="lazy"></a><div class="vlab">' + esc(m.label) + '</div>';
+  return '<a class="pic" href="' + esc(m.link) + '" data-big="' + esc(m.link) + '"><img src="' + esc(m.image) + '" alt="' + esc(m.label) + '" loading="lazy"></a><div class="mlab">' + esc(m.label) + '</div>';
 }
 // A crisis line goes with every step that tells of a suicide.
 var HELP_STEPS = {brunel:1, spa:1};
@@ -2013,7 +2266,8 @@ function nearFlight(e){
 }
 var cardKey = '', quiet = true;                    // quiet: the page has opened on the last step, or the tour has ended there; nobody asked for the video
 var clipWatch = new IntersectionObserver(function(hits){
-  hits.forEach(function(h){ if(h.isIntersecting){ clipWatch.disconnect(); h.target.src = h.target.dataset.src; } });
+  // The closing video waits for the narration to end, then starts (Wil, Dec 23, 2026).
+  hits.forEach(function(h){ if(h.isIntersecting){ clipWatch.disconnect(); var go = function(){ h.target.src = h.target.dataset.src; }; if(narrBusy() || playing && E[cur].narr.length && narrAt(cur, Math.max(stepU, NARR_LEAD_S))){ narr.ends.push(go); } else { go(); } } });
 }, {threshold:0.5});
 // Pictures open full size over the page, not in a new tab.
 document.addEventListener('click', function(ev){
@@ -2068,14 +2322,14 @@ var PARTS = [
   {t:'Miss Teen USA in the Bahamas', yrs:'2008–15', ids:['teen08', 'teen09', 'teen10', 'teen11', 'teen12', 'teen13', 'teen14', 'teen15']}
 ];
 function partOf(id){ for(var n = 0; n < PARTS.length; n++){ if(PARTS[n].ids.indexOf(id) >= 0){ return n; } } return -1; }
-function yearOf(id){ var x = byId[id]; return x.date.slice(0, 4); }
+function yearOf(id){ var x = SUB[id] || byId[id]; return x.date.slice(0, 4); }
 function spineLine(e){
   var c = chapterOf(e);
   if(c >= 0){ var pn = partOf(e.id), pt = PARTS[pn]; return '<div class="chap">' + esc(L('Part {n} of {all}: {t}, {y}', {n:pn + 1, all:PARTS.length + 1, t:L(pt.t), y:pt.yrs})) + '</div>'; }
   var tie = TIE[e.id], last = null;
   if(tie){ last = byId[tie[0]]; return '<div class="tie"><b>' + esc(L('Pageant thread')) + '</b> &middot; ' + esc(last.title) + ': ' + esc(L(tie[1])) + '</div>'; }
   if(e.date > '2015-09-14'){ return '<div class="tie"><b>' + esc(L('Pageant thread')) + '</b> &middot; ' + esc(L('After he sold the pageants, September 2015.')) + '</div>'; }
-  CHAPTERS.forEach(function(id){ var x = byId[id]; if(x && x.t <= e.t){ last = x; } });
+  CHAPTERS.forEach(function(id){ var x = SUB[id] || byId[id]; if(x && x.t <= e.t){ last = x; } });   // a folded stop: its latest year before this step
   if(!last){ return ''; }
   var m = Math.round((e.t - last.t) / (30.44 * 864e5)), gap = m < 1 ? L('weeks') : m < 24 ? L('{n} months', {n:m}) : L('{n} years', {n:Math.round(m / 12)});
   return '<div class="tie"><b>' + esc(L('Pageant thread')) + '</b> &middot; ' + esc(L('{gap} after {t}', {gap:gap, t:last.title})) + '</div>';
@@ -2101,11 +2355,21 @@ function guardScroll(){   // each new card: take focus back from any old frame, 
 function body(e){ return e.text.replace(' || ', ' ').replace(/\*\*|!!/g, ''); }
 // Step text: **…** shows bold, !!…!! bold and red, in the panel (Wil, Dec 23, 2026).
 function rich(s){ return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/!!(.+?)!!/g, '<strong class="hot">$1</strong>'); }
-function storyText(e, pics){
+// The step's quote in the panel too, right after the text it belongs to, unless the text already has its words
+// (Wil, Dec 23, 2026: the reader should not have to carry the map's quote into the story).
+function words(s){ return s.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+// A second quote, the reply (Maxwell's, 2011): under the first, in bold (Wil, Dec 23, 2026).
+function quote2(e){ return e.quote2 ? '<div class="q2">&ldquo;' + esc(e.quote2[0]) + '&rdquo;<cite>' + esc(e.quote2[1]) + '</cite></div>' : ''; }
+function panelQuote(e){
+  if(!e.quote){ return ''; }
+  if(words(body(e)).indexOf(words(e.quote[0]).split(' ').slice(0, 5).join(' ')) >= 0){ return e.quote2 ? '<blockquote class="qc qs">' + quote2(e) + '</blockquote>' : ''; }
+  return '<blockquote class="qc qs">' + qhead(e) + '&ldquo;' + esc(e.quote[0]) + '&rdquo;<cite>' + esc(e.quote[1]) + '</cite>' + quote2(e) + '</blockquote>';
+}
+function storyText(e, pics, q){
   var p = e.text.split(' || ');
-  pics = pics || '';
-  if(p.length > 1){ return '<p class="lead1">' + rich(p[0]) + '</p>' + ageChart(e) + '<p>' + rich(p[1]) + '</p>' + pics + giftCards(e); }
-  return '<p>' + rich(e.text) + '</p>' + pics + giftCards(e) + ageChart(e);
+  pics = pics || ''; q = q || '';
+  if(p.length > 1){ return '<p class="lead1">' + rich(p[0]) + '</p>' + ageChart(e) + '<p>' + rich(p[1]) + '</p>' + q + pics + giftCards(e); }
+  return '<p>' + rich(e.text) + '</p>' + q + pics + giftCards(e) + ageChart(e);
 }
 // The end of the story: back to the video it opened with, and what the record showed.
 function backToVideo(){
@@ -2123,14 +2387,14 @@ function backToVideo(){
 function phoneCards(){
   return '<div class="phonly"><h4>' + L('Children (under 18), share of contestants') + '</h4><div class="ab">'
     + KID_CARDS.filter(function(c){ return !c.loose; }).sort(function(a, b){ return a.first - b.first; }).map(function(c){ return '<div class="pc1">' + c.el.innerHTML + '</div>'; }).join('') + '</div>'
-    + KID_CARDS.filter(function(c){ return c.loose && !c.only; }).map(function(c){ return '<div class="kc mx pc2">' + c.el.innerHTML + '</div>'; }).join('') + '</div>';
+    + KID_CARDS.filter(function(c){ return c.loose; }).map(function(c){ return '<div class="kc mx pc2">' + c.el.innerHTML + '</div>'; }).join('') + '</div>';
 }
 // The chapter the story is in, kept at the top of the right panel on every step.
 function chapterList(curC){   // the parts, each a link to its first step, with a link to each contest by year
   var cur = typeof curC === 'number' && curC >= 0 ? CHAPTERS[curC] : null;
   return PARTS.map(function(p, n){
     return '<li class="pt' + (cur && p.ids.indexOf(cur) >= 0 ? ' cur' : '') + '"><button type="button" data-chap="' + p.ids[0] + '"><b>' + (n + 1) + '</b> ' + esc(L(p.t)) + ' <span>' + esc(p.yrs) + '</span></button>'
-      + '<div class="yrs">' + p.ids.map(function(id){ return '<button type="button" data-chap="' + id + '"' + (id === cur ? ' class="cur"' : '') + ' title="' + esc(byId[id].title) + '">' + esc(yearOf(id)) + '</button>'; }).join('') + '</div></li>';
+      + '<div class="yrs">' + p.ids.map(function(id){ return '<button type="button" data-chap="' + id + '"' + (id === cur || (cur && byId[id] === byId[cur]) ? ' class="cur"' : '') + ' title="' + esc((SUB[id] || byId[id]).title) + '">' + esc(yearOf(id)) + '</button>'; }).join('') + '</div></li>';
   }).join('')
     // Last: the years after he sold the pageants, from the first step after the sale.
     + '<li class="pt' + (curC === 'after' ? ' cur' : '') + '"><button type="button" data-chap="' + AFTER_ID + '"><b>' + (PARTS.length + 1) + '</b> ' + esc(L('After the pageants')) + ' <span>' + esc(L('from September 2015')) + '</span></button></li>';
@@ -2146,13 +2410,36 @@ function chapBar(e){
   $('chapbar').className = (chapterOf(e) >= 0 ? 'on' : '') + ($('chapbar').dataset.open ? ' open' : '');
 }
 // Chapters: the bar's list opens on hover (or a tap), and a chapter goes straight to its step.
-function goChapter(id){ setPlaying(false); setFollow(true); go(byId[id].i); showTab('tabNow'); }
+function goChapter(id){ setPlaying(false); setFollow(true); go(byId[id].i); showTab('tabNow'); toSub(id); }
+function toSub(id){ var el = SUB[id] && SUB[id].stop.sub[0] !== SUB[id] && document.getElementById('sub-' + id); if(el){ setTimeout(function(){ el.scrollIntoView({block:'start'}); }, 0); } }
 $('chapbar').addEventListener('click', function(ev){
   var b = ev.target.closest('[data-chap]'), bar = $('chapbar');
   if(b){ delete bar.dataset.open; bar.classList.remove('open'); goChapter(b.dataset.chap); return; }
   if(ev.target.closest('.cbh')){ if(bar.dataset.open){ delete bar.dataset.open; bar.classList.remove('open'); } else { bar.dataset.open = 1; bar.classList.add('open'); } }
 });
 $('chapbar').addEventListener('mouseleave', function(){ delete $('chapbar').dataset.open; $('chapbar').classList.remove('open'); });
+// A folded stop in the panel: the children per year and who owned it, links to each year, then each event whole.
+function grpPanel(e, k){
+  $('card').innerHTML = '<div class="d">' + esc(when(e)) + '</div><h2><span class="k" style="background:' + k[1] + '">' + esc(k[0]) + '</span>' + esc(e.title) + '</h2>' + spineLine(e)
+    + '<p>' + rich(e.text) + '</p>'
+    + '<div class="ab kids gsum"><h3>' + L('Children at these events') + '</h3><p class="gown">' + esc(L(e.own)) + '</p>' + grpRows(e) + ageKey(grpUnk(e)) + '</div>'
+    + '<nav class="gnav">' + e.sub.map(function(s){ return '<a href="#sub-' + s.id + '" data-sub="' + s.id + '">' + esc(s.date.slice(0, 4)) + '</a>'; }).join('') + '</nav>'
+    + e.sub.map(function(s){
+      var pics = s.media.filter(function(m){ return m.image; }).map(function(m){ return media(m, false); }).join('');
+      var clips = s.media.filter(function(m){ return !m.image; }).map(function(m){ return media(m, false); }).join('');
+      return '<section class="sub" id="sub-' + s.id + '"><div class="d">' + esc(when(s)) + '</div><h3 class="subh">' + esc(s.title) + '</h3>'
+        + nearFlight(s) + storyText(s, pics, panelQuote(s)) + clips
+        + '<ol class="src">' + s.sources.map(function(x){ return '<li><a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a></li>'; }).join('') + '</ol>'
+        + (s.read ? '<h3 class="rdh">' + L('Read the coverage') + '</h3>' + media(s.read, false) : '') + '</section>';
+    }).join('')
+    + '<p class="lbl">' + L('Step {n} of {all}', {n:cur + 1, all:E.length}) + '</p>';
+  chapBar(e);
+  guardScroll();
+  $('caption').innerHTML = '<span class="d">' + esc(when(e)) + '</span>' + esc(e.title);
+  tickAt = -1;
+  clipWatch.disconnect();
+}
+$('card').addEventListener('click', function(ev){ var a = ev.target.closest('a[data-sub]'); if(a){ ev.preventDefault(); var el = document.getElementById('sub-' + a.dataset.sub); if(el){ el.scrollIntoView({block:'start', behavior:'smooth'}); } } });
 function card(){
   var e = E[cur], k = KIND[e.kind], closing = lastStep() && !quiet, key = closing ? 'closing' : [cur, ended, arrived, off.logs, pick].join();
   if((ended || closing) && key === cardKey){ return; }   // a redraw would restart the closing video
@@ -2160,13 +2447,14 @@ function card(){
   // Pictures (a document page, a photo) come straight after the text, ahead of the gift links; videos keep their place.
   var pics = closing ? '' : e.media.filter(function(m){ return m.image; }).map(function(m){ return media(m, closing); }).join('');
   var clips = e.media.filter(function(m){ return closing || !m.image; }).map(function(m){ return media(m, closing); }).join('');
+  if(e.sub){ return grpPanel(e, k); }
   var lead = e.lead === 'transcript' && e.transcript;
   var tr = e.transcript ? '<details class="tr"' + (lead ? ' open' : '') + '><summary>' + L('Transcript') + '</summary><p class="lbl">' + esc(e.transcript[0]) + '</p>' + e.transcript.slice(1).map(function(x){ return '<p>' + esc(x) + '</p>'; }).join('') + '</details>' : '';
   $('card').innerHTML = '<div class="d">' + esc(when(e)) + '</div><h2><span class="k" style="background:' + k[1] + '">' + esc(k[0]) + '</span>' + esc(e.title) + '</h2>' + spineLine(e)
     + (lead ? tr + clips : '')
-    + (e.quote && !lead ? '<blockquote class="qc">&ldquo;' + esc(e.quote[0]) + '&rdquo;<cite>' + esc(e.quote[1]) + '</cite></blockquote>' : '')
+    + (lead ? panelQuote(e) : '')
     + (lastStep() ? backToVideo() : '')
-    + (closing && !lead ? clips : '') + storyText(e, pics) + nearFlight(e) + helpLine(e)
+    + (closing && !lead ? clips : '') + storyText(e, pics, lead ? '' : panelQuote(e)) + nearFlight(e) + helpLine(e)
     + chips(e) + (closing || lead ? '' : clips)
     + (lead ? '' : tr)
     + (e.flows.length ? '<p class="lbl">' + e.flows.map(function(fl){ return '<span style="color:' + fl.hue + '">' + (fl.f.tier === 'unverified' ? '─' : '━') + '</span> ' + esc(fl.f.label); }).join('<br>') + '</p>' : '')
@@ -2353,7 +2641,7 @@ $('who').innerHTML = GROUPS.map(function(g){
     return '<button type="button" class="who" data-step="' + esc(w.step) + '">' + (faceOf[w.name] ? face(faceOf[w.name], 40) : '') + '<b>' + esc(w.name) + '</b> <span class="lbl">' + esc(w.role) + '</span><br>' + esc(w.record) + '</button>';
   }).join('');
 }).join('');
-$('who').addEventListener('click', function(ev){ var b = ev.target.closest('[data-step]'); if(b){ setPlaying(false); setFollow(true); go(byId[b.dataset.step].i); showTab('tabNow'); if(b.dataset.fig && fly1){ lightUp('fig:' + b.dataset.fig); } } });
+$('who').addEventListener('click', function(ev){ var b = ev.target.closest('[data-step]'); if(b){ setPlaying(false); setFollow(true); go(byId[b.dataset.step].i); showTab('tabNow'); toSub(b.dataset.step); if(b.dataset.fig && fly1){ lightUp('fig:' + b.dataset.fig); } } });
 function backBtn(){ return '<p><button type="button" id="unpin">&#9654; ' + L('Back to story') + '</button></p>'; }
 function wireBack(){ $('unpin').onclick = function(){ unpin(); showTab('tabNow'); setFollow(true); setPlaying(true); }; }
 // How close to look at a lone place: a building close, an island or the ranch wider, a town wider still.
@@ -2380,6 +2668,16 @@ function unpin(){ detKey = ''; pinned = null; hotEvent = null; listKey = ''; pla
 // --- Pointing at the map ----------------------------------------------------------
 
 var TIP_DX = 14, TIP_DY = 12, TIP_EDGE = 6;
+// Charts in the panels: a tooltip at once on mouse over, following the pointer ('Title|detail' in data-tip).
+function tipHtml(s){ var p = s.split('|'); return '<b>' + esc(p[0]) + '</b>' + (p[1] ? '<br>' + esc(p[1]) : ''); }
+['mouseover', 'mousemove'].forEach(function(t){ document.addEventListener(t, function(ev){
+  var el = ev.target.closest && ev.target.closest('#right [data-tip], #left [data-tip], #sheet [data-tip]');
+  if(el){ tip(tipHtml(el.dataset.tip), ev.clientX, ev.clientY); el.dataset.tipOn = 1; }
+}); });
+document.addEventListener('mouseout', function(ev){
+  var el = ev.target.closest && ev.target.closest('[data-tip-on]');
+  if(el && !(ev.relatedTarget && el.contains(ev.relatedTarget))){ delete el.dataset.tipOn; $('tip').hidden = true; }
+});
 function tip(html, x, y){
   var t = $('tip'); t.innerHTML = html; t.hidden = false;
   var w = t.offsetWidth, h = t.offsetHeight, left = x + TIP_DX, top = y + TIP_DY;
@@ -2485,7 +2783,7 @@ function glideTo(v){
   glide = {path:path, r0:a.range, r1:v.km * 1000, p0:a.pitch, p1:C.Math.toRadians(v.pitch), h0:a.heading, dh:dh, top:path.surfaceDistance * CLIMB, from:performance.now(), dur:GLIDE_S};
 }
 var spin = null;
-function spinView(e){ return {lon:SITE.lon, lat:SPIN[e.id].lat, km:SPIN[e.id].km, pitch:-90}; }
+function spinView(e){ return {lon:SPIN[e.id].lon != null ? SPIN[e.id].lon : SITE.lon, lat:SPIN[e.id].lat, km:SPIN[e.id].km, pitch:-90}; }
 function startSpin(e){ spin = {e:e, u:-GLIDE_S}; glideTo(spinView(e)); }
 // dt: seconds of story time since the last frame. After the glide up, one turn, eased at both ends; then back.
 function stepSpin(dt){
@@ -2494,8 +2792,9 @@ function stepSpin(dt){
   spin.u += dt;
   if(spin.u < 0){ return; }
   glide = null;
-  var x = Math.min(1, spin.u / SPIN_S), f = x * x * (3 - 2 * x), v = spinView(spin.e);
+  var sp = SPIN[spin.e.id], x = Math.min(1, spin.u / spinS(spin.e)), f = sp.loop ? x : x * x * (3 - 2 * x), v = spinView(spin.e);   // a looping turn: even speed
   viewer.camera.lookAt(C.Cartesian3.fromDegrees(v.lon + 360 * f, v.lat), new C.HeadingPitchRange(0, -Math.PI / 2, v.km * 1000));
+  if(x >= 1 && sp.loop && !playing){ spin.u = 0; return; }   // paused on it: keep turning
   if(x >= 1){ spin = null; viewer.camera.lookAtTransform(C.Matrix4.IDENTITY); }   // back over Beirut, where it began
 }
 function stepGlide(t){
@@ -2512,8 +2811,31 @@ function stepGlide(t){
 
 // --- Playback ----------------------------------------------------------------------------
 
+// Narration: one audio element, kept in step with story time. It plays only while the story plays; a pause
+// pauses it, Play resumes it where it was; browsing steps by hand (explore) is silent (Wil, Dec 23, 2026).
+var narr = {el:new Audio(), key:null, ends:[]};
+narr.el.preload = 'auto';
+function narrAt(i, u){   // the clip and its offset at u seconds into step i, or null
+  var e = E[i], t = u - NARR_LEAD_S;
+  if(!e || !e.narr || t < 0){ return null; }
+  for(var k = 0; k < e.narr.length; k++){ if(t < e.narr[k][1]){ return [e.narr[k][0], t]; } t -= e.narr[k][1]; }
+  return null;
+}
+function narrStop(){ if(!narr.el.paused){ narr.el.pause(); } }   // a pause holds what waits on the voice
+function narrDone(){ var f = narr.ends; narr.ends = []; f.forEach(function(fn){ fn(); }); }
+function narrBusy(){ return !narr.el.paused && !narr.el.ended; }
+function narrTick(i, u, rate){
+  var w = playing ? narrAt(i, u) : null;
+  if(!w){ if(narrBusy()){ narr.el.pause(); } if(!playing || !E[i].narr.length || u > NARR_LEAD_S){ narrDone(); } return; }
+  if(narr.key !== w[0]){ narr.key = w[0]; narr.el.src = 'media/narration/' + w[0] + '.m4a'; narr.el.currentTime = w[1]; }
+  if(narr.el.playbackRate !== rate){ narr.el.playbackRate = rate; }
+  if(Math.abs(narr.el.currentTime - w[1]) > 0.75 && narr.el.readyState > 0){ narr.el.currentTime = w[1]; }   // drifted, or resumed after a seek
+  if(narr.el.paused){ var pr = narr.el.play(); if(pr && pr.catch){ pr.catch(function(){}); } }
+}
+narr.el.addEventListener('ended', function(){ if(!narrAt(cur, stepU + 0.3)){ narrDone(); } });
+
 var speed = dock.speed($('play'));
-function setPlaying(on){ playing = on; if(!on){ stepU = Infinity; drawLogs(1); } $('play').innerHTML = on ? '&#10074;&#10074; ' + L('Pause') : '&#9654; ' + L(pinned ? 'Back to story' : 'Play'); }
+function setPlaying(on){ playing = on; if(!on){ stepU = Infinity; drawLogs(1); narrStop(); } $('play').innerHTML = on ? '&#10074;&#10074; ' + L('Pause') : '&#9654; ' + L(pinned ? 'Back to story' : 'Play'); }
 $('play').onclick = function(){
   if(!playing && s >= total - 0.01){ s = 0; cur = -1; }
   if(!playing && pinned){ unpin(); setFollow(true); }
@@ -2570,6 +2892,7 @@ scene.preRender.addEventListener(function(){
   var i = stepAt(s);
   if(i !== cur){ enter(i, true); }
   var u = stepU = s - spans[i].s, e = E[i];
+  narrTick(i, u, Math.min(4, Math.max(0.5, speed() * testRate)));
   // The counters tick: the timeline redraws a few times a second.
   if(t - chartAt > 200){ chartAt = t; drawChart(); }
   if(e.legs && e.roster){ if(fly1 && u >= GLIDE_S){ playRoster(Math.min(1, (u - GLIDE_S) / e.flyS)); } }
@@ -2728,7 +3051,7 @@ function begin(){ stopIntroVid(); $('intro').style.display = 'none'; s = 0; cur 
 $('introPlay').onclick = begin;
 $('introClose').onclick = function(){ stopIntroVid(); $('intro').style.display = 'none'; };
 // For the tour (tour-steps.js) and checks: set the scene each step explains.
-window.APP = {viewer:viewer, kc:function(){ return KID_CARDS; }, tab:showTab, pinPlace:pinPlace, outline:function(){ return outlineScreen; }, boxInRing:boxInRing,
+window.APP = {viewer:viewer, kc:function(){ return KID_CARDS; }, narr:function(){ return {key:narr.key, t:+narr.el.currentTime.toFixed(2), paused:narr.el.paused, rate:narr.el.playbackRate, waiting:narr.ends.length}; }, tab:showTab, pinPlace:pinPlace, outline:function(){ return outlineScreen; }, boxInRing:boxInRing,
   step:function(id){ setPlaying(false); unpin(); go(byId[id].i); },
   play:function(id){ unpin(); setFollow(true); s = spans[byId[id].i].s; cur = -1; setPlaying(true); enter(byId[id].i, true); },
   rate:function(r){ testRate = r; },

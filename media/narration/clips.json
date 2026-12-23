@@ -1,0 +1,242 @@
+{
+ "opening": {
+  "hash": "573c2a21bdd4",
+  "sec": 59.61
+ },
+ "lookyear": {
+  "hash": "6efad1e4eb1d",
+  "sec": 52.53
+ },
+ "nbc1992": {
+  "hash": "362d1336f6b3",
+  "sec": 26.62
+ },
+ "et1992": {
+  "hash": "6c9ce968f3c7",
+  "sec": 28.42
+ },
+ "onlytwo": {
+  "hash": "79c3ab955c9d",
+  "sec": 38.36
+ },
+ "williams": {
+  "hash": "4fd34c7eb533",
+  "sec": 19.65
+ },
+ "fly93a": {
+  "hash": "9c8921b0ae18",
+  "sec": 28.96
+ },
+ "fly93b": {
+  "hash": "069c69306aa0",
+  "sec": 17.47
+ },
+ "american": {
+  "hash": "4ed571c8e2b5",
+  "sec": 33.89
+ },
+ "keul": {
+  "hash": "f4654000b5ec",
+  "sec": 45.97
+ },
+ "fly94": {
+  "hash": "76fe9558a3e4",
+  "sec": 11.61
+ },
+ "johnson": {
+  "hash": "6eb8e4c453c7",
+  "sec": 25.46
+ },
+ "jane": {
+  "hash": "38c397881d26",
+  "sec": 24.44
+ },
+ "fly95": {
+  "hash": "bcd36e15f488",
+  "sec": 10.38
+ },
+ "carroll": {
+  "hash": "754658432e96",
+  "sec": 21.19
+ },
+ "bahamas96": {
+  "hash": "43b754e7b791",
+  "sec": 17.38
+ },
+ "buys": {
+  "hash": "8ca6c0771a42",
+  "sec": 18.29
+ },
+ "fly97": {
+  "hash": "7cca28270517",
+  "sec": 13.26
+ },
+ "missusa97": {
+  "hash": "60de60f01dc2",
+  "sec": 19.21
+ },
+ "teen97": {
+  "hash": "4c4eb414ff4c",
+  "sec": 36.3
+ },
+ "jane98": {
+  "hash": "c3bbc5fe57dc",
+  "sec": 29.3
+ },
+ "sullivan": {
+  "hash": "5be6e3b93b0e",
+  "sec": 18.2
+ },
+ "spa": {
+  "hash": "7c8276f769aa",
+  "sec": 20.97
+ },
+ "teen00": {
+  "hash": "376b04e3d908",
+  "sec": 15.54
+ },
+ "dixon": {
+  "hash": "0cd5785be03f",
+  "sec": 20.56
+ },
+ "teen01": {
+  "hash": "8d7223279559",
+  "sec": 20.93
+ },
+ "nymag": {
+  "hash": "9ba48be984b9",
+  "sec": 16.31
+ },
+ "birthday": {
+  "hash": "bd5aacc91a06",
+  "sec": 26.34
+ },
+ "teen03": {
+  "hash": "d143c3a639a2",
+  "sec": 13.31
+ },
+ "odell04": {
+  "hash": "dbd988c349bc",
+  "sec": 19.2
+ },
+ "teen04": {
+  "hash": "c47399cda888",
+  "sec": 9.26
+ },
+ "stern2004": {
+  "hash": "8782f2c27478",
+  "sec": 12.44
+ },
+ "maison": {
+  "hash": "d54c37f095d0",
+  "sec": 12.68
+ },
+ "stern2005": {
+  "hash": "bc1410c41c6b",
+  "sec": 18.28
+ },
+ "teen05": {
+  "hash": "8cc008e91b8a",
+  "sec": 13.41
+ },
+ "access": {
+  "hash": "ed779daad924",
+  "sec": 22.72
+ },
+ "holvey": {
+  "hash": "0ef1d65e9af1",
+  "sec": 15.55
+ },
+ "view": {
+  "hash": "40dde80260fe",
+  "sec": 17.3
+ },
+ "teen06": {
+  "hash": "09aa75bff9e1",
+  "sec": 9.92
+ },
+ "teen07": {
+  "hash": "14630c31da4f",
+  "sec": 22.24
+ },
+ "teen08": {
+  "hash": "1c43d4101549",
+  "sec": 37.23
+ },
+ "dog2011": {
+  "hash": "f175836b8777",
+  "sec": 29.54
+ },
+ "wendy": {
+  "hash": "e254fb208769",
+  "sec": 14.72
+ },
+ "sold": {
+  "hash": "d5f39f8af22e",
+  "sec": 28.15
+ },
+ "moore": {
+  "hash": "5d8cb9adcd8c",
+  "sec": 12.33
+ },
+ "notafan": {
+  "hash": "8f1c355b4d85",
+  "sec": 14.09
+ },
+ "wishwell": {
+  "hash": "8d0207473c4a",
+  "sec": 14.74
+ },
+ "brunelarrest": {
+  "hash": "08b94871d90a",
+  "sec": 16.57
+ },
+ "convicted": {
+  "hash": "0c5849f1f859",
+  "sec": 19.98
+ },
+ "brunel": {
+  "hash": "0915758468c6",
+  "sec": 8.45
+ },
+ "jet": {
+  "hash": "e0d504a5a59a",
+  "sec": 18.69
+ },
+ "bryan": {
+  "hash": "b4f0c87f3cda",
+  "sec": 30.29
+ },
+ "act": {
+  "hash": "a02f51125f79",
+  "sec": 10.19
+ },
+ "nyt": {
+  "hash": "a2795793dcbc",
+  "sec": 20.45
+ },
+ "prosecutor": {
+  "hash": "699a84d17fe2",
+  "sec": 14.04
+ },
+ "siebold": {
+  "hash": "32caa2581635",
+  "sec": 14.73
+ },
+ "memos": {
+  "hash": "2289de230464",
+  "sec": 17.33
+ },
+ "judiciary": {
+  "hash": "02ef951e9834",
+  "sec": 15.48
+ },
+ "scotus": {
+  "hash": "99d76145dce9",
+  "sec": 11.21
+ },
+ "override": {
+  "hash": "588635aa34ad",
+  "sec": 25.58
+ }
+}

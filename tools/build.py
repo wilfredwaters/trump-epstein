@@ -135,10 +135,17 @@ def events(pl, only):
                 fail(f"{where}: lead can only be transcript")
             e['lead'] = r['lead']
         if r.get('quote'):
-            words, _, who = r['quote'].rpartition('|')
+            q, _, q2 = r['quote'].partition(' ;; ')   # a second quote, shown under the first and stronger: 'words|who'
+            if q2:
+                w2, _, who2 = q2.rpartition('|')
+                if not (w2 and who2):
+                    fail(f'{where}: a second quote needs its words and who said them, joined by |')
+                e['quote2'] = [w2.strip(), who2.strip()]
+            words, _, who = q.rpartition('|')
             if not (words and who):
                 fail(f'{where}: a quote needs its words and who said them, joined by |')
-            e['quote'] = [words.strip(), who.strip()]
+            head, _, words = words.rpartition('|')   # optional headline first: head|words|who
+            e['quote'] = [words.strip(), who.strip()] + ([head.strip()] if head.strip() else [])
         e['also'] = (r.get('also') or '').split()
         bad = [k for k in e['also'] if k not in pl]
         if bad:
@@ -154,15 +161,50 @@ def events(pl, only):
                 e['only'] = who
             if len(e['logs']) != 2 or not date.fromisoformat(e['logs'][0]) <= date.fromisoformat(e['logs'][1]):
                 fail(f"{where}: bad log dates {r['logs']}")
+        if r.get('group'):
+            e['group'] = r['group']
         out.append(e)
     ids = [e['id'] for e in out]
     if len(set(ids)) != len(ids):
         fail('event ids repeat')
+    return fold(out)
+
+
+def ids_of(ev):
+    """Every step id, a folded stop's members included: people, figures and flows may point at a member."""
+    return {e['id'] for e in ev} | {x['id'] for e in ev for x in e.get('sub', [])}
+
+
+def fold(ev):
+    """Consecutive steps at one place, marked with one group, become one stop: it takes the first member's id,
+    date and place, the group's title and text, and keeps every member whole in 'sub', in date order."""
+    groups = {r['group']: r for r in rows('groups.csv')}
+    out, at = [], {}
+    for e in ev:
+        g = e.pop('group', '')
+        if not g:
+            out.append(e)
+            continue
+        if g not in groups:
+            fail(f"event {e['id']}: unknown group {g}")
+        if g not in at:
+            if e['id'] != g:
+                fail(f"group {g}: must be named for its first member, not {e['id']}")
+            r = groups[g]
+            at[g] = {'id': g, 'date': e['date'], 'shown': r['shown'], 'kind': e['kind'], 'place': e['place'],
+                     'title': r['title'], 'text': r['text'], 'own': r['own'], 'sources': [], 'media': [], 'also': [], 'sub': []}
+            out.append(at[g])
+        elif e['place'] != at[g]['place']:
+            fail(f"event {e['id']}: group {g} is at {at[g]['place']}, not {e['place']}")
+        at[g]['sub'].append(e)
+    for g, x in at.items():
+        if len(x['sub']) < 2:
+            fail(f'group {g}: one member only')
     return out
 
 
 def flows(pl, ev):
-    ids, out = {e['id'] for e in ev}, []
+    ids, out = ids_of(ev), []
     for n, r in enumerate(rows('flows.csv'), 2):
         where = f'flows.csv line {n}'
         if r['event'] not in ids:
@@ -179,7 +221,7 @@ def flows(pl, ev):
 
 
 def people(ev):
-    ids, out = {e['id'] for e in ev}, []
+    ids, out = ids_of(ev), []
     for r in rows('people.csv'):
         if r['group'] not in PEOPLE or r['step'] not in ids:
             fail(f"person {r['name']}: unknown group or step")
@@ -287,7 +329,7 @@ def main():
     pl = places()
     fig = figures()
     ev = events(pl, FIELDS | {'commute'} | {f['key'] for f in fig})
-    bad = [f['key'] for f in fig if f['step'] and f['step'] not in {e['id'] for e in ev}]
+    bad = [f['key'] for f in fig if f['step'] and f['step'] not in ids_of(ev)]
     if bad:
         fail(f'figures.csv: unknown step for {bad}')
     fl = flows(pl, ev)
