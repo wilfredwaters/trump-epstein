@@ -646,7 +646,7 @@ var SITE = P[HOME], siteAt = C.Cartesian3.fromDegrees(SITE.lon, SITE.lat);
 var VIEWS = {end:{lon:-90, lat:34, km:4300, pitch:-90}, endPhone:{lon:-97, lat:32, km:6000, pitch:-90}};
 function phoneView(v){ return v === VIEWS.end && NARROW.matches ? VIEWS.endPhone : v; }
 // Steps that need their own view.
-var STEP_VIEW = {fly93a:{lon:-77, lat:33.5, km:3000, pitch:-90}, fly93b:{lon:-77, lat:33.5, km:3000, pitch:-90}, fly94:{lon:-77.5, lat:34, km:3000, pitch:-90},
+var STEP_VIEW = {jet:{lon:-110.4, lat:43.2, km:1500, pitch:-90}, fly93a:{lon:-77, lat:33.5, km:3000, pitch:-90}, fly93b:{lon:-77, lat:33.5, km:3000, pitch:-90}, fly94:{lon:-77.5, lat:34, km:3000, pitch:-90},
   fly95:{lon:-77, lat:33.5, km:3000, pitch:-90}, fly97:{lon:-77, lat:33.5, km:3000, pitch:-90}, sold:{lon:-30, lat:22, km:17500, pitch:-90}, buys:{lon:-92, lat:30, km:7500, pitch:-90}};
 var follow = true;
 function setFollow(on){ follow = on; $('follow').setAttribute('aria-pressed', on); }
@@ -1448,13 +1448,14 @@ var ended = true, arrived = false;   // arrived: the story has just played to it
 function summary(){
   return '<small>' + L('Back to Siebold: "the smoking gun is Miss USA and Miss Teen USA"') + '</small>' + L('22 contests with girls that Trump judged, hosted or owned. In his 19 Miss Teen USA pageants, 520 of the 943 contestants whose ages are listed were under 18. Trump on site at 4 of the 22. No court has found a crime by him at any.');
 }
-// The step's quote, on the map: bottom left, clear of the panels. On phones it is in the card.
+// The step's quote, on the map: under the step's place, where the eye already is (Wil, Dec 23, 2026), joined by a
+// short leader; bottom left only when the step draws lines or flights, or the place is off screen. On phones it is in the card.
 var QUOTE_AT = {bryan:'whitehouse'};   // quotes said at a place on the map: shown from it
 var quoteBox = document.createElement('div');
 quoteBox.id = 'quote';
 $('map').appendChild(quoteBox);
 function placeQuote(boxes){
-  var e = E[cur], q = !ended && e && e.quote && !off.quotes && hotEvent == null;
+  var e = E[cur], q = !ended && e && e.quote && !off.quotes && hotEvent == null && !(e.jet && truth.style.display === 'block');   // the jet: the post box has the same words
   if(!q || NARROW.matches){ quoteBox.style.display = 'none'; return; }
   if(quoteBox.dataset.i !== String(cur)){
     quoteBox.dataset.i = String(cur);
@@ -1463,9 +1464,9 @@ function placeQuote(boxes){
   var mb = mapBounds();
   quoteBox.style.display = 'block';
   // A quote said somewhere on the map (Trump at the White House) hangs from that place, joined by a leader.
-  var qk = QUOTE_AT[e.id], qp = qk && P[qk], qa = qp && C.Cartesian3.fromDegrees(qp.lon, qp.lat), qw = qa && seen(qa) && C.SceneTransforms.worldToWindowCoordinates(scene, qa);
+  var qk = QUOTE_AT[e.id] || (!e.flows.length && !e.trip && e.place), qp = qk && P[qk], qa = qp && C.Cartesian3.fromDegrees(qp.lon, qp.lat), qw = qa && seen(qa) && C.SceneTransforms.worldToWindowCoordinates(scene, qa);
   if(qw){
-    quoteBox.style.maxWidth = '300px'; quoteBox.style.bottom = 'auto';
+    quoteBox.style.maxWidth = Math.round(Math.min(340, (mb[1] - mb[0]) * 0.6)) + 'px'; quoteBox.style.bottom = 'auto';
     var qb = quoteBox.getBoundingClientRect(), qx = Math.max(mb[0] + 8, Math.min(mb[1] - qb.width - 8, qw.x - qb.width / 2)), qy = qw.y + 34;
     if(qy + qb.height > over.clientHeight - 30){ qy = Math.max(8, qw.y - 34 - qb.height); }
     quoteBox.style.left = Math.round(qx) + 'px'; quoteBox.style.top = Math.round(qy) + 'px';
@@ -1779,7 +1780,8 @@ function placeTruth(boxes){
 }
 function lastLegMid(e){
   if(!fly1 || fly1.e !== e || !fly1.order.length){ return null; }
-  var o = fly1.order[fly1.order.length - 1], pts = o && o.r && o.r.pts;
+  // The flight last drawn (between flights the plane is hidden: the arrow stays on where it has been, not the step's last flight).
+  var o = fly1.order[Math.max(0, Math.min(fly1.order.length, fly1.at) - 1)], pts = o && o.r && o.r.pts;
   if(!pts || pts.length < 2){ return null; }
   // Halfway out: the point half as far from the start as the route's farthest point (a round trip's line comes back on itself).
   var a = pts[0], far = 0, best = pts[0], gap = Infinity;
