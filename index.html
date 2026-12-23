@@ -1762,9 +1762,7 @@ function storyText(e){
 }
 // The end of the story: back to the video it opened with, and what the record showed.
 function backToVideo(){
-  var sb = byId.siebold, m = sb && sb.media.filter(function(x){ return x.file; })[0];
   return '<div class="back"><h3>' + L('Back to where we started') + '</h3>'
-    + (m ? '<div class="ttv"><video controls playsinline preload="none" poster="media/siebold-tiktok-2025-12.jpg" src="' + esc(m.file) + '" title="' + esc(m.label) + '"><track kind="captions" srclang="en" label="English" src="media/siebold-tiktok-2025-12.vtt" default></video></div>' : '')
     + '<p class="lbl">' + L('Steve Siebold, TikTok, December 24, 2025: "The smoking gun is Miss USA and Miss Teen USA, the pageants which Donald Trump owned for years."') + '</p>'
     + '<h4>' + L('What the record shows') + '</h4><ul>'
     + '<li>' + L('<b>Children were there.</b> 10 contests on record with girls in them, or open to girls under 18, that Trump judged, hosted or owned, 1991–2015. In the five Miss Teen USA years with published ages, 18 to 33 of 51 contestants were under 18: 128 of 847 across his three pageants those years.') + '</li>'
@@ -2019,9 +2017,14 @@ function showTab(id){
   bar.querySelectorAll('[data-tab]').forEach(function(b){ var on = b.dataset.tab === id; b.setAttribute('aria-selected', on); $(b.dataset.tab).hidden = !on; });
 }
 document.querySelectorAll('[data-tab]').forEach(function(b){ b.addEventListener('click', function(){ showTab(b.dataset.tab); }); });
+// What is under the pointer. A pageant dot wins over a place pin on the same spot (Pasadena, Atlantis), so its children's numbers always show.
+function pickAt(pos){
+  var hits = scene.drillPick(pos, 6).filter(function(h){ return h && h.id; });
+  return hits.filter(function(h){ return h.id.pageant; })[0] || hits[0] || scene.pick(pos);
+}
 scene.canvas.addEventListener('mouseleave', function(){ if(!pinned){ hotEvent = null; } });
 new C.ScreenSpaceEventHandler(scene.canvas).setInputAction(function(m){
-  var hit = scene.pick(m.endPosition), r = scene.canvas.getBoundingClientRect(), x = r.left + m.endPosition.x, y = r.top + m.endPosition.y;
+  var hit = pickAt(m.endPosition), r = scene.canvas.getBoundingClientRect(), x = r.left + m.endPosition.x, y = r.top + m.endPosition.y;
   if(!pinned){ hotEvent = null; }
   if(!hit || !hit.id){ $('tip').hidden = true; return; }
   if(hit.id.log){ tip(logTip(hit.id.log), x, y); return; }
@@ -2041,8 +2044,9 @@ new C.ScreenSpaceEventHandler(scene.canvas).setInputAction(function(m){
   $('tip').hidden = true;
 }, C.ScreenSpaceEventType.MOUSE_MOVE);
 new C.ScreenSpaceEventHandler(scene.canvas).setInputAction(function(m){
-  var hit = scene.pick(m.position);
+  var hit = pickAt(m.position);
   if(!hit || !hit.id){ return; }
+  if(hit.id.pageant){ var r = scene.canvas.getBoundingClientRect(); tip(pageantStack(hit.id.pageant), r.left + m.position.x, r.top + m.position.y); return; }   // a tap on a phone
   if(hit.id.flow != null){ pinFlow(flows[hit.id.flow]); return; }
   if(hit.id.place){ pinPlace(hit.id.place); }
 }, C.ScreenSpaceEventType.LEFT_CLICK);

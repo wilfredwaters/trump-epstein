@@ -222,13 +222,13 @@ ev(id='view', read="https://www.cbsnews.com/news/more-unearthed-footage-trump-sa
 ev(id='teen07', date='2007-08-24', shown='August 24, 2007', kind='pageant', place='pasadena', title='Miss Teen USA 2007, Pasadena',
  text="Miss Teen USA 2007, live on NBC from the Pasadena Civic Auditorium, California. Trump owns the pageant with NBC. Wikipedia's contestant table for this year gives every contestant's age: 33 of the 51 are under 18, two of them 15 and eleven 16. The broadcast opens by calling them 'the hottest teens' in the nation. The winner, Hilary Cruz of Colorado, is 18 (Fox News). No record found places Trump at this pageant.",
  sources=S("Fox News (Aug 2007)|https://www.foxnews.com/story/aspiring-colorado-journalist-hilary-carol-cruz-crowned-miss-teen-usa", "Wikipedia: Miss Teen USA 2007|https://en.wikipedia.org/wiki/Miss_Teen_USA_2007"),
- media="video|FEGm6ysx4GM?start=0|Miss Teen USA 2007, the NBC broadcast, from its opening line; the roll call with each contestant's age follows at about six minutes. Uploaded by a YouTube user, not by NBC or the pageant.",
+ media="watch|https://www.youtube.com/watch?v=FEGm6ysx4GM|Miss Teen USA 2007, the NBC broadcast, from its opening line; the roll call with each contestant's age follows at about six minutes. Uploaded by a YouTube user, not by NBC or the pageant.",
  quote="Tonight, 51 of the hottest teens from all over the nation are getting ready to compete.|The NBC broadcast's opening line, August 24, 2007 (machine transcript)")
 
 ev(id='teen09', date='2009-07-31', shown='July 31, 2009', kind='pageant', place='atlantis', title='Miss Teen USA 2009, the Bahamas',
  text="Miss Teen USA 2009, at the Atlantis Paradise Island resort in the Bahamas, streamed online. The broadcast opens 'on behalf of the Miss Universe Organization, a joint venture between NBC Universal and Donald J. Trump'. One judge is introduced as director of scouting and development at Trump Model Management. Wikipedia's contestant table for this year gives every contestant's age: 18 of the 51 are under 18, the youngest 16. The winner, Stormi Henley of Tennessee, is 18. No record found places Trump at this pageant.",
  sources=S("Wikipedia: Miss Teen USA 2009|https://en.wikipedia.org/wiki/Miss_Teen_USA_2009"),
- media="video|gGsM5JwP8lA?start=15|Miss Teen USA 2009, the broadcast, from its opening line. Uploaded by a YouTube user, not by the pageant.",
+ media="watch|https://www.youtube.com/watch?v=gGsM5JwP8lA&t=15s|Miss Teen USA 2009, the broadcast, from its opening line. Uploaded by a YouTube user, not by the pageant.",
  quote="On behalf of the Miss Universe Organization, a joint venture between NBC Universal and Donald J. Trump, we welcome you to the 2009 Miss Teen USA pageant.|The broadcast's opening, July 31, 2009")
 
 ev(id='teen11', date='2011-07-16', shown='July 16, 2011', kind='pageant', place='atlantis', title='Miss Teen USA 2011, the Bahamas',

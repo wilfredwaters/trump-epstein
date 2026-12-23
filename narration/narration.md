@@ -534,14 +534,29 @@ and 98 to 1 in the Senate. Almost everyone, from both parties, voted against him
 
 ## The end
 
-That's the record. Ten contests with girls in them, or open to them, that Trump judged, hosted or
-owned. Five years of Miss Teen USA where ages are published: in each, a third to two thirds of the
-contestants were children. Eight flights with Epstein, in the same years Trump judged a teenage model
-contest and bought his teen pageant. And Trump's own words, on tape.
+Let's go back to where we started: Steve Siebold, on TikTok. "The smoking gun," he said, "is Miss
+USA and Miss Teen USA, the pageants which Donald Trump owned for years." So what did the record show?
 
-Siebold called the pageants the smoking gun. What the record shows is where the children were, and
-who was there. It does not show a crime by Trump at any of these contests; no court has found one.
-Trump denies every accusation. One jury found him liable for sexual abuse, of an adult. The rest, no
-court has decided.
+One. Children were there. We found 10 contests with girls in them, or open to girls under 18, that
+Trump judged, hosted or owned, from 1991 to 2015. In the five Miss Teen USA years where ages are
+published, 18 to 33 of the 51 contestants were under 18. Across his three pageants in those years,
+128 of 847 contestants were children.
 
-Now you know where to look. Open the map, press play, and check every source yourself.
+Two. Trump was there at 4 of the 10. Look of the Year in 1991 and 1992. The American Dream pageant in
+1993, open to 16- to 22-year-olds, where the Boston Globe says he socialized with contestants. And
+Miss Teen USA 1997, where contestants, some of them 15, say he walked into their dressing room. He
+denies it.
+
+Three. Epstein. The log puts him on 8 flights with Trump, from 1993 to 1997. He's on record as a
+judge only at the American Dream pageants, 1993 and, disputed, 1996, by the organizer's account.
+
+Four. Siebold himself. Nothing we found confirms he was a judge. And of the two names he gave, Billy
+Bush and Nancy O'Dell, Wikipedia lists neither as a host of Miss Teen USA in the years hosts are
+published. Both hosted Miss USA, the adult pageant.
+
+Five. No court has found a crime by Trump at any of these contests. He denies every accusation. One
+civil jury found him liable for sexual abuse, of an adult, in a case that has nothing to do with the
+pageants.
+
+That's the record: where the children were, and who was there. Open the map, press play, and check
+every source yourself.
