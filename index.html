@@ -781,7 +781,14 @@ var flows = D.flows.map(function(f, k){
     leg.shown = function(){ return Math.max(0, Math.min(1, (fl.done - a) / (b - a || 1))); };
     viewer.entities.add({polyline:{positions:new C.CallbackProperty(function(){
         var n = Math.max(2, Math.round(leg.shown() * leg.n) + 1);
-        return leg.shown() <= 0 ? [] : leg.pts.slice(0, n);
+        if(leg.shown() <= 0){ return []; }
+        var out = leg.pts.slice(0, n), tp = tipAt();
+        // The leg under the arrowhead stops inside it: the arrow stands back from the end dot, so the line must too.
+        if(tp && tp.leg === leg && !(fl.route && fl.route.mode === 'sea')){
+          var wt = C.SceneTransforms.worldToWindowCoordinates(scene, out[out.length - 1]), cut = ARROW_PX / 2 + 7 + ARROW_PX * 0.3;
+          while(wt && out.length > 2){ var wl = C.SceneTransforms.worldToWindowCoordinates(scene, out[out.length - 1]); if(!wl || Math.hypot(wl.x - wt.x, wl.y - wt.y) >= cut){ break; } out.pop(); }
+        }
+        return out;
       }, false), width:width, arcType:C.ArcType.NONE, material:material(f.tier, tint),
       show:new C.CallbackProperty(function(){ return shows() && leg.shown() > 0; }, false)}}).flow = k;
   });
@@ -1516,15 +1523,22 @@ var KID_CARDS = (function(){
     over.appendChild(el);
     return {k:k, ll:c.ll, el:el, rows:c.rows.length, first:+yrs[0]};
   }).sort(function(a, b){ return kcRank(b) - kcRank(a); }).concat([(function(){
-    // Maxwell's move, Tallahassee to the camp at Bryan: one card, its leader on the middle of her line.
+    // Maxwell's move, Tallahassee to the camp at Bryan, its leader on the middle of her line; shown on her step too.
     var el = document.createElement('div');
     el.className = 'kc mx';
     el.innerHTML = '<b>' + esc(L('Maxwell, serving 20 years for sex trafficking')) + '</b>'
-      + '<div class="nt">' + esc(L('Moved in August 2025 from FCI Tallahassee, a low-security, double-fenced prison, to a minimum-security camp at Bryan, Texas, normally closed to sex offenders. A whistleblower says she gets \'concierge-style\' treatment there (NBC News).')) + '</div>'
-      + '<q>' + esc(L('I just wish her well, frankly.')) + '</q><cite>' + esc(L('Trump, July 21, 2020, five years before the move')) + '</cite>';
+      + '<div class="nt">' + esc(L('Moved in August 2025 from FCI Tallahassee, a low-security prison with a double fence, to a minimum-security camp at Bryan, Texas, normally closed to sex offenders. A whistleblower says she gets \'concierge-style\' treatment there (NBC News).')) + '</div>';
     el.style.display = 'none';
     over.appendChild(el);
-    return {k:'bryan', el:el, rows:0, loose:true, mid:legPts(P.tallahassee, P.bryan, BEND.bryan).pts[Math.round(STEPS / 2)]};
+    return {k:'bryan', el:el, rows:0, loose:true, step:'bryan', mid:legPts(P.tallahassee, P.bryan, BEND.bryan).pts[Math.round(STEPS / 2)]};
+  })(), (function(){
+    // What Trump said of her, from the White House: the end only (on her step the map's quote box says it).
+    var el = document.createElement('div');
+    el.className = 'kc mx';
+    el.innerHTML = '<q>' + esc(L('I just wish her well, frankly.')) + '</q><cite>' + esc(L('Trump, White House briefing, July 21, 2020: five years before the move')) + '</cite>';
+    el.style.display = 'none';
+    over.appendChild(el);
+    return {k:'whitehouse', el:el, rows:0, loose:true};
   })()]).sort(function(a, b){ return kcRank(b) - kcRank(a); });
 })();
 var KC_DIST = [18, 50, 90, 140, 200, 260, 330, 400];
@@ -1586,32 +1600,32 @@ function placeKidCards(boxes){
   if(document.body.classList.contains('endwide') !== !!fin){ document.body.classList.toggle('endwide', !!fin); }
   var mb = mapBounds();
   stackKidCards(boxes, fin, mb);
-  // Maxwell's two cards: a column at the left, over the Pacific and Mexico, standing on the summary box, each
-  // with a leader to its prison.
-  var mx = KID_CARDS.filter(function(c){ return c.loose && !NARROW.matches; });
-  mx.forEach(function(c){ c.el.style.display = fin ? 'block' : 'none'; });
-  var hb = head.style.display === 'block' && head.getBoundingClientRect(), obx = over.getBoundingClientRect();
-  var ry = (hb && hb.height ? hb.top - obx.top : over.clientHeight - CREDIT_PX) - 8 - mx.reduce(function(a, c){ return a + c.el.offsetHeight + 8; }, 0);
+  // Maxwell's cards (her move; Trump's words): each at the first clear spot from the bottom left, a leader to
+  // its place; nothing under them, no leader crossed. Her move's card shows on her step too.
+  var onStep = !ended && hotEvent == null && E[cur] && E[cur].id;
   KID_CARDS.forEach(function(c){
     if(!c.loose || NARROW.matches){ return; }
-    var p = P[c.k], at = c.mid || C.Cartesian3.fromDegrees(p.lon, p.lat), w = fin && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
+    var on = fin || (c.step && onStep === c.step);
+    var p = P[c.k], at = c.mid || C.Cartesian3.fromDegrees(p.lon, p.lat), w = on && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
     if(!w){ c.el.style.display = 'none'; return; }
     c.el.style.display = 'block';
-    var bw = c.el.offsetWidth, bh = c.el.offsetHeight, x = mb[0] + EDGE_PX, y0 = ry + (bh + 8) * (mx.length - 1);
-    // The first spot, from the summary box up and from the left edge in, that covers no dot, line, leader or box.
-    var got = false;
-    for(var yy = y0; yy >= EDGE_PX && !got; yy -= 12){
-      for(var xx = mb[0] + EDGE_PX; xx + bw < w.x - 24 && !got; xx += 12){
-        var b = [xx - LAB_PAD, yy - LAB_PAD, xx + bw + LAB_PAD, yy + bh + LAB_PAD], ld = [w.x, w.y, xx + bw, Math.max(yy + 8, Math.min(yy + bh - 8, w.y))];
+    var bw = c.el.offsetWidth, bh = c.el.offsetHeight, H = over.clientHeight, spot = null;
+    for(var yy = H - CREDIT_PX - 8 - bh; yy >= EDGE_PX && !spot; yy -= 12){
+      for(var xx = mb[0] + EDGE_PX; xx + bw <= mb[1] - EDGE_PX && !spot; xx += 12){
+        var ex = xx + bw < w.x - 24 ? xx + bw : xx > w.x + 24 ? xx : null;
+        if(ex == null){ continue; }
+        var b = [xx - LAB_PAD, yy - LAB_PAD, xx + bw + LAB_PAD, yy + bh + LAB_PAD], ld = [w.x, w.y, ex, Math.max(yy + 8, Math.min(yy + bh - 8, w.y))];
         if(overlaps(b, boxes) || hitsArc(b) || dotBoxes.some(function(d){ return b[0] < d[2] && b[2] > d[0] && b[1] < d[3] && b[3] > d[1]; })
-          || leaders.some(function(l){ return segHitsBox(l, b) || leadsClash(l, ld); })){ continue; }
-        x = xx; ry = yy; got = true;
+          || leaders.some(function(l){ return segHitsBox(l, b) || leadsClash(l, ld); })
+          || boxes.some(function(o){ return segHitsBox(ld, [o[0] + 1, o[1] + 1, o[2] - 1, o[3] - 1]); })
+          || dotBoxes.some(function(d){ return Math.hypot(d[4] - w.x, d[5] - w.y) >= 18 && segHitsBox(ld, d); })){ continue; }
+        spot = [xx, yy, ld];
       }
     }
-    c.el.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(ry) + 'px)';
-    boxes.push([x, ry, x + bw, ry + bh]);
-    leaders.push([w.x, w.y, x + bw, Math.max(ry + 8, Math.min(ry + bh - 8, w.y))]);
-    ry += bh + 8;
+    if(!spot){ c.el.style.display = 'none'; return; }
+    c.el.style.transform = 'translate(' + Math.round(spot[0]) + 'px,' + Math.round(spot[1]) + 'px)';
+    boxes.push([spot[0], spot[1], spot[0] + bw, spot[1] + bh]);
+    leaders.push(spot[2]);
   });
   KID_CARDS.forEach(function(c){
     if(!c.loose || !NARROW.matches){ return; }
