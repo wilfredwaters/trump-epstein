@@ -185,8 +185,8 @@ a{color:#8fc1ff}
 .kc{position:absolute;left:0;top:0;pointer-events:none;width:184px;box-sizing:border-box;background:rgba(10,12,15,.9);border:1px solid #ffb020;border-left:4px solid #ffb020;border-radius:4px;padding:4px 7px;color:#e8eaed;font:12px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif}
 .kc>b{display:block;color:#ffb020;font-size:13px}.kc>s{display:block;text-decoration:none;color:#9aa0a6;font-size:11px;margin-bottom:2px}
 .kc .ab{margin:0}.kc .ab .row{margin:2px 0;gap:4px}.kc .ab .yr{width:30px;color:#e8eaed}.kc .ab .v{width:68px}.kc .ab .bar{min-width:30px;height:10px}
-.kc .nt{color:#9aa0a6;font-size:10px;margin:1px 0 0}
-@media (max-width:620px){.kc{width:auto;padding:1px 4px;font-size:10px;line-height:1.1}.kc>b{font-size:10px}.kc>s,.kc .ab .bar{display:none}.kc .nt{font-size:9px;max-width:120px}.kc .ab .row{margin:0;gap:3px}.kc .ab .yr{width:auto}.kc .ab .v{width:auto}}
+.kc .nt{color:#9aa0a6;font-size:10px;margin:1px 0 0}.kc>em{display:block;font-style:normal;font-weight:700;color:#e8eaed;font-size:11px;margin:1px 0 2px;line-height:1.2}
+@media (max-width:620px){.kc{width:auto;padding:1px 4px;font-size:10px;line-height:1.1}.kc>b{font-size:10px}.kc>s,.kc .ab .bar{display:none}.kc>em{font-size:9px;max-width:120px}.kc .nt{font-size:9px;max-width:120px}.kc .ab .row{margin:0;gap:3px}.kc .ab .yr{width:auto}.kc .ab .v{width:auto}}
 .ab h4{margin:10px 0 4px;font-size:12px;font-weight:600;color:#e8eaed}
 .ab.kids{border:1px solid var(--line);border-left:3px solid #ffb020;border-radius:4px;padding:6px 10px}
 .ab h3{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#ffb020}
@@ -1408,7 +1408,7 @@ over.appendChild(head);
 // At the end the box holds the story's summary, in bold, over Beirut.
 var ended = true, arrived = false;   // arrived: the story has just played to its end
 function summary(){
-  return '<small>' + L('Back to Siebold: "the smoking gun is Miss USA and Miss Teen USA"') + '</small>' + L('10 contests with girls that Trump judged, hosted or owned. 128 of 847 contestants under 18 in the five years ages are published. Trump on site at 4 of the 10. No court has found a crime by him at any.') + '<small class="ft">' + L('Cards: share of contestants under 18, where the ages are on record.') + '</small>';
+  return '<small>' + L('Back to Siebold: "the smoking gun is Miss USA and Miss Teen USA"') + '</small>' + L('10 contests with girls that Trump judged, hosted or owned. 128 of 847 contestants under 18 in the five years ages are published. Trump on site at 4 of the 10. No court has found a crime by him at any.') + '<small class="ft">' + L('Cards: the share of each contest\'s contestants who were children, under 18, where ages are on record.') + '</small>';
 }
 // The step's quote, on the map: bottom left, clear of the panels. On phones it is in the card.
 var quoteBox = document.createElement('div');
@@ -1447,7 +1447,7 @@ var KID_CARDS = (function(){
   return order.map(function(k){
     var el = document.createElement('div');
     el.className = 'kc';
-    el.innerHTML = '<b>' + esc(by[k].contest) + '</b><s>' + esc(KC_PLACE[k] || P[k].name) + '</s><div class="ab">' + by[k].map(function(r){ return ageRow(r.name, r.k, r.n); }).join('')
+    el.innerHTML = '<b>' + esc(by[k].contest) + '</b><s>' + esc(KC_PLACE[k] || P[k].name) + '</s><em>' + esc(L('Children (under 18) among the contestants, per contest:')) + '</em><div class="ab">' + by[k].map(function(r){ return ageRow(r.name, r.k, r.n); }).join('')
       + by[k].filter(function(r){ return r.nt; }).map(function(r){ return '<div class="nt">' + esc(r.nt) + '</div>'; }).join('') + '</div>';
     el.style.display = 'none';
     over.appendChild(el);
