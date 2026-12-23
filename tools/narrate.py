@@ -23,6 +23,34 @@ def sections(text):
     return out
 
 
+ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+TENS = 'x x twenty thirty forty fifty sixty seventy eighty ninety'.split()
+
+
+def two(n):
+    return ONES[n] if n < 20 else TENS[n // 10] + ('-' + ONES[n % 10] if n % 10 else '')
+
+
+def year(m):
+    """A year as it is said: nineteen ninety-two, two thousand five, twenty sixteen; 1980s, nineteen eighties."""
+    y, plural = int(m.group(1)), m.group(2)
+    hi, lo = divmod(y, 100)
+    if plural:
+        word = two(lo)
+        word = word[:-1] + 'ies' if word.endswith('y') else word + 's'
+        return two(hi) + ' ' + word
+    if 2000 <= y < 2010:
+        return 'two thousand' + (' ' + ONES[lo] if lo else '')
+    if lo == 0:
+        return two(hi) + ' hundred'
+    return two(hi) + ' ' + ('oh ' + ONES[lo] if lo < 10 else two(lo))
+
+
+def spoken(body):
+    """The text as Ava should say it: years in words, since she reads 1992 as one thousand nine hundred ninety-two."""
+    return re.sub(r'(?<![\d,.$])\b((?:19|20)\d\d)(s?)\b(?![,.]\d)', year, body)
+
+
 def seconds(path):
     info = subprocess.run(['afinfo', path], capture_output=True, text=True, check=True).stdout
     return round(float(re.search(r'estimated duration: ([\d.]+)', info).group(1)), 2)
@@ -36,6 +64,7 @@ def main():
         meta = {}
     clips = {}
     for key, body in sections(open(SRC, encoding='utf-8').read()).items():
+        body = spoken(body)
         h = hashlib.sha1(body.encode()).hexdigest()[:12]
         m4a = os.path.join(OUT, key + '.m4a')
         # Remade when its text changed, or missing; a clip with no record yet (a run cut short) is kept.

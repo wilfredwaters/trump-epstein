@@ -195,7 +195,7 @@ a{color:#8fc1ff}
 #truth p small{display:block;font-weight:500;font-size:10.5px;opacity:.9}
 @media (max-width:620px){#truth{width:170px;border-width:2px}#truth .ph{font-size:14px;padding:2px 5px 3px}#truth p{font-size:10px;padding:2px 5px}#truth p small{display:none}}
 /* The end: a card at each place of the 22 contests with girls, the share of contestants under 18 at each. */
-.kc{transition:opacity .6s}.kc.mx q.ep{color:#fff}.kc .rq{transition:opacity .6s;margin-bottom:4px}.kc .yrs{color:#9aa0a6;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kc.mx.rep q{font:normal 800 17px/1.25 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#fff}.kc.rep{border-color:#ff5c5c;border-left-color:#ff5c5c}.kc{position:absolute;left:0;top:0;pointer-events:none;width:184px;box-sizing:border-box;background:rgba(10,12,15,.9);border:1px solid #ffb020;border-left:4px solid #ffb020;border-radius:4px;padding:4px 7px;color:#e8eaed;font:12px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif}
+.kc{transition:opacity .6s}.kc.mx q.ep{color:#fff}.kc .rq{transition:opacity .6s;margin-bottom:4px}.kc.mx.mini{width:auto;max-width:150px;padding:2px 5px}.kc.mx.mini q{font-size:12px;margin:0}.kc.mx.mini.rep q{font-size:13px}.kc.mx.mini cite{font-size:9.5px;margin:0}.kc.mx.mini>b{font-size:11px}.kc .yrs{color:#9aa0a6;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kc.mx.rep q{font:normal 800 17px/1.25 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#fff}.kc.rep{border-color:#ff5c5c;border-left-color:#ff5c5c}.kc{position:absolute;left:0;top:0;pointer-events:none;width:184px;box-sizing:border-box;background:rgba(10,12,15,.9);border:1px solid #ffb020;border-left:4px solid #ffb020;border-radius:4px;padding:4px 7px;color:#e8eaed;font:12px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif}
 .kc>b{display:block;color:#ffb020;font-size:13px}.kc>s{display:block;text-decoration:none;color:#9aa0a6;font-size:11px;margin-bottom:2px}
 .kc:not(.mx){width:236px;padding:2px 6px}.kc:not(.mx)>b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kc:not(.mx)>b s{display:inline;text-decoration:none;color:#9aa0a6;font-weight:400;font-size:11px}.kc:not(.mx) .ab .row{margin:1px 0}.kc:not(.mx) .ab .v{width:auto;white-space:nowrap}.kc:not(.mx) .ab .bar{flex:1}@media (min-width:701px){body.endwide:not(.no-right){--dock-right-at:calc(var(--dock-right) / 2)}body.endwide:not(.no-right) #right{width:calc(var(--dock-right) / 2)}}
 .phonly{display:none}@media (max-width:700px){.phonly{display:block}.phonly .pc1{margin:6px 0}.phonly .pc1>b s{color:#9aa0a6;font-weight:400;text-decoration:none}.phonly .pc2{position:static;width:auto;margin:8px 0;pointer-events:auto}}
@@ -1647,13 +1647,18 @@ var KID_CARDS = (function(){
     // of its own; Maxwell's reply at the top of the Bryan card, the camp she is in now.
     ['mcc', '', '', 'ep', [44.0, -66.0]]
   ].map(function(r){
+    // Phones: the same cards in a few words, so the end keeps its sequence on a small map (Wil, Dec 23, 2026).
+    var mini = {tallahassee:'<b>' + esc(L('FCI Tallahassee')) + '</b><div class="nt">' + esc(L('prison, to August 2025')) + '</div>',
+      bryan:'<b>' + esc(L('FPC Bryan')) + '</b><div class="nt"><strong class="red">' + esc(L('camp normally closed to sex offenders')) + '</strong></div>',
+      whitehouse:'<q>' + esc(L('I just wish her well, frankly.')) + '</q><cite>' + esc(L('Trump, 2020')) + '</cite>',
+      mcc:'<q class="ep">' + esc(L('That dog that hasn\'t barked is trump.')) + '</q><cite>' + esc(L('Epstein to Maxwell, 2011')) + '</cite>'}[r[0]];
     var el = document.createElement('div');
     el.className = 'kc mx';
     el.innerHTML = r[3] === 'q' ? QUOTE_TRUMP : r[3] === 'ep' ? QUOTE_EPSTEIN
       : '<b>' + esc(L(r[1])) + '</b><div class="nt">' + esc(L(r[2])).replace(/&lt;red&gt;(.*?)&lt;\/red&gt;/g, '<strong class="red">$1</strong>') + '</div>';
     el.style.display = 'none';
     over.appendChild(el);
-    return {k:r[0], el:el, rows:0, loose:true, pref:r[4], seq:r[3] === 'ep' ? 'epstein' : r[0], endOnly:!!r[3], step:r[3] ? null : 'bryan', body:el.innerHTML};   // the prisons' cards show on her step too
+    return {k:r[0], el:el, rows:0, loose:true, pref:r[4], seq:r[3] === 'ep' ? 'epstein' : r[0], endOnly:!!r[3], step:r[3] ? null : 'bryan', body:el.innerHTML, full:el.innerHTML, mini:mini};   // the prisons' cards show on her step too
   })).sort(function(a, b){ return kcRank(b) - kcRank(a); });
 })();
 var KC_DIST = [18, 50, 90, 140, 200, 260, 330, 400];
@@ -1760,7 +1765,9 @@ function placeKidCards(boxes){
   if(mx){ mx.full = !!fin; }
   if(mx && fin){ mx.done = Math.max(0, Math.min(1, (es - END_SEQ.line) / END_SEQ.draw)); }
   KID_CARDS.forEach(function(c){
-    if(!c.loose || NARROW.matches){ return; }
+    if(!c.loose){ return; }
+    var small = NARROW.matches;
+    if(c.el.classList.contains('mini') !== small){ c.el.classList.toggle('mini', small); c.body = small ? c.mini : c.full; c.el.dataset.q = 'x'; if(c.k !== 'bryan'){ c.el.innerHTML = c.body; } }
     var on = fin || (c.step && onStep === c.step);
     var who = c.k;
     var se = !fin && onStep && STEP_EMAILS[onStep];
@@ -1770,7 +1777,7 @@ function placeKidCards(boxes){
       if(c.el.dataset.q !== withQ){
         c.el.dataset.q = withQ;
         c.el.classList.toggle('rep', !!withQ);
-        c.el.innerHTML = (withQ ? '<div class="rq"><q>' + esc(L('I have been thinking about that...')) + '</q><cite>' + esc(L('Maxwell, replying to Epstein\'s email, April 2, 2011')) + '</cite></div>' : '') + c.body;
+        c.el.innerHTML = (withQ ? '<div class="rq"><q>' + esc(L('I have been thinking about that...')) + '</q><cite>' + esc(small ? L('Maxwell\'s reply, 2011') : L('Maxwell, replying to Epstein\'s email, April 2, 2011')) + '</cite></div>' : '') + c.body;
       }
       var rq = c.el.querySelector('.rq');
       if(rq){ rq.style.opacity = (fin ? es >= END_SEQ.reply : !se || stepU >= se.reply) ? 1 : 0; }
@@ -1808,32 +1815,6 @@ function placeKidCards(boxes){
     leaders.push(spot[2]);
   });
   stackKidCards(boxes, fin, mb);   // after Maxwell's cards: the venues' groups and leaders go round them
-  KID_CARDS.forEach(function(c){
-    if(!c.loose || !NARROW.matches){ return; }
-    c.el.style.display = 'none'; return;   // phones: Maxwell's card is in the panel under the map
-    var p = c.ll || P[c.k], at = C.Cartesian3.fromDegrees(p.lon, p.lat), w = fin && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
-    if(!w){ c.el.style.display = 'none'; return; }
-    c.el.style.display = 'block';
-    var bw = c.el.offsetWidth, bh = c.el.offsetHeight, spot = null;
-    // Around the place, nearest first: right, left, below, above, then the corners; joined by a leader.
-    var dists = KC_DIST.concat([480, 560, 650, 750]);   // Maxwell's cards may stand farther off: the venue leaders take the middle
-    for(var n = 0; n < dists.length && !spot; n++){
-      var d = dists[n];
-      var cand = [[w.x + d, w.y - bh / 2], [w.x - d - bw, w.y - bh / 2], [w.x - bw / 2, w.y + d], [w.x - bw / 2, w.y - d - bh],
-                  [w.x + d, w.y + d * 0.6], [w.x + d, w.y - d * 0.6 - bh], [w.x - d - bw, w.y + d * 0.6], [w.x - d - bw, w.y - d * 0.6 - bh],
-                  [w.x - d - bw, w.y + d], [w.x + d, w.y + d], [w.x - d - bw, w.y - d - bh], [w.x + d, w.y - d - bh], [w.x - bw * 0.8, w.y + d], [w.x - bw * 0.2, w.y + d]];
-      for(var m = 0; m < cand.length && !spot; m++){
-        var x = cand[m][0], y = cand[m][1];
-        if(x < mb[0] + EDGE_PX || x + bw > mb[1] - EDGE_PX){ continue; }
-        var b = [x - LAB_PAD, y - LAB_PAD, x + bw + LAB_PAD, y + bh + LAB_PAD];
-        var ex = Math.max(b[0], Math.min(b[2], w.x)), ey = Math.max(b[1], Math.min(b[3], w.y)), lead = [w.x, w.y, ex, ey];
-        if(fitsCard(b, w.x, w.y) && cardClear(b, lead, boxes, c.loose)){ spot = b; leaders.push(lead); }
-      }
-    }
-    if(!spot){ c.el.style.display = 'none'; return; }
-    boxes.push(spot);
-    c.el.style.transform = 'translate(' + Math.round(spot[0] + LAB_PAD) + 'px,' + Math.round(spot[1] + LAB_PAD) + 'px)';
-  });
 }
 function placeHead(boxes, r){
   var fin = ended && lastStep() && hotEvent == null;
