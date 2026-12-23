@@ -93,7 +93,7 @@ she was 14. She did not accuse Trump of anything. Hold on to her. She comes back
 
 Flight six. Trump, Epstein, Maxwell, and Trump's son Eric, age 11.
 
-## Step 16 — 1995 or 1996 — E. Jean Carroll: found liable
+## Step 16 — 1995 or 1996 — E. Jean Carroll: Trump found liable
 
 [STEP 16 | carroll | 1995 or 1996]
 
