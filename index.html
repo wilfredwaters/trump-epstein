@@ -40,7 +40,7 @@ a{color:#8fc1ff}
 #nav button{width:34px;height:34px;padding:0;font-size:16px;line-height:1;background:rgba(35,39,45,.92)}
 #note{position:absolute;top:10px;right:142px;z-index:6;max-width:280px;background:#fff;color:#222;padding:8px 10px;border-radius:6px;font-size:13px}
 #note[hidden]{display:none}
-#tip{position:fixed;z-index:20;pointer-events:none;background:rgba(15,17,20,.95);border:1px solid var(--line);border-radius:5px;padding:4px 8px;font-size:12px;max-width:300px}
+#tip{position:fixed;z-index:4000;pointer-events:none;background:rgba(15,17,20,.95);border:1px solid var(--line);border-radius:5px;padding:4px 8px;font-size:12px;max-width:320px}
 #tip[hidden]{display:none}
 /* Left panel: title, then the legend and the places. */
 #side{position:absolute;top:0;left:0;bottom:var(--panelH);width:300px;z-index:5;background:var(--bg);border-right:1px solid var(--line);box-sizing:border-box;padding:10px 14px;display:flex;flex-direction:column;overflow:hidden}
@@ -166,7 +166,7 @@ a{color:#8fc1ff}
 /* Videos and pictures under a step's text. */
 #card .vid{position:relative;width:100%;aspect-ratio:16/9;margin:6px 0 4px;background:#000}
 #card .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-#tabNow:focus{outline:none}#card .lead1{font-weight:700;font-size:16px;margin:4px 0 8px}#card .chap{display:inline-block;margin:2px 0 10px;padding:4px 10px;background:#ffb020;color:#111;font-weight:700;font-size:13px;border-radius:3px;letter-spacing:.02em}#card .tie{margin:2px 0 10px;padding:5px 10px;border-left:3px solid #ffb020;background:rgba(255,176,32,.08);font-size:13px;color:#e8eaed}#card .tie b{color:#ffb020}#card .gifts{margin:14px 0 12px}#card .gifts h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#ffb020;margin:0 0 6px}#card a.gift{display:block;margin:0 0 8px;padding:10px 12px 10px 14px;background:#f6f3ea;border-left:5px solid #ffb020;border-radius:3px;color:#121212;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.4);transition:transform .12s}#card a.gift:hover,#card a.gift:focus{transform:translateX(3px);background:#fff}#card a.gift .mast{display:block;font:700 13px/1.2 Georgia,'Times New Roman',serif;letter-spacing:.02em;color:#333}#card a.gift .ghl{display:block;font:700 17px/1.25 Georgia,'Times New Roman',serif;margin:3px 0 5px;color:#121212}#card a.gift .meta{display:block;font-size:12px;color:#555}#card a.gift .free{display:inline-block;background:#121212;color:#ffb020;font-weight:700;font-size:11px;padding:1px 6px;border-radius:2px;margin-right:6px;letter-spacing:.04em}#card h3.rdh{font-size:13px;margin:14px 0 2px;color:#e8eaed}#card .doc{position:relative;width:100%;height:70vh;margin:6px 0 4px;background:#fff}#card .docgo{position:absolute;inset:0;width:100%;background:transparent;border:0;cursor:pointer;color:transparent}#card .docgo:hover,#card .docgo:focus-visible{background:rgba(0,0,0,.25);color:#fff;font-weight:700;font-size:15px}#card .doc iframe{width:100%;height:100%;border:0}
+#tabNow:focus{outline:none}#chapbar{position:sticky;top:0;z-index:5;background:#1a1408;border-bottom:2px solid #ffb020;padding:6px 12px;font-size:13px;color:#e8eaed;line-height:1.3}#chapbar:empty{display:none}#chapbar b{color:#ffb020;margin-right:4px}#chapbar span{color:var(--muted);margin-left:4px}#chapbar.on{background:#ffb020;color:#111}#chapbar.on b{color:#111}#chapbar.on span{color:#3a2a00}#card .back{border:2px solid #ffb020;border-radius:8px;padding:10px 12px;margin:6px 0 14px}#card .back h3{margin:0 0 6px;color:#ffb020}#card .back .ttv video{max-width:220px;max-height:46vh}#card .back ul{padding-inline-start:18px;margin:4px 0}#card .back li{margin:4px 0}#tip .stk{margin:4px 0 0;min-width:240px}#tip .stk>div{padding:4px 6px;margin:3px 0;border-left:3px solid #5f6368;background:rgba(255,255,255,.04)}#tip .stk>div.kid{border-left-color:#ffb020;background:rgba(255,176,32,.14)}#tip .stk>div.unk{border-left-color:#8a6d2b}#tip .stk b.k{color:#ffb020}#tip .stk .ab{margin:2px 0 0;width:220px}#card .lead1{font-weight:700;font-size:16px;margin:4px 0 8px}#card .chap{display:inline-block;margin:2px 0 10px;padding:4px 10px;background:#ffb020;color:#111;font-weight:700;font-size:13px;border-radius:3px;letter-spacing:.02em}#card .tie{margin:2px 0 10px;padding:5px 10px;border-left:3px solid #ffb020;background:rgba(255,176,32,.08);font-size:13px;color:#e8eaed}#card .tie b{color:#ffb020}#card .gifts{margin:14px 0 12px}#card .gifts h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#ffb020;margin:0 0 6px}#card a.gift{display:block;margin:0 0 8px;padding:10px 12px 10px 14px;background:#f6f3ea;border-left:5px solid #ffb020;border-radius:3px;color:#121212;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.4);transition:transform .12s}#card a.gift:hover,#card a.gift:focus{transform:translateX(3px);background:#fff}#card a.gift .mast{display:block;font:700 13px/1.2 Georgia,'Times New Roman',serif;letter-spacing:.02em;color:#333}#card a.gift .ghl{display:block;font:700 17px/1.25 Georgia,'Times New Roman',serif;margin:3px 0 5px;color:#121212}#card a.gift .meta{display:block;font-size:12px;color:#555}#card a.gift .free{display:inline-block;background:#121212;color:#ffb020;font-weight:700;font-size:11px;padding:1px 6px;border-radius:2px;margin-right:6px;letter-spacing:.04em}#card h3.rdh{font-size:13px;margin:14px 0 2px;color:#e8eaed}#card .doc{position:relative;width:100%;height:70vh;margin:6px 0 4px;background:#fff}#card .docgo{position:absolute;inset:0;width:100%;background:transparent;border:0;cursor:pointer;color:transparent}#card .docgo:hover,#card .docgo:focus-visible{background:rgba(0,0,0,.25);color:#fff;font-weight:700;font-size:15px}#card .doc iframe{width:100%;height:100%;border:0}
 #big{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.92);display:none;overflow:auto;cursor:zoom-out}#big img{display:block;max-width:none;width:min(1400px,100%);margin:0 auto}#big button{position:fixed;top:10px;right:14px;font-size:18px}
 #card .pic{display:block;margin:6px 0 4px}#card .pic img{display:block;max-width:100%;max-height:70vh;height:auto;margin:0 auto;background:#111}
 #langBtn{float:right;width:max-content;justify-self:end;margin:0 0 6px 10px;padding:6px 14px 6px 11px;min-height:36px;font:700 15px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#fff;background:#1a73e8;border:2px solid #fff;border-radius:999px;box-shadow:0 0 0 3px rgba(26,115,232,.45),0 2px 8px rgba(0,0,0,.4);cursor:pointer;opacity:1}
@@ -276,6 +276,7 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
 <div id="right">
   <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="tabNow" aria-selected="true">Story and totals</button><button type="button" role="tab" data-tab="tabDet" aria-selected="false">Details</button></div>
   <div id="tabNow" class="tab" role="tabpanel">
+    <div id="chapbar"></div>
     <div id="stats"></div>
     <div id="card" aria-live="polite"></div>
     <div id="warned"></div>
@@ -300,13 +301,13 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
 
 <div id="intro" role="dialog" aria-modal="true" aria-labelledby="introH"><div class="box">
   <h2 id="introH">Trump, Epstein and the Teen Pageants</h2>
-  <div class="ivid"><div class="ivw"><video id="introVid" muted playsinline preload="auto" src="media/siebold-tiktok-2025-12.mp4" title="Steve Siebold on TikTok, December 24, 2025"><track kind="captions" srclang="en" label="English" src="media/siebold-tiktok-2025-12.vtt" default></video>
+  <div class="ivid"><div class="ivw"><video id="introVid" muted playsinline preload="none" poster="media/siebold-tiktok-2025-12.jpg" src="media/siebold-tiktok-2025-12.mp4" title="Steve Siebold on TikTok, December 24, 2025"><track kind="captions" srclang="en" label="English" src="media/siebold-tiktok-2025-12.vtt" default></video>
     <button id="introSound" type="button">&#128266; Sound on, from the start</button></div>
-  <div><p class="lbl">Steve Siebold, an author and speaker who says he judged Trump's pageants, on his own TikTok, December 24, 2025. Captions: the transcript, timed by machine. His claim is not proven; this map checks it against the record.</p>
+  <div><p class="lbl">A TikTok video by Steve Siebold, an author and speaker who says he judged Trump's pageants, posted on his own account on December 24, 2025. <a href="https://www.tiktok.com/@speakerstevesiebold/video/7587471680574950711" target="_blank" rel="noopener">Watch the original on TikTok &#8599;</a>. It is also a stop in the story, December 2025. Captions: the transcript, timed by machine. His claim is not proven; this map checks it against the record.</p>
   <p>He says the smoking gun is <b>Miss USA and Miss Teen USA</b>, the pageants Trump owned. This map follows the <b>10 contests on record with girls in them or open to girls under 18</b> that Trump judged, hosted or owned, from 1991 to 2015, each a chapter. Around them: <span class="big" id="introN"></span> flights the pilot's log lists him on with Jeffrey Epstein, 1993–97, what he said on camera about women, girls and his daughter, the women who accuse him, and what courts found.</p></div></div>
   <ul>
     <li><b>Quotes</b> appear on the map, each with who said it, where and when.</li>
-    <li><b>Violet</b> arcs are logged flights; <b>pink dots</b> are the 56 pageants he owned, as each is held; the <b>gold circle</b> at Mar-a-Lago counts his flights in the log.</li>
+    <li><b>Violet</b> arcs are logged flights; <b>dots</b> are the 56 pageants he owned, as each is held: <b>amber</b> where girls under 18 compete, pink where all are adults; mouse over one for the numbers; the <b>gold circle</b> at Mar-a-Lago counts his flights in the log.</li>
     <li>Each step names its sources; videos are news reports, playable in the side panel.</li>
   </ul>
   <p class="lbl">An allegation is not a finding. Trump denies every allegation here and has not been charged with any crime in connection with Epstein. One civil jury found him liable for sexual abuse. Survivors and accusers are named only where they went public under their own names.</p>
@@ -1066,13 +1067,26 @@ function reached(k){ return k === HOME || flows.some(function(fl){ return fl.on(
 function tOfDay(d){ return d.length === 4 ? Date.UTC(+d, 0, 1) : day(d); }
 var PAGE = D.pageants.map(function(g, n){ return {n:n, name:g[0], date:g[1], venue:g[2], city:g[3], country:g[4], lat:g[5], lon:g[6], placed:g[7], n:g[8], kids:g[9], t:tOfDay(g[1])}; });
 var PG_FILL = C.Color.fromCssColorString('#ff5ad1');
-PAGE.forEach(function(g){
+var KID_FILL = C.Color.fromCssColorString('#ffb020');
+// Amber: Miss Teen USA, girls under 18 compete (bright and larger where the count is published); pink: adults only. Children drawn last, so on top.
+PAGE.slice().sort(function(a, b){ return (a.kids ? 2 : a.kids == null ? 1 : 0) - (b.kids ? 2 : b.kids == null ? 1 : 0); }).forEach(function(g){
   if(g.placed === 'none'){ return; }
-  var at = C.Cartesian3.fromDegrees(g.lon, g.lat, 20);
-  viewer.entities.add({position:at, point:{pixelSize:g.placed === 'venue' ? 8 : 6, outlineWidth:1.5, outlineColor:C.Color.BLACK, disableDepthTestDistance:Infinity,
-    color:g.placed === 'venue' ? PG_FILL : PG_FILL.withAlpha(0.55),
+  var at = C.Cartesian3.fromDegrees(g.lon, g.lat, 20), fill = g.kids ? KID_FILL : g.kids == null ? KID_FILL.withAlpha(0.6) : PG_FILL;
+  viewer.entities.add({position:at, point:{pixelSize:g.kids ? 12 : g.placed === 'venue' ? 8 : 6, outlineWidth:g.kids ? 2 : 1.5, outlineColor:C.Color.BLACK, disableDepthTestDistance:Infinity,
+    color:g.placed === 'venue' || g.kids ? fill : fill.withAlpha(0.55),
     show:new C.CallbackProperty(function(){ return !off.pageants && cur >= JAILED.i && g.t <= nowT() && seen(at); }, false)}}).pageant = g;
 });
+function pageantStack(g){   // every pageant held so far at this spot, latest first; those with girls under 18 highlighted
+  var here = PAGE.filter(function(x){ return x.lat === g.lat && x.lon === g.lon && x.placed !== 'none' && (x.t <= nowT() || ended); }).sort(function(a, b){ return b.t - a.t; });
+  if(here.length < 2){ return pageantTip(g); }
+  var kids = here.filter(function(x){ return x.kids; }).length;
+  return '<b>' + esc(here[0].venue || here[0].city) + '</b>: ' + esc(L('{n} of his pageants', {n:here.length})) + (kids ? ', <b class="k">' + esc(L('{k} with children counted', {k:kids})) + '</b>' : '')
+    + '<div class="stk">' + here.map(function(x){
+      return '<div class="' + (x.kids ? 'kid' : x.kids == null ? 'unk' : '') + '"><b' + (x.kids ? ' class="k"' : '') + '>' + esc(x.name + ' ' + x.date.slice(0, 4)) + '</b> '
+        + (x.kids == null ? esc(L('girls 14 to 19; ages not published')) : x.kids ? esc(L('{k} of {n} under 18', {k:x.kids, n:x.n})) : esc(L('adults only')))
+        + (x.kids ? '<div class="ab">' + ageRow('', x.kids, x.n) + '</div>' : '') + '</div>';
+    }).join('') + '</div>';
+}
 function pageantTip(g){
   return '<b>' + esc(g.name) + ' ' + esc(g.date.slice(0, 4)) + '</b><br>' + esc(g.date.length === 10 ? DAYF.format(day(g.date)) : L('date given by year only')) + '<br>'
     + esc((g.venue ? g.venue + ', ' : '') + g.city + ', ' + g.country) + (g.placed === 'town' ? '<br><span class="lbl">' + L('Shown at the town: venue not placed') + '</span>' : '')
@@ -1366,7 +1380,7 @@ over.appendChild(head);
 // At the end the box holds the story's summary, in bold, over Beirut.
 var ended = true, arrived = false;   // arrived: the story has just played to its end
 function summary(){
-  return '<small>' + L('Trump, Epstein and the pageants, 1991–2026') + '</small>' + L('Eight logged flights, 1993–97. Fifty-six pageants owned, 1996–2015. One jury verdict of sexual abuse. Every other allegation denied, and untested in court.');
+  return '<small>' + L('Back to Siebold: "the smoking gun is Miss USA and Miss Teen USA"') + '</small>' + L('10 contests with girls that Trump judged, hosted or owned. 128 of 847 contestants under 18 in the five years ages are published. Trump on site at 4 of the 10. No court has found a crime by him at any.');
 }
 // The step's quote, on the map: bottom left, clear of the panels. On phones it is in the card.
 var quoteBox = document.createElement('div');
@@ -1630,7 +1644,7 @@ function stats(){
 var YT_EMBED = 'https://www.youtube-nocookie.com/embed/', VIMEO_EMBED = 'https://player.vimeo.com/video/';
 function media(m, auto){
   if(m.tiktok && m.file){   // our copy of the post, downloaded Dec 23, 2026: plays here, never on its own
-    return '<div class="ttv"><video controls playsinline preload="metadata" src="' + esc(m.file) + '#t=0.5" title="' + esc(m.label) + '"></video></div><div class="vlab">' + esc(m.label) + '. ' + L('A copy saved here; the original is') + ' <a href="' + esc(m.link) + '" target="_blank" rel="noopener">' + L('on TikTok') + ' &#8599;</a>.</div>';
+    return '<div class="ttv"><video controls playsinline preload="none" poster="media/siebold-tiktok-2025-12.jpg" src="' + esc(m.file) + '" title="' + esc(m.label) + '"></video></div><div class="vlab">' + esc(m.label) + '. ' + L('A copy saved here; the original is') + ' <a href="' + esc(m.link) + '" target="_blank" rel="noopener">' + L('on TikTok') + ' &#8599;</a>.</div>';
   }
   if(m.tiktok){   // TikTok's embedded player would not play it (tested Dec 22, 2026), and it sets cookies: link out instead
     return '<div class="tt"><a class="ttgo" href="' + esc(m.link) + '" target="_blank" rel="noopener">&#9654; ' + L('Watch on TikTok') + '</a><p class="lbl">' + L('Opens TikTok in a new tab.') + '</p></div><div class="vlab">' + esc(m.label) + '</div>';
@@ -1746,6 +1760,28 @@ function storyText(e){
   if(p.length > 1){ return '<p class="lead1">' + esc(p[0]) + '</p>' + ageChart(e) + '<p>' + esc(p[1]) + '</p>' + giftCards(e); }
   return '<p>' + esc(e.text) + '</p>' + giftCards(e) + ageChart(e);
 }
+// The end of the story: back to the video it opened with, and what the record showed.
+function backToVideo(){
+  var sb = byId.siebold, m = sb && sb.media.filter(function(x){ return x.file; })[0];
+  return '<div class="back"><h3>' + L('Back to where we started') + '</h3>'
+    + (m ? '<div class="ttv"><video controls playsinline preload="none" poster="media/siebold-tiktok-2025-12.jpg" src="' + esc(m.file) + '" title="' + esc(m.label) + '"><track kind="captions" srclang="en" label="English" src="media/siebold-tiktok-2025-12.vtt" default></video></div>' : '')
+    + '<p class="lbl">' + L('Steve Siebold, TikTok, December 24, 2025: "The smoking gun is Miss USA and Miss Teen USA, the pageants which Donald Trump owned for years."') + '</p>'
+    + '<h4>' + L('What the record shows') + '</h4><ul>'
+    + '<li>' + L('<b>Children were there.</b> 10 contests on record with girls in them, or open to girls under 18, that Trump judged, hosted or owned, 1991–2015. In the five Miss Teen USA years with published ages, 18 to 33 of 51 contestants were under 18: 128 of 847 across his three pageants those years.') + '</li>'
+    + '<li>' + L('<b>Trump was there</b> at 4 of the 10: Look of the Year 1991 and 1992; American Dream 1993, open to 16- to 22-year-olds, where he socialized with contestants (Boston Globe); and Miss Teen USA 1997, where contestants, some 15, say he walked into their dressing room. He denies it.') + '</li>'
+    + '<li>' + L('<b>Epstein</b> is logged on 8 flights with Trump, 1993–97, and is on record as a judge only at the American Dream pageants of 1993 and, disputed, 1996, by Houraney\'s account.') + '</li>'
+    + '<li>' + L('<b>Siebold\'s own claims</b>: nothing found confirms he was a judge. Of the two names he gives, Wikipedia lists neither Billy Bush nor Nancy O\'Dell as host of Miss Teen USA in the years with published hosts; both hosted Miss USA.') + '</li>'
+    + '<li>' + L('<b>No court</b> has found a crime by Trump at any of these contests. He denies every allegation. One civil jury found him liable for sexual abuse, of an adult, in a case unrelated to the pageants.') + '</li>'
+    + '</ul></div>';
+}
+// The chapter the story is in, kept at the top of the right panel on every step.
+function chapBar(e){
+  var c = -1; CHAPTERS.forEach(function(id, n){ var x = byId[id]; if(x && x.t <= e.t){ c = n; } });
+  var after = e.date > '2015-09-14', x = c >= 0 && byId[CHAPTERS[c]];
+  $('chapbar').innerHTML = after ? '<b>' + esc(L('After the pageants')) + '</b> ' + esc(L('He sold them in September 2015. Chapters 1 to {n} are behind us.', {n:CHAPTERS.length}))
+    : x ? '<b>' + esc(L('Chapter {n} of {all}', {n:c + 1, all:CHAPTERS.length})) + '</b> ' + esc(x.title) + ' <span>' + esc(when(x)) + '</span>' : '';
+  $('chapbar').className = chapterOf(e) >= 0 ? 'on' : '';
+}
 function card(){
   var e = E[cur], k = KIND[e.kind], closing = lastStep() && !quiet, key = closing ? 'closing' : [cur, ended, arrived, off.logs, pick].join();
   if((ended || closing) && key === cardKey){ return; }   // a redraw would restart the closing video
@@ -1756,6 +1792,7 @@ function card(){
   $('card').innerHTML = '<div class="d">' + esc(when(e)) + '</div><h2><span class="k" style="background:' + k[1] + '">' + esc(k[0]) + '</span>' + esc(e.title) + '</h2>' + spineLine(e)
     + (lead ? tr + clips : '')
     + (e.quote && !lead ? '<blockquote class="qc">&ldquo;' + esc(e.quote[0]) + '&rdquo;<cite>' + esc(e.quote[1]) + '</cite></blockquote>' : '')
+    + (lastStep() ? backToVideo() : '')
     + (closing && !lead ? clips : '') + storyText(e) + nearFlight(e) + helpLine(e)
     + chips(e) + (closing || lead ? '' : clips)
     + (lead ? '' : tr)
@@ -1763,6 +1800,7 @@ function card(){
     + '<ol class="src">' + e.sources.map(function(x){ return '<li><a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a></li>'; }).join('') + '</ol>'
     + (e.read ? '<h3 class="rdh">' + L('Read the coverage') + '</h3>' + media(e.read, false) : '')
     + '<p class="lbl">' + L('Step {n} of {all}', {n:cur + 1, all:E.length}) + '</p>';
+  chapBar(e);
   guardScroll();
   $('caption').innerHTML = '<span class="d">' + esc(when(e)) + '</span>' + esc(e.title) + (e.legs && !off.logs ? '<span class="lbl" id="tick"></span>' : '');
   tickAt = -1;
@@ -1857,7 +1895,7 @@ function legend(){
   var nLine = {}, nTier = {};
   D.flows.forEach(function(f){ nLine[f.line] = (nLine[f.line] || 0) + 1; nTier[f.tier] = (nTier[f.tier] || 0) + 1; });
   var h = '<label><input type="checkbox" data-layer="toll"' + (off.toll ? '' : ' checked') + '> <span class="mk" style="background:' + WARN + ';border-radius:50%"></span> ' + L('Trump\'s logged flights, counted at Mar-a-Lago') + '<span class="n">' + num(TLEGS.length) + '</span></label>'
-    + '<label><input type="checkbox" data-layer="pageants"' + (off.pageants ? '' : ' checked') + '> <span class="mk" style="background:' + PINK + ';border:1.5px solid #000;border-radius:50%;box-sizing:border-box"></span> ' + L('Pageants he owned, as each is held (paler: at the town)') + '<span class="n">' + num(PAGE.length) + '</span></label>'
+    + '<label><input type="checkbox" data-layer="pageants"' + (off.pageants ? '' : ' checked') + '> <span class="mk" style="background:' + PINK + ';border:1.5px solid #000;border-radius:50%;box-sizing:border-box"></span><span class="mk" style="background:#ffb020;border:1.5px solid #000;border-radius:50%;box-sizing:border-box;margin-inline-start:-4px"></span> ' + L('Pageants he owned, as each is held: amber where girls under 18 compete (bright: count published), pink adults only') + '<span class="n">' + num(PAGE.length) + '</span></label>'
     + '<label><input type="checkbox" data-layer="quotes"' + (off.quotes ? '' : ' checked') + '> <span class="mk" style="background:' + GOLD + '"></span> ' + L('Quotes on the map') + '</label>'
     + '<label><input type="checkbox" data-layer="logs"' + (off.logs ? '' : ' checked') + '> <span class="sw" style="background:' + FLY_HUE + '"></span> ' + L('Logged flights (wider = more flights)') + '<span class="n">' + num(COUNTED.length) + '</span></label>'
     + '<label><input type="checkbox" data-layer="flows"' + (off.flows ? '' : ' checked') + '> ' + L('Lines') + '</label><div class="cats">'
@@ -1987,7 +2025,7 @@ new C.ScreenSpaceEventHandler(scene.canvas).setInputAction(function(m){
   if(!pinned){ hotEvent = null; }
   if(!hit || !hit.id){ $('tip').hidden = true; return; }
   if(hit.id.log){ tip(logTip(hit.id.log), x, y); return; }
-  if(hit.id.pageant){ tip(pageantTip(hit.id.pageant), x, y); return; }
+  if(hit.id.pageant){ tip(pageantStack(hit.id.pageant), x, y); return; }
   if(hit.id.flow != null){
     var fl = flows[hit.id.flow];
     if(!pinned){ hotEvent = fl.ev.i; det('f:' + fl.k + cur, function(){ return flowHtml(fl); }); }
