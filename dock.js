@@ -8,9 +8,11 @@
 //   dock.panel({id, side, width, bottom})  dock a floating panel beside #map
 //   dock.tab({side, at, bottom, off})      only the tab: switches body class `off`
 //   dock.edge({side, at, bottom, size, set})  only the edge to drag
-//   dock.strip({id, prop, min, max})       the strip under the map (the timeline) gets a top edge that drags its
-//                                          height: prop is its CSS height variable (set on body), min in px,
-//                                          max a share of the window's height
+//   dock.strip({id, prop, min, max, play, slim})  the strip under the map (the timeline) gets a top edge that
+//                                          drags its height: prop is its CSS height variable (set on body), min in
+//                                          px, max a share of the window's height. On a phone on its side it hides
+//                                          behind a ▴/▾ pill at the map's foot, starting hidden, with the play
+//                                          button's twin on the pill while hidden; open, it is slim px tall (82).
 //   dock.speed(play, start, {demo})        adds 1x 2x 4x 0.5x after the Play
 //                                          button; returns a function giving the speed.
 //                                          The first Play runs dock.demo, unless demo is false.
@@ -129,6 +131,30 @@ function strip(o){
     var d = {ArrowUp:NUDGE, ArrowDown:-NUDGE}[ev.key];
     if(d){ ev.preventDefault(); set(size() + d); }
   });
+  // Sideways: the pill. The app's CSS for a sideways phone only has to slim the strip's contents.
+  var slim = o.slim || 82, bar = document.createElement('div'), mini = document.createElement('button'), tog = document.createElement('button');
+  css('.dock-pill{display:none}');
+  sideways(':root{' + o.prop + ':' + slim + 'px}body:not(.dock-strip-on){' + o.prop + ':0px!important}body:not(.dock-strip-on) #' + o.id + '{display:none!important}'
+    + '.dock-pill{display:flex;position:absolute;z-index:970;bottom:calc(var(' + o.prop + ') + 6px);left:calc(var(--dock-left-at,0px) + (100vw - var(--dock-left-at,0px) - var(--dock-right-at,0px)) / 2);transform:translateX(-50%);border-radius:999px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.5)}'
+    + '.dock-pill button{min-height:32px;min-width:44px;margin:0;padding:4px 12px;border:0;border-radius:0;background:rgba(12,14,18,.88);color:#fff;font:15px/1 sans-serif;cursor:pointer}'
+    + '.dock-pill .dock-mini{background:#ffc800;color:#14161a;font-weight:700}body.dock-strip-on .dock-pill .dock-mini{display:none}');
+  bar.className = 'dock-pill';
+  mini.type = tog.type = 'button';
+  mini.className = 'dock-mini';
+  if(o.play){ bar.appendChild(mini); }
+  bar.appendChild(tog);
+  function pill(){
+    var on = document.body.classList.contains('dock-strip-on');
+    tog.textContent = on ? '▾' : '▴';
+    tog.title = T(on ? 'Hide the timeline' : 'Show the timeline');
+    tog.setAttribute('aria-label', tog.title);
+    if(o.play){ mini.innerHTML = o.play.innerHTML; mini.title = o.play.title || ''; mini.setAttribute('aria-label', o.play.getAttribute('aria-label') || o.play.textContent); }
+  }
+  mini.onclick = function(){ o.play.click(); };
+  tog.onclick = function(){ document.body.classList.toggle('dock-strip-on'); pill(); redraw(); };
+  if(o.play){ new MutationObserver(pill).observe(o.play, {childList:true, characterData:true, subtree:true, attributes:true}); }
+  pill();
+  document.body.appendChild(bar);
   function shown(){ e.hidden = !el.offsetHeight; }   // hidden with its strip (a phone on its side keeps it behind a pill)
   if(window.ResizeObserver){ new ResizeObserver(shown).observe(el); }
   document.body.appendChild(e);
