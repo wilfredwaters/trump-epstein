@@ -120,7 +120,7 @@ function strip(o){
   e.setAttribute('role', 'separator');
   e.setAttribute('aria-orientation', 'horizontal');
   e.setAttribute('aria-label', T('Drag to resize the timeline'));
-  e.style.cssText = 'left:var(--dock-left-at,0px);right:var(--dock-right-at,0px);bottom:calc(var(' + o.prop + ') - 5px)';
+  e.style.cssText = 'bottom:calc(var(' + o.prop + ') - 5px)';
   function size(){ return el.offsetHeight; }
   function raw(px){ document.body.style.setProperty(o.prop, Math.round(px) + 'px'); }
   function set(px){ raw(Math.max(MIN_H, Math.min(window.innerHeight * MAX_H, px))); redraw(); }
@@ -155,8 +155,15 @@ function strip(o){
   if(o.play){ new MutationObserver(pill).observe(o.play, {childList:true, characterData:true, subtree:true, attributes:true}); }
   pill();
   document.body.appendChild(bar);
-  function shown(){ e.hidden = !el.offsetHeight; }   // hidden with its strip (a phone on its side keeps it behind a pill)
-  if(window.ResizeObserver){ new ResizeObserver(shown).observe(el); }
+  // The edge spans the strip, wherever its sides are; the pill centers on the map. Hidden with its strip.
+  function shown(){
+    var r = el.getBoundingClientRect(), m = document.getElementById('map');
+    e.hidden = !el.offsetHeight;
+    if(!e.hidden){ e.style.left = Math.round(r.left) + 'px'; e.style.width = Math.round(r.width) + 'px'; e.style.right = 'auto'; }
+    if(m){ var mr = m.getBoundingClientRect(); bar.style.left = Math.round(mr.left + mr.width / 2) + 'px'; }
+  }
+  if(window.ResizeObserver){ new ResizeObserver(shown).observe(el); if(document.getElementById('map')){ new ResizeObserver(shown).observe(document.getElementById('map')); } }
+  window.addEventListener('resize', shown);
   document.body.appendChild(e);
   shown();
   hedge = {el:e, strip:el, size:size, raw:raw, min:MIN_H, max:MAX_H, save:function(){ return document.body.style.getPropertyValue(o.prop); },
