@@ -2497,9 +2497,10 @@ function card(){
   $('card').innerHTML = '<div class="d">' + esc(when(e)) + '</div><h2><span class="k" style="background:' + k[1] + '">' + esc(k[0]) + '</span>' + esc(e.title) + '</h2>' + spineLine(e)
     + (lead ? tr + clips : '')
     + (lead ? panelQuote(e) : '')
+    + (lastStep() && !lead ? clips : '')   // the last step: Kimmel above "Back to where we started" (Wil, Dec 24, 2026)
     + (lastStep() ? backToVideo() : '')
-    + (closing && !lead ? clips : '') + storyText(e, pics, lead ? '' : panelQuote(e)) + nearFlight(e) + helpLine(e)
-    + chips(e) + (closing || lead ? '' : clips)
+    + storyText(e, pics, lead ? '' : panelQuote(e)) + nearFlight(e) + helpLine(e)
+    + chips(e) + (lastStep() || lead ? '' : clips)
     + (lead ? '' : tr)
     + (e.flows.length ? '<p class="lbl">' + e.flows.map(function(fl){ return '<span style="color:' + fl.hue + '">' + (fl.f.tier === 'unverified' ? '─' : '━') + '</span> ' + esc(fl.f.label); }).join('<br>') + '</p>' : '')
     + '<ol class="src">' + e.sources.map(function(x){ return '<li><a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a></li>'; }).join('') + '</ol>'
